@@ -108,6 +108,11 @@
   font-weight: 400;
 }
 
+/* Al volver con Shift+Tab, que la barra fija (123px en móvil) no tape el enlace. */
+.ubicacion__texto a {
+  scroll-margin-top: 130px;
+}
+
 .ubicacion__dato a {
   color: #fefefe;
   font-weight: 600;
@@ -146,6 +151,8 @@
 }
 
 .ubicacion__mapa {
+  /* Al desplazarlo por el foco, que no quede bajo la barra fija. */
+  scroll-margin-top: 130px;
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.14);

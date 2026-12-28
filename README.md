@@ -584,6 +584,10 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   anillo programático en el `<h1>` al abrir la página de reserva y soporte de
   flechas (`ArrowLeft`, `ArrowRight`, `Home`, `End` con `tabIndex` móvil) en las
   pestañas de deporte, con áreas táctiles mínimas de 44 px.
+- **Inicio accesible desde la carga:** las animaciones de scroll del inicio
+  ocultan el contenido solo con la opacidad, así que el teclado y los lectores
+  de pantalla lo encuentran todo, y lo que recibe el foco se muestra de
+  inmediato.
 - **Movimiento reducido:** respeto estricto de `prefers-reduced-motion`:
   desactiva las animaciones GSAP de entrada, las transiciones de la
   confirmación, el zoom lento de las fotos del carrusel y el panel del

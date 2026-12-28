@@ -1,10 +1,14 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import DeporteHero from './DeporteHero';
-import { registrarHeroSnap } from './controladorSnapHero';
+import {
+  heroEstaReproduciendo,
+  mostrarHeroEnfocado,
+  registrarHeroSnap,
+} from './controladorSnapHero';
 import {
   DURACION_FADE_CONTENIDO,
   MEDIA_VIDEO_GRANDE,
@@ -17,6 +21,8 @@ vi.mock('./controladorSnapHero', async (importOriginal) => {
     registrarHeroSnap: vi.fn((params) =>
       vi.fn(original.registrarHeroSnap(params))
     ),
+    heroEstaReproduciendo: vi.fn(original.heroEstaReproduciendo),
+    mostrarHeroEnfocado: vi.fn(original.mostrarHeroEnfocado),
   };
 });
 
@@ -332,9 +338,9 @@ describe('DeporteHero - animación del bloque de texto', () => {
     const tweensBloque = gsap.getTweensOf(bloque);
     expect(tweensBloque).toHaveLength(2);
     expect(tweensBloque[0].vars.scale).toBe(1);
-    expect(tweensBloque[0].vars.autoAlpha).toBe(1);
+    expect(tweensBloque[0].vars.opacity).toBe(1);
     expect(tweensBloque[1].vars.scale).toBe(1.06);
-    expect(tweensBloque[1].vars.autoAlpha).toBe(0);
+    expect(tweensBloque[1].vars.opacity).toBe(0);
 
     unmount();
 
@@ -356,7 +362,7 @@ describe('DeporteHero - animación del bloque de texto', () => {
 
     expect(tweensBloque).toHaveLength(1);
     const tweenSalida = tweensBloque[0];
-    expect(tweenSalida.vars.autoAlpha).toBe(0);
+    expect(tweenSalida.vars.opacity).toBe(0);
     expect(tweenSalida.vars.scale).toBe(1.06);
     expect(tweenSalida.vars.y).toBe(-14);
     expect(tweenSalida.startTime()).toBeCloseTo(1 - DURACION_FADE_CONTENIDO, 5);
@@ -371,7 +377,8 @@ describe('DeporteHero - animación del bloque de texto', () => {
 
     tl.progress(1);
     expect(getComputedStyle(bloque).opacity).toBe('0');
-    expect(getComputedStyle(bloque).visibility).toBe('hidden');
+    expect(getComputedStyle(bloque).visibility).not.toBe('hidden');
+    expect(bloque.style.pointerEvents).toBe('none');
     expect(gsap.getProperty(bloque, 'scale')).toBe(1.06);
     expect(gsap.getProperty(bloque, 'y')).toBe(-14);
 
@@ -447,5 +454,128 @@ describe('DeporteHero - fuentes de video responsivas', () => {
     expect(sources[1]).toHaveAttribute('src', '/media/hero_voleyplaya.mp4');
     expect(sources[1]).toHaveAttribute('type', 'video/mp4');
     expect(sources[1]).not.toHaveAttribute('media');
+  });
+});
+
+describe('DeporteHero - foco y clics del bloque de texto', () => {
+  let matchMediaOriginal;
+
+  beforeEach(() => {
+    matchMediaOriginal = window.matchMedia;
+    simularMatchMedia('(prefers-reduced-motion: no-preference)');
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    window.matchMedia = matchMediaOriginal;
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+    vi.restoreAllMocks();
+  });
+
+  function montarHero(props = {}) {
+    const vista = render(
+      <div>
+        <DeporteHero {...PROPS_VALIDAS} {...props} />
+      </div>
+    );
+    const seccion = vista.container.querySelector('section');
+    const bloque = vista.container.querySelector('.deporte-hero__bloque');
+    const cta = vista.container.querySelector('.deporte-hero__cta');
+    const tl = ScrollTrigger.getAll().at(-1).animation;
+    return { ...vista, seccion, bloque, cta, tl };
+  }
+
+  it('al montar, el bloque con opacidad 0 ignora los clics y el visible no', () => {
+    const oculto = montarHero().bloque;
+    expect(oculto.style.pointerEvents).toBe('none');
+    expect(oculto.style.visibility).not.toBe('hidden');
+    expect(montarHero({ textoVisibleAlInicio: true }).bloque.style.pointerEvents).toBe('');
+  });
+
+  it('recupera los clics en cuanto la opacidad deja de ser 0', () => {
+    const { bloque, tl } = montarHero();
+
+    tl.progress(DURACION_FADE_CONTENIDO / 2);
+    expect(Number(bloque.style.opacity)).toBeGreaterThan(0);
+    expect(Number(bloque.style.opacity)).toBeLessThan(1);
+    expect(bloque.style.pointerEvents).toBe('');
+
+    tl.progress(1);
+    expect(bloque.style.pointerEvents).toBe('none');
+
+    tl.progress(0.5);
+    expect(bloque.style.pointerEvents).toBe('');
+  });
+
+  it.each([
+    ['invisible', 0],
+    ['a medio aparecer', DURACION_FADE_CONTENIDO / 2],
+  ])('el foco en un bloque %s muestra ese hero', (_nombre, progreso) => {
+    const { seccion, cta, tl } = montarHero();
+    tl.progress(progreso);
+
+    cta.focus();
+
+    expect(mostrarHeroEnfocado).toHaveBeenCalledTimes(1);
+    expect(mostrarHeroEnfocado).toHaveBeenCalledWith(seccion);
+  });
+
+  it('con el texto visible y quieto, el foco no mueve el scroll', () => {
+    const { cta } = montarHero({ textoVisibleAlInicio: true });
+    const spyScroll = vi.spyOn(window, 'scrollTo');
+
+    cta.focus();
+
+    expect(mostrarHeroEnfocado).not.toHaveBeenCalled();
+    expect(spyScroll).not.toHaveBeenCalled();
+  });
+
+  it('el foco durante la reproducción muestra ese hero aunque el texto se vea', () => {
+    const { seccion, cta } = montarHero({ textoVisibleAlInicio: true });
+    heroEstaReproduciendo.mockReturnValueOnce(true);
+
+    cta.focus();
+
+    expect(heroEstaReproduciendo).toHaveBeenCalledWith(seccion);
+    expect(mostrarHeroEnfocado).toHaveBeenCalledWith(seccion);
+  });
+
+  it('atiende dos focos seguidos: primero el segundo hero y después el primero', () => {
+    const primero = montarHero();
+    const segundo = montarHero({ nombre: 'Pádel', slug: 'padel' });
+
+    segundo.cta.focus();
+    primero.cta.focus();
+
+    expect(mostrarHeroEnfocado.mock.calls).toEqual([
+      [segundo.seccion],
+      [primero.seccion],
+    ]);
+  });
+
+  it('al desmontar quita el listener de foco y el estilo de clics', () => {
+    const { bloque, tl, unmount } = montarHero();
+    expect(bloque.style.pointerEvents).toBe('none');
+    // La limpieza no depende de que revertir GSAP vuelva a disparar `onUpdate`.
+    tl.eventCallback('onUpdate', null);
+
+    unmount();
+    fireEvent.focusIn(bloque);
+
+    expect(bloque.style.pointerEvents).toBe('');
+    expect(heroEstaReproduciendo).not.toHaveBeenCalled();
+    expect(mostrarHeroEnfocado).not.toHaveBeenCalled();
+  });
+
+  it('con movimiento reducido no toca los clics ni atiende el foco', () => {
+    simularMatchMedia('(prefers-reduced-motion: reduce)');
+    const { container } = render(<DeporteHero {...PROPS_VALIDAS} />);
+    const bloque = container.querySelector('.deporte-hero__bloque');
+
+    fireEvent.focusIn(bloque);
+
+    expect(bloque.style.pointerEvents).toBe('');
+    expect(heroEstaReproduciendo).not.toHaveBeenCalled();
+    expect(mostrarHeroEnfocado).not.toHaveBeenCalled();
   });
 });

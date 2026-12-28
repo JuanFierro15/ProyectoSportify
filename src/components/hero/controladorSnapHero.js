@@ -690,6 +690,21 @@ export function registrarHeroSnap({ seccion, video, st, progresoObjetivo }) {
   };
 }
 
+/**
+ * Lleva la página al punto de reposo del hero de `seccion`, donde su texto se
+ * ve. Se usa cuando el foco del teclado entra a un hero con el texto oculto.
+ */
+export function mostrarHeroEnfocado(seccion) {
+  const hero = registros.find((r) => r.seccion === seccion);
+  const y = hero ? reposoDeTramo(hero.st) : null;
+  if (y === null) return false;
+  cancelar();
+  window.scrollTo(0, y);
+  ScrollTrigger.update();
+  pausarEnReposo(hero);
+  return true;
+}
+
 /** Indica si el hero de `seccion` se está reproduciendo en el controlador snap. */
 export function heroEstaReproduciendo(seccion) {
   return Boolean(seccion && reproduciendo?.seccion === seccion);
