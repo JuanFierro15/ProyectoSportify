@@ -30,9 +30,9 @@ function CanchasElegidas({
   return (
     <section className="canchas-elegidas" aria-labelledby="t-canchas-elegidas" aria-live="polite">
       <div className="canchas-elegidas__cabecera">
-        <h3 id="t-canchas-elegidas" className="canchas-elegidas__titulo">
+        <h2 id="t-canchas-elegidas" className="canchas-elegidas__titulo">
           Canchas seleccionadas
-        </h3>
+        </h2>
         {deporte && (
           <button
             type="button"

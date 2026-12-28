@@ -9,6 +9,7 @@
   border: 1px solid var(--reserva-elevada-borde, #333333);
   border-radius: 18px;
   position: relative;
+  scroll-margin-top: 6rem;
   box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
   box-sizing: border-box;
 }
