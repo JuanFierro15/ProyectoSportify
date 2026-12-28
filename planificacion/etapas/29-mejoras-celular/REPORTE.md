@@ -1,15 +1,15 @@
 # Reporte — etapa 29: mejoras en celular
 
-Estado: **en pausa el 28-12-2026** por el límite de uso. El código de los cinco trabajos está terminado; faltan las últimas comprobaciones, los PR y la prueba de Miguel.
+Estado: **en curso**. El código y las comprobaciones están terminados; faltan las revisiones, la prueba de Miguel y la fusión.
 
 ## Dónde quedó cada trabajo
 
 | Bloque | Issue | Rama | Estado |
 |---|---|---|---|
-| `v1` | #96 | `perf/videos-verticales` | Código listo. Sin PR |
-| `c1` | #73 | `fix/chat-reserva-descartada` | Código listo. Sin PR |
-| `i1` | #97 | `fix/menu-inicio-celular` | Código listo. Sin PR |
-| `r1` | #98 | `feat/barra-confirmar-reserva` | Código listo. Sin PR |
+| `v1` | #96 | `perf/videos-verticales` | PR #101 abierto |
+| `c1` | #73 | `fix/chat-reserva-descartada` | PR #102 abierto |
+| `i1` | #97 | `fix/menu-inicio-celular` | PR #103 abierto |
+| `r1` | #98 | `feat/barra-confirmar-reserva` | PR #104 abierto |
 | — | #99 | `chore/actualizar-ws` | PR #100 abierto, sin revisar |
 
 La rama `prueba/etapa-29` junta los cinco, sin conflictos. Es solo para probar: no se fusiona.
@@ -24,15 +24,19 @@ Comprobado antes de sumar la barra de la reserva:
 - Dedo: los 8 recorridos entre heros, el enlace a Eventos y el giro del celular, que cambia el video y no descuadra la página.
 - Menú: de 122 a 100 px a 390 px de ancho, en dos filas y con áreas de 44 px; en horizontal ya no tapa el título.
 
+Comprobado el 28-12 con los cinco trabajos juntos, en el navegador:
+
+- **Barra de la reserva** (`barra.mjs`), a 360 y 390 px, en cancha y cumpleaños: total igual al del resumen con 1, 2 y 3 horas; «Continuar» lleva a invitados, nombre y teléfono; dos toques en «Confirmar» crean una sola reserva; el botón del chat queda encima y el pie no se tapa. «Agregar al evento» mide 44 px.
+- **Días** (`dias.mjs`): «N libres», «completo» y «bloqueado» caben a 360 px. El más justo es «bloqueado», con 1,9 px a cada lado.
+- **Choque del chat** (`choque.mjs`), en dos pestañas y con `/api/chat` simulado: la reserva deja de verse como confirmada, con el comprobante abierto o cerrado, y sigue así al recargar.
+- **Atraso del video** (`medir.mjs`, procesador 4 veces más lento): a 5 Mbps, 0,06 s típico y 0,27 s en el peor 5 % (antes 0,81 y 2,10); a 8 Mbps, 0,05 y 0,09 s (antes 0,10 y 1,27).
+
 ## Falta, en este orden
 
-1. En el navegador, a 360 y 390 px: la barra de la reserva (cancha y cumpleaños, «Continuar», «Confirmar», botón del chat encima), los días con «N libres», «bloqueado» y «completo», y el botón «Agregar al evento».
-2. En dos pestañas: el choque de una reserva hecha desde el chat, con `/api/chat` simulado para no gastar cuota.
-3. Repetir la medición del atraso del video a 5 y 8 Mbps con la rama conjunta.
-4. Abrir los PR de `v1`, `c1`, `i1` y `r1`, y pedir la revisión de los cinco. La cuota semanal de Gemini se renueva el 29-12 a las 10:50 a. m.
-5. Levantar un servidor en la red local con `prueba/etapa-29`, para que Miguel pruebe en su PC y su celular.
-6. Pedirle un solo permiso para fusionar. Antes de fusionar, volver a correr la suite completa.
-7. Después: `npm install` en el checkout por el cambio de `ws`, comprobar producción, completar este reporte y borrar `prueba/etapa-29` y las copias de trabajo. Su `node_modules` es un enlace: se quita el enlace primero.
+1. Revisión de los PR #100 a #104.
+2. Prueba de Miguel en su PC y su celular, con `prueba/etapa-29` en la red local.
+3. Un solo permiso para fusionar. Antes, la suite completa otra vez.
+4. Después: `npm install` en el checkout por el cambio de `ws`, comprobar producción, completar este reporte y borrar `prueba/etapa-29` y las copias de trabajo. Su `node_modules` es un enlace: se quita el enlace primero.
 
 ## Límites conocidos
 
@@ -47,7 +51,7 @@ Ninguno hasta ahora. El bloque `v1` agotó sus rondas por un error del encargo: 
 
 ## Scripts de comprobación
 
-En `revision/`, para Edge con `puppeteer-core` instalado aparte: `probar.mjs` (PC y dedo), `traza.mjs` (paso entre heros), `medir.mjs` (atraso del video), `menu.mjs`, `giro.mjs` y `usab.mjs`. `paradas-pc-main.txt` son las paradas de referencia.
+En `revision/`, para Edge con `puppeteer-core` instalado aparte: `probar.mjs` (PC y dedo), `traza.mjs` (paso entre heros), `medir.mjs` (atraso del video), `menu.mjs`, `giro.mjs`, `usab.mjs`, `barra.mjs`, `dias.mjs` y `choque.mjs`. `paradas-pc-main.txt` son las paradas de referencia.
 
 ## Métricas del ciclo
 
