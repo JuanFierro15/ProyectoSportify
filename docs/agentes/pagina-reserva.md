@@ -41,7 +41,7 @@ Detalle de la arquitectura visual del sitio: datos del negocio, colores por depo
   - `ConfirmacionReserva`: código con botón de copiar, QR (`qrcode.react`, `QRCodeCanvas`) con `textoQr`, "Descargar QR" y las condiciones de `negocio.json`. En cumpleaños, los invitados; en torneo, las llaves. Sin backend, el QR lleva los datos dentro.
   - `SelectorDia` (`components/shared/`) cuenta los horarios libres de la cancha (modo cancha) o los libres en todas las elegidas (eventos).
   - Para los componentes de `torneo/` y el asistente del torneo en móvil, ver `docs/agentes/torneo.md`.
-- **`MisReservas` (`components/layout/`)**: `<dialog>` con `showModal()`, abierto desde el navbar. Busca por código o por nombre + teléfono, muestra el QR y cancela reservas individuales hasta 6 horas antes. Torneos y cumpleaños se consultan pero no se cancelan: se llama al local. Una reserva sin teléfono solo se encuentra por código.
+- **`MisReservas` (`components/layout/`)**: `<dialog>` con `showModal()`, abierto desde el navbar. Busca por código o por nombre + teléfono, muestra el QR y cancela reservas individuales hasta 6 horas antes. Torneos y cumpleaños se consultan pero no se cancelan: se llama al local. Una reserva sin teléfono solo se encuentra por código. El foco va al título «Reserva confirmada» al reservar y, en este diálogo, al primer campo con error (asociado a su mensaje), a la pregunta de cancelación o al mensaje de éxito; "No" lo devuelve a "Cancelar reserva".
 
 ## Secciones de inicio (`DeporteHero`, `EventoCTA`, `Ubicacion`)
 
