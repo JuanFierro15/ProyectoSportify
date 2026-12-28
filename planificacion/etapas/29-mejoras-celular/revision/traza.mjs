@@ -1,0 +1,40 @@
+import puppeteer from 'puppeteer-core';
+const url = process.argv[2]; const esp = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await puppeteer.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
+const p = await b.newPage(); const err = []; p.on('pageerror', (e) => err.push(e.message));
+await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+await p.goto(url, { waitUntil: 'load' });
+await p.waitForFunction(() => [...document.querySelectorAll('.deporte-hero video')].every((v) => v.duration > 0));
+await esp(1000);
+await p.evaluate(() => { window.tz = []; window.sol = 0; addEventListener('touchstart', () => { tz = []; }, { passive: true }); addEventListener('touchend', () => { sol = performance.now(); }, { passive: true, capture: true }); const f = (t) => { tz.push([t, scrollY]); requestAnimationFrame(f); }; requestAnimationFrame(f); });
+const c = await p.createCDPSession();
+const ev = (type, y) => c.send('Input.dispatchTouchEvent', { type, touchPoints: y === undefined ? [] : [{ x: 60, y }] });
+const dedo = async (dy, { lento = true, suelta = true } = {}) => { const y0 = dy < 0 ? 700 : 200; const n = lento ? 12 : 6; await ev('touchStart', y0); for (let i = 1; i <= n; i++) { await ev('touchMove', y0 + (dy * i) / n); await esp(10); } if (lento) for (let i = 0; i < 3; i++) { await esp(50); await ev('touchMove', y0 + dy); } if (suelta) await ev('touchEnd'); };
+// Tramos a 844 px de alto: 0-600, 1444-2044, 2888-3638; Eventos 4402.
+const H = [[600, 1444], [2044, 2888], [3638, 4402]];
+let mal = 0;
+const caso = async (n, y, dy, op, espera) => {
+  await p.evaluate((y) => scrollTo(0, y), y); await esp(120); await dedo(dy, op); await esp(1400);
+  const r = await p.evaluate(() => ({ tz: tz.filter(([t]) => t >= sol), y: scrollY, sol }));
+  const fin = r.tz[r.tz.length - 1][1]; const y0 = r.tz[0][1];
+  const mueve = r.tz.find(([, v]) => Math.abs(v - y0) > 2); const quieto = r.tz.find(([, v]) => Math.abs(v - fin) <= 1);
+  let pausa = 0, ini = null; for (const [t, v] of r.tz) { if (Math.abs(v - fin) <= 1) break; if (!ini || Math.abs(v - ini[1]) > 1) ini = [t, v]; pausa = Math.max(pausa, t - ini[0]); }
+  const s = Math.sign(fin - y0); const atras = r.tz.some(([, v], i) => i && (v - r.tz[i - 1][1]) * s < -2);
+  const enHueco = H.some(([a, z]) => fin > a + 1 && fin < z - 1); const ok = !enHueco && !atras && (espera === undefined || Math.abs(fin - espera) <= 3); if (!ok) mal++;
+  console.log(`${ok ? 'OK   ' : 'FALLA'} ${n}: ${Math.round(y0)} -> ${Math.round(fin)} | empieza ${mueve ? Math.round(mueve[0] - r.sol) : '-'} ms, llega ${Math.round(quieto[0] - r.sol)} ms, pausa máx ${Math.round(pausa)} ms${atras ? ', RETROCEDE' : ''}`);
+};
+await dedo(-40); await esp(300);
+await caso('1-2 bajando, suelta', 520, -300, {}, 1534);
+await caso('1-2 subiendo, suelta', 1300, 300, {}, 600);
+await caso('1-2 bajando, con inercia desde el hero', 250, -250, { lento: false });
+await caso('1-2 bajando, inercia fuerte', 450, -450, { lento: false });
+await caso('2-3 subiendo, con inercia', 2950, 300, { lento: false });
+await caso('2-3 bajando, suelta', 2000, -200, {}, 3001);
+await caso('3-Eventos bajando', 3600, -300, {}, 4402);
+await caso('3-Eventos subiendo con inercia', 4450, 300, { lento: false });
+await caso('dentro del hero 1, libre', 100, -200, {}, undefined);
+await p.evaluate(() => scrollTo(0, 100)); await dedo(-60); await esp(500);
+await p.evaluate(() => [...document.querySelectorAll('a')].find((a) => /Eventos/.test(a.textContent)).click()); await esp(2200);
+const y = await p.evaluate(() => scrollY); if (Math.abs(y - 4402) > 5) mal++; console.log(`${Math.abs(y - 4402) <= 5 ? 'OK   ' : 'FALLA'} enlace Eventos del menú: ${y}`);
+console.log(err.length ? err : 'sin errores', '| overflow:', JSON.stringify(await p.evaluate(() => document.documentElement.style.overflow)));
+await b.close(); process.exitCode = mal ? 1 : 0;

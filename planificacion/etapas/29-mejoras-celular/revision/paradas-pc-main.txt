@@ -1,0 +1,23 @@
+inicio:0:0.0/0.0/0.0
+baja:1590:4.0/0.6/0.0
+baja:3113:4.0/4.0/0.7
+baja:4570:4.0/4.0/5.0
+baja:4690:4.0/4.0/5.0
+sube:4570:4.0/4.0/5.0
+sube:3750:4.0/4.0/5.0
+sube:3113:4.0/4.0/0.8
+sube:2100:4.0/4.0/0.0
+sube:1590:4.0/0.6/0.0
+sube:600:4.0/0.0/0.0
+sube:90:0.6/0.0/0.0
+flecha abajo:1590:4.0/0.6/0.0
+flecha abajo:3113:4.0/4.0/0.7
+flecha abajo:4570:4.0/4.0/5.0
+flecha abajo:4610:4.0/4.0/5.0
+RePag:3750:4.0/4.0/5.0
+RePag:3113:4.0/4.0/0.8
+RePag:2100:4.0/4.0/0.0
+scroll externo:600:4.0/0.0/0.0
+rueda durante el video:3113:4.0/4.0/0.7
+rueda arriba durante el video:3113:4.0/4.0/0.8
+OK    sin errores en la página 
