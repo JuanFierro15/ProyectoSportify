@@ -1,16 +1,16 @@
 # Reporte — etapa 29: mejoras en celular
 
-Estado: **en curso**. El código y las comprobaciones están terminados; faltan las revisiones, la prueba de Miguel y la fusión.
+Estado: **en curso**. El código y las comprobaciones están terminados; las cinco revisiones aprobaron; faltan la prueba de Miguel y la fusión.
 
 ## Dónde quedó cada trabajo
 
 | Bloque | Issue | Rama | Estado |
 |---|---|---|---|
-| `v1` | #96 | `perf/videos-verticales` | PR #101 abierto |
-| `c1` | #73 | `fix/chat-reserva-descartada` | PR #102 abierto |
-| `i1` | #97 | `fix/menu-inicio-celular` | PR #103 abierto |
-| `r1` | #98 | `feat/barra-confirmar-reserva` | PR #104 abierto |
-| — | #99 | `chore/actualizar-ws` | PR #100 abierto, sin revisar |
+| `v1` | #96 | `perf/videos-verticales` | PR #101 aprobado |
+| `c1` | #73 | `fix/chat-reserva-descartada` | PR #102 aprobado |
+| `i1` | #97 | `fix/menu-inicio-celular` | PR #103 aprobado |
+| `r1` | #98 | `feat/barra-confirmar-reserva` | PR #104 aprobado |
+| — | #99 | `chore/actualizar-ws` | PR #100 aprobado |
 
 La rama `prueba/etapa-29` junta los cinco, sin conflictos. Es solo para probar: no se fusiona.
 
@@ -31,12 +31,18 @@ Comprobado el 28-12 con los cinco trabajos juntos, en el navegador:
 - **Choque del chat** (`choque.mjs`), en dos pestañas y con `/api/chat` simulado: la reserva deja de verse como confirmada, con el comprobante abierto o cerrado, y sigue así al recargar.
 - **Atraso del video** (`medir.mjs`, procesador 4 veces más lento): a 5 Mbps, 0,06 s típico y 0,27 s en el peor 5 % (antes 0,81 y 2,10); a 8 Mbps, 0,05 y 0,09 s (antes 0,10 y 1,27).
 
+## Revisión de los PR
+
+Una ronda por PR, sin bloqueantes. Las del #103 y el #104 se lanzaron dos veces: la primera se cortó sin veredicto porque el revisor pidió algo que no tenía permitido (la terminal en una, leer un archivo en la otra). El encargo ahora trae los commits escritos y dice qué se puede leer.
+
+- **#103:** Firefox atenúa el texto de ejemplo de «Mis reservas». Se corrigió con `opacity: 1` y se volvieron a correr las pruebas, el lint y el build con todo junto.
+- **Se dejan como están:** en un monitor vertical muy grande, cruzar la proporción 2/3 recarga el video sin necesidad (#101); a 641 px el menú tiene entre 11 y 17 px de margen (#103).
+
 ## Falta, en este orden
 
-1. Revisión de los PR #100 a #104.
-2. Prueba de Miguel en su PC y su celular, con `prueba/etapa-29` en la red local.
-3. Un solo permiso para fusionar. Antes, la suite completa otra vez.
-4. Después: `npm install` en el checkout por el cambio de `ws`, comprobar producción, completar este reporte y borrar `prueba/etapa-29` y las copias de trabajo. Su `node_modules` es un enlace: se quita el enlace primero.
+1. Prueba de Miguel en su PC y su celular, con `prueba/etapa-29` en la red local.
+2. Un solo permiso para fusionar.
+3. Después: `npm install` en el checkout por el cambio de `ws`, comprobar producción, completar este reporte y borrar `prueba/etapa-29` y las copias de trabajo. Su `node_modules` es un enlace: se quita el enlace primero.
 
 ## Límites conocidos
 
