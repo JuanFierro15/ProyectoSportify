@@ -40,6 +40,6 @@ rendimiento se comprueba así antes de proponerla.
 
 ## Pendientes
 
-- Comprobar las cabeceras de caché en producción: la vista previa pide iniciar
-  sesión en Vercel.
+- Ninguno sobre la caché: las cabeceras se comprobaron en producción el
+  28-12-2026 y son las esperadas.
 - Los videos de los heros siguen siendo lo más pesado del sitio.
