@@ -61,7 +61,7 @@ odd/
 | `26-accesibilidad-inicio-y-foco` | Accesibilidad con teclado y lector de pantalla: contenido del inicio siempre disponible (#88) y foco y errores al confirmar o cancelar (#89) (ramas `fix/inicio-accesible-teclado` y `fix/foco-confirmacion-mis-reservas`, 27-12) | Miguel Medina | sí | no | sí | b1, b2 (ciclo verificado) |
 | `27-carga-en-celular` | Fotos más livianas en celular (encabezado, carrusel y visor de reserva, y galería de Eventos) y caché de los archivos (#92) (rama `perf/carga-inicio-celular`, 28-12) | Miguel Medina | sí | no | sí | c1 (ciclo verificado) |
 | `28-scroll-heros-celular` | Scroll natural de los heros con el dedo; con rueda, trackpad y teclado, igual que antes (#94) (rama `feat/scroll-heros-celular`, 28-12) | Miguel Medina | sí | no | sí | h1 y h2 (ciclo verificado) |
-| `29-mejoras-celular` | Videos verticales (#96), chat (#73), menú e inicio (#97), barra de la reserva (#98) y `ws` (#99), en paralelo (28-12) | Miguel Medina | sí | no | en curso | v1, c1, i1 y r1 (ciclo verificado) |
+| `29-mejoras-celular` | Videos verticales (#96), chat (#73), menú e inicio (#97), barra de la reserva (#98) y `ws` (#99), en paralelo (28-12) | Miguel Medina | sí | no | sí | v1, c1, i1 y r1 (ciclo verificado) |
 
 Antes del flujo por etapas (sin plan ni reporte, solo commits):
 

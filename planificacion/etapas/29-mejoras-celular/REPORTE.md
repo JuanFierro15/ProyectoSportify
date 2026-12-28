@@ -1,18 +1,18 @@
 # Reporte — etapa 29: mejoras en celular
 
-Estado: **en curso**. El código y las comprobaciones están terminados; las cinco revisiones aprobaron; faltan la prueba de Miguel y la fusión.
+Estado: **terminada** el 28-12-2026. Los cinco trabajos están en producción.
 
 ## Dónde quedó cada trabajo
 
 | Bloque | Issue | Rama | Estado |
 |---|---|---|---|
-| `v1` | #96 | `perf/videos-verticales` | PR #101 aprobado |
-| `c1` | #73 | `fix/chat-reserva-descartada` | PR #102 aprobado |
-| `i1` | #97 | `fix/menu-inicio-celular` | PR #103 aprobado |
-| `r1` | #98 | `feat/barra-confirmar-reserva` | PR #104 aprobado |
-| — | #99 | `chore/actualizar-ws` | PR #100 aprobado |
+| `v1` | #96 | `perf/videos-verticales` | PR #101, `7865e08` |
+| `c1` | #73 | `fix/chat-reserva-descartada` | PR #102, `ad1d1d1` |
+| `i1` | #97 | `fix/menu-inicio-celular` | PR #103, `b517d07` |
+| `r1` | #98 | `feat/barra-confirmar-reserva` | PR #104, `0054b61` |
+| — | #99 | `chore/actualizar-ws` | PR #100, `11d2243` |
 
-La rama `prueba/etapa-29` junta los cinco, sin conflictos. Es solo para probar: no se fusiona.
+La rama `prueba/etapa-29` juntó los cinco solo para probar y no se fusionó. Después de fusionar los PR, `main` quedó idéntica a ella.
 
 ## Comprobado con todo junto
 
@@ -38,11 +38,15 @@ Una ronda por PR, sin bloqueantes. Las del #103 y el #104 se lanzaron dos veces:
 - **#103:** Firefox atenúa el texto de ejemplo de «Mis reservas». Se corrigió con `opacity: 1` y se volvieron a correr las pruebas, el lint y el build con todo junto.
 - **Se dejan como están:** en un monitor vertical muy grande, cruzar la proporción 2/3 recarga el video sin necesidad (#101); a 641 px el menú tiene entre 11 y 17 px de margen (#103).
 
-## Falta, en este orden
+## Publicación
 
-1. Prueba de Miguel en su PC y su celular, con `prueba/etapa-29` en la red local.
-2. Un solo permiso para fusionar.
-3. Después: `npm install` en el checkout por el cambio de `ws`, comprobar producción, completar este reporte y borrar `prueba/etapa-29` y las copias de trabajo. Su `node_modules` es un enlace: se quita el enlace primero.
+Miguel dio el permiso para fusionar el 28-12-2026. Comprobado en https://proyecto-sportify.vercel.app:
+
+- Sirve los mismos archivos JS y CSS que la versión de prueba, y los nueve videos responden.
+- Barra de la reserva a 390 px (`barra.mjs`, modo cancha): todo en verde.
+- `/api/chat` responde con el `ws` nuevo: 405 a un GET y el caso `ubicacion` de `probar-chat.mjs` pasa.
+
+El `package-lock.json` cambió: cada quien corre `npm install` después de actualizar `main`.
 
 ## Límites conocidos
 
@@ -53,7 +57,7 @@ Una ronda por PR, sin bloqueantes. Las del #103 y el #104 se lanzaron dos veces:
 
 ## Escapes
 
-Ninguno hasta ahora. El bloque `v1` agotó sus rondas por un error del encargo: faltaba autorizar una prueba vieja que contaba dos fuentes de video. Se actualizó a mano.
+Ninguno. El bloque `v1` agotó sus rondas por un error del encargo: faltaba autorizar una prueba vieja que contaba dos fuentes de video. Se actualizó a mano.
 
 ## Scripts de comprobación
 

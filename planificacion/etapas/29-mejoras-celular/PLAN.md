@@ -1,6 +1,6 @@
 # Etapa 29: mejoras en celular
 
-Estado: **en curso** (plan aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
+Estado: **terminada** el 28-12-2026 (plan aprobado por Miguel ese mismo día). Responsable: Miguel Medina.
 
 Cinco trabajos independientes, cada uno con su rama y su PR. Nivel normal en los cuatro primeros; el de `ws` es alto por ser una dependencia de producción.
 
