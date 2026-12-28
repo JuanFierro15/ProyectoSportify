@@ -173,6 +173,7 @@
 .mis-reservas__input::placeholder,
 .mis-reservas__input.is-invalid-input:not(:focus)::placeholder {
   color: #5f6c80;
+  opacity: 1;
 }
 
 /* Foundation sube el error 0.5rem y quedaría sobre el borde del campo. */
