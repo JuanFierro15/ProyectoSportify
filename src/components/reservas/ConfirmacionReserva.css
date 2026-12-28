@@ -40,6 +40,16 @@
   letter-spacing: -0.02em;
 }
 
+.confirmacion-reserva__titulo:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.confirmacion-reserva__titulo:focus-visible {
+  outline: 2px solid var(--reserva-texto, #f2f2f2);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 .confirmacion-reserva__codigo-caja {
   margin: 0.25rem 0 0.85rem;
   display: flex;

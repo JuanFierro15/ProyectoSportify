@@ -4,6 +4,7 @@ import { vi } from 'vitest';
 import { ReservasProvider, useReservas } from '../../context/ReservasContext';
 import { armarTorneo } from '../../lib/torneo';
 import { fechaCompleta } from '../../lib/fechas';
+import { MENSAJES_CANCELACION } from '../../lib/cancelacion';
 import MisReservas from './MisReservas';
 
 beforeAll(() => {
@@ -580,5 +581,233 @@ describe('MisReservas', () => {
     fireEvent.change(inputNombre, { target: { value: 'Ana  Gómez' } });
     expect(inputNombre).toHaveValue('Ana Gómez');
     expect(screen.queryByText('Solo letras y espacios')).not.toBeInTheDocument();
+  });
+});
+
+describe('MisReservas — foco y errores (#89)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-09T07:00:00'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  function ConDosReservas() {
+    const { reservar, disponibilidad, dias, canchas } = useReservas();
+    const yaRef = useRef(false);
+
+    useEffect(() => {
+      if (yaRef.current) return;
+      yaRef.current = true;
+      const canchaId = canchas[0].id;
+      const libres = disponibilidad(canchaId, dias[2]).filter((h) => h.disponible);
+      libres.slice(0, 2).forEach(({ hora }) => {
+        reservar({
+          canchaId,
+          fecha: dias[2],
+          horas: [hora],
+          nombre: 'Carlos Mendoza',
+          telefono: '3101234567',
+        });
+      });
+    }, [reservar, disponibilidad, dias, canchas]);
+
+    return <MisReservas abierto onCerrar={() => {}} />;
+  }
+
+  function abrirDialogo() {
+    return render(
+      <ReservasProvider>
+        <ConDosReservas />
+      </ReservasProvider>
+    );
+  }
+
+  function pulsar(boton) {
+    boton.focus();
+    fireEvent.click(boton);
+  }
+
+  function buscarPorDatos(nombre, telefono) {
+    fireEvent.change(screen.getByLabelText('Nombre completo'), {
+      target: { value: nombre },
+    });
+    fireEvent.change(screen.getByLabelText('Teléfono'), {
+      target: { value: telefono },
+    });
+    pulsar(screen.getByRole('button', { name: 'Buscar reservas' }));
+  }
+
+  function buscarMisDosReservas() {
+    fireEvent.click(screen.getByRole('tab', { name: /por nombre y teléfono/i }));
+    buscarPorDatos('Carlos Mendoza', '3101234567');
+    expect(botonesCancelar()).toHaveLength(2);
+  }
+
+  const botonesCancelar = () =>
+    screen.getAllByRole('button', { name: 'Cancelar reserva' });
+  const pregunta = () => screen.getByText('¿Seguro? Esta acción libera el horario.');
+  const exito = () =>
+    screen.getByText(/cancelada exitosamente/i).closest('[role="status"]');
+
+  function esperarSinError(campo) {
+    expect(campo).not.toHaveAttribute('aria-invalid');
+    expect(campo).not.toHaveAttribute('aria-describedby');
+  }
+
+  function esperarError(campo, id, mensaje) {
+    expect(campo).toHaveAttribute('aria-invalid', 'true');
+    expect(campo.getAttribute('aria-describedby').split(' ')).toContain(id);
+    expect(document.getElementById(id)).toHaveTextContent(mensaje);
+    campo
+      .getAttribute('aria-describedby')
+      .split(' ')
+      .forEach((ref) => expect(document.getElementById(ref)).not.toBeNull());
+  }
+
+  test('el código vacío queda asociado a su error, recibe el foco y se limpia al corregirlo', () => {
+    abrirDialogo();
+    const codigo = screen.getByLabelText('Código de reserva');
+    esperarSinError(codigo);
+
+    pulsar(screen.getByRole('button', { name: 'Buscar' }));
+
+    esperarError(codigo, 'mis-reservas-codigo-error', 'escribe el código de tu reserva');
+    expect(codigo).toHaveFocus();
+
+    fireEvent.change(codigo, { target: { value: 'S' } });
+    esperarSinError(codigo);
+  });
+
+  test('el foco va al primer campo con error y cada campo apunta a su mensaje', () => {
+    abrirDialogo();
+    fireEvent.click(screen.getByRole('tab', { name: /por nombre y teléfono/i }));
+    const nombre = screen.getByLabelText('Nombre completo');
+    const telefono = screen.getByLabelText('Teléfono');
+    esperarSinError(nombre);
+    esperarSinError(telefono);
+
+    pulsar(screen.getByRole('button', { name: 'Buscar reservas' }));
+
+    expect(nombre).toHaveFocus();
+    esperarError(nombre, 'mis-reservas-nombre-error', 'escribe tu nombre');
+    esperarError(telefono, 'mis-reservas-telefono-error', 'escribe tu número');
+
+    fireEvent.change(nombre, { target: { value: 'Carlos' } });
+    esperarSinError(nombre);
+    fireEvent.change(telefono, { target: { value: '123' } });
+    esperarSinError(telefono);
+
+    pulsar(screen.getByRole('button', { name: 'Buscar reservas' }));
+
+    expect(telefono).toHaveFocus();
+    esperarSinError(nombre);
+    esperarError(telefono, 'mis-reservas-telefono-error', 'Debe empezar por 3');
+  });
+
+  test('el nombre describe también su aviso, solo o junto al error', () => {
+    abrirDialogo();
+    fireEvent.click(screen.getByRole('tab', { name: /por nombre y teléfono/i }));
+    const nombre = screen.getByLabelText('Nombre completo');
+
+    fireEvent.change(nombre, { target: { value: '123' } });
+    expect(nombre).toHaveAttribute('aria-describedby', 'mis-reservas-nombre-aviso');
+    expect(nombre).not.toHaveAttribute('aria-invalid');
+    expect(document.getElementById('mis-reservas-nombre-aviso')).toHaveTextContent(
+      'Solo letras y espacios'
+    );
+
+    pulsar(screen.getByRole('button', { name: 'Buscar reservas' }));
+
+    expect(nombre).toHaveAttribute(
+      'aria-describedby',
+      'mis-reservas-nombre-aviso mis-reservas-nombre-error'
+    );
+    esperarError(nombre, 'mis-reservas-nombre-error', 'escribe tu nombre');
+  });
+
+  test('la región de resultados existe vacía desde el inicio y recibe el aviso sin resultados', () => {
+    abrirDialogo();
+    const region = screen
+      .getByRole('dialog')
+      .querySelector('.mis-reservas__resultados');
+    expect(region).toHaveAttribute('aria-live', 'polite');
+    expect(region).toBeEmptyDOMElement();
+
+    fireEvent.change(screen.getByLabelText('Código de reserva'), {
+      target: { value: 'SPF-000000' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Buscar' }));
+
+    expect(region).toContainElement(
+      screen.getByText('No encontramos reservas con esos datos.')
+    );
+  });
+
+  test('"Cancelar reserva" enfoca la pregunta y "No" devuelve el foco al botón de esa tarjeta', () => {
+    abrirDialogo();
+    buscarMisDosReservas();
+
+    [1, 0].forEach((indice) => {
+      pulsar(botonesCancelar()[indice]);
+      expect(pregunta()).toHaveFocus();
+      expect(
+        screen.getByRole('group', { name: 'Confirmar cancelación' })
+      ).toContainElement(pregunta());
+
+      pulsar(screen.getByRole('button', { name: 'No' }));
+      expect(botonesCancelar()[indice]).toHaveFocus();
+    });
+
+    // Otro render no le quita el foco al control que lo tenga
+    const verQr = screen.getAllByRole('button', { name: 'Ver QR' })[1];
+    pulsar(verQr);
+    expect(verQr).toHaveFocus();
+  });
+
+  test('al pasar la confirmación de una tarjeta a otra el foco va a la nueva pregunta', () => {
+    abrirDialogo();
+    buscarMisDosReservas();
+
+    pulsar(botonesCancelar()[0]);
+    pulsar(botonesCancelar()[0]); // el de la otra tarjeta
+
+    expect(pregunta()).toHaveFocus();
+  });
+
+  test('cada cancelación con éxito lleva el foco al mensaje, también la segunda', () => {
+    abrirDialogo();
+    buscarMisDosReservas();
+
+    pulsar(botonesCancelar()[0]);
+    pulsar(screen.getByRole('button', { name: 'Sí, cancelar' }));
+    expect(exito()).toHaveFocus();
+
+    pulsar(botonesCancelar()[0]);
+    pulsar(screen.getByRole('button', { name: 'Sí, cancelar' }));
+    expect(exito()).toHaveFocus();
+    // Sin reservas que mostrar, el éxito no va acompañado del aviso sin resultados
+    expect(
+      screen.queryByText('No encontramos reservas con esos datos.')
+    ).not.toBeInTheDocument();
+  });
+
+  test('si la cancelación falla el foco se queda en "Sí, cancelar" y el error se anuncia', () => {
+    abrirDialogo();
+    buscarMisDosReservas();
+    pulsar(botonesCancelar()[0]);
+
+    // El plazo vence con la confirmación abierta
+    vi.setSystemTime(new Date('2026-11-30T07:00:00'));
+    const confirmarCancelacion = screen.getByRole('button', { name: 'Sí, cancelar' });
+    pulsar(confirmarCancelacion);
+
+    expect(screen.getByRole('alert').textContent).toBe(
+      MENSAJES_CANCELACION.fueraDePlazo
+    );
+    expect(confirmarCancelacion).toHaveFocus();
   });
 });

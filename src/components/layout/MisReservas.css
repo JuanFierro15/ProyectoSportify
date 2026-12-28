@@ -222,6 +222,24 @@
   margin-top: 1rem;
 }
 
+/* La región está siempre montada para que se anuncie su contenido: vacía no
+   ocupa espacio (sin `display: none`, que la sacaría del árbol accesible). */
+.mis-reservas__resultados:empty {
+  margin: 0;
+}
+
+.mis-reservas__alerta:focus:not(:focus-visible),
+.mis-reservas__confirmar-texto:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mis-reservas__alerta:focus-visible,
+.mis-reservas__confirmar-texto:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .mis-reservas__vacio {
   margin: 1.5rem 0 0.5rem;
   text-align: center;

@@ -86,6 +86,10 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
   const dialogRef = useRef(null);
   const primerInputRef = useRef(null);
   const tabsRef = useRef([]);
+  const telefonoRef = useRef(null);
+  const preguntaRef = useRef(null);
+  const exitoRef = useRef(null);
+  const volverACancelarRef = useRef(null);
   const abiertoPrevioRef = useRef(abierto);
   const { reservas, canchas, cancelar } = useReservas();
 
@@ -188,6 +192,20 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
     return () => ctx.revert();
   }, [abierto]);
 
+  // Al pedir la confirmación el foco va a la pregunta, y al cancelar con éxito,
+  // al mensaje: el botón que lo tenía se desmonta.
+  useEffect(() => {
+    if (cancelandoId !== null) {
+      preguntaRef.current?.focus();
+    }
+  }, [cancelandoId]);
+
+  useEffect(() => {
+    if (mensajeExito) {
+      exitoRef.current?.focus();
+    }
+  }, [mensajeExito]);
+
   const cambiarPestana = (nuevaPestana) => {
     setPestana(nuevaPestana);
     limpiarResultadosYErrores();
@@ -236,6 +254,7 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
     if (!limpio) {
       setErrCodigo('Por favor, escribe el código de tu reserva.');
       setResultados(null);
+      primerInputRef.current?.focus();
       return;
     }
     setErrCodigo('');
@@ -270,6 +289,8 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
 
     if (hayError) {
       setResultados(null);
+      const primerCampoConError = nombreInput.trim() ? telefonoRef : primerInputRef;
+      primerCampoConError.current?.focus();
       return;
     }
 
@@ -295,6 +316,13 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
   };
 
   if (!abierto) return null;
+
+  const descripcionNombre = [
+    avisoNombre && 'mis-reservas-nombre-aviso',
+    errNombre && 'mis-reservas-nombre-error',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <dialog
@@ -376,13 +404,19 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
                       if (errCodigo) setErrCodigo('');
                     }}
                     autoCapitalize="characters"
+                    aria-invalid={errCodigo ? true : undefined}
+                    aria-describedby={errCodigo ? 'mis-reservas-codigo-error' : undefined}
                   />
                   <button type="submit" className="button mis-reservas__btn-buscar">
                     <Search size={16} aria-hidden="true" />
                     <span>Buscar</span>
                   </button>
                 </div>
-                {errCodigo && <span className="form-error is-visible">{errCodigo}</span>}
+                {errCodigo && (
+                  <span id="mis-reservas-codigo-error" className="form-error is-visible">
+                    {errCodigo}
+                  </span>
+                )}
               </div>
             </form>
           </div>
@@ -410,11 +444,17 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
                     setAvisoNombre(descartaCaracteresNombre(valor) ? AVISO_NOMBRE : '');
                     if (errNombre) setErrNombre('');
                   }}
+                  aria-invalid={errNombre ? true : undefined}
+                  aria-describedby={descripcionNombre || undefined}
                 />
-                <span className="help-text" aria-live="polite">
+                <span id="mis-reservas-nombre-aviso" className="help-text" aria-live="polite">
                   {avisoNombre}
                 </span>
-                {errNombre && <span className="form-error is-visible">{errNombre}</span>}
+                {errNombre && (
+                  <span id="mis-reservas-nombre-error" className="form-error is-visible">
+                    {errNombre}
+                  </span>
+                )}
               </div>
 
               <div className="mis-reservas__campo">
@@ -422,6 +462,7 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
                   Teléfono
                 </label>
                 <input
+                  ref={telefonoRef}
                   id="mis-reservas-telefono"
                   type="tel"
                   className={`mis-reservas__input ${errTelefono ? 'is-invalid-input' : ''}`}
@@ -431,8 +472,14 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
                     setTelefonoInput(limpiarTelefono(e.target.value));
                     if (errTelefono) setErrTelefono('');
                   }}
+                  aria-invalid={errTelefono ? true : undefined}
+                  aria-describedby={errTelefono ? 'mis-reservas-telefono-error' : undefined}
                 />
-                {errTelefono && <span className="form-error is-visible">{errTelefono}</span>}
+                {errTelefono && (
+                  <span id="mis-reservas-telefono-error" className="form-error is-visible">
+                    {errTelefono}
+                  </span>
+                )}
               </div>
 
               <button type="submit" className="button expanded mis-reservas__btn-buscar-datos">
@@ -444,7 +491,12 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
         )}
 
         {mensajeExito && (
-          <div className="callout success mis-reservas__alerta" role="status">
+          <div
+            ref={exitoRef}
+            tabIndex={-1}
+            className="callout success mis-reservas__alerta"
+            role="status"
+          >
             <CheckCircle2 size={16} aria-hidden="true" />
             <span>{mensajeExito}</span>
           </div>
@@ -457,162 +509,182 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
           </div>
         )}
 
-        {resultados !== null && (
-          <div className="mis-reservas__resultados" aria-live="polite">
-            {resultados.length === 0 ? (
-              !mensajeExito && (
-                <p className="mis-reservas__vacio">No encontramos reservas con esos datos.</p>
-              )
-            ) : (
-              <ul className="mis-reservas__lista">
-                {resultados.map((r) => {
-                  const jornadasTorneo =
-                    r.subtipo === 'torneo' ? extraerJornadasDeReserva(r) : [];
-                  const tieneFasesTorneo = jornadasTorneo.length > 0;
-                  const horas = horasDeReserva(r);
-                  const horario = tieneFasesTorneo
-                    ? (() => {
-                        const bloquesR = Array.isArray(r.bloques) ? r.bloques : [];
-                        const fasesUnicas = new Set(bloquesR.map((b) => b.ronda)).size;
-                        const totalJ =
-                          fasesUnicas > 1
-                            ? fasesUnicas
-                            : bloquesR.length > 1
-                            ? bloquesR.length
-                            : jornadasTorneo.length;
-                        return totalJ > 1
-                          ? `${totalJ} jornadas`
-                          : formatearHorasDeJornada(jornadasTorneo[0], canchas);
-                      })()
-                    : horas.length > 0
-                    ? `${horas[0]} a ${finDeFranja(horas[horas.length - 1])}`
-                    : 'Horario';
-                  const tipo = obtenerTipoEtiqueta(r);
-                  const canchasTexto = obtenerNombresCanchas(r, canchas);
-                  const verif = verificarCancelable(r, new Date());
-                  const qrVisible = qrVisibleId === r.id;
+        <div className="mis-reservas__resultados" aria-live="polite">
+          {resultados === null ? null : resultados.length === 0 ? (
+            !mensajeExito && (
+              <p className="mis-reservas__vacio">No encontramos reservas con esos datos.</p>
+            )
+          ) : (
+            <ul className="mis-reservas__lista">
+              {resultados.map((r) => {
+                const jornadasTorneo =
+                  r.subtipo === 'torneo' ? extraerJornadasDeReserva(r) : [];
+                const tieneFasesTorneo = jornadasTorneo.length > 0;
+                const horas = horasDeReserva(r);
+                const horario = tieneFasesTorneo
+                  ? (() => {
+                      const bloquesR = Array.isArray(r.bloques) ? r.bloques : [];
+                      const fasesUnicas = new Set(bloquesR.map((b) => b.ronda)).size;
+                      const totalJ =
+                        fasesUnicas > 1
+                          ? fasesUnicas
+                          : bloquesR.length > 1
+                          ? bloquesR.length
+                          : jornadasTorneo.length;
+                      return totalJ > 1
+                        ? `${totalJ} jornadas`
+                        : formatearHorasDeJornada(jornadasTorneo[0], canchas);
+                    })()
+                  : horas.length > 0
+                  ? `${horas[0]} a ${finDeFranja(horas[horas.length - 1])}`
+                  : 'Horario';
+                const tipo = obtenerTipoEtiqueta(r);
+                const canchasTexto = obtenerNombresCanchas(r, canchas);
+                const verif = verificarCancelable(r, new Date());
+                const qrVisible = qrVisibleId === r.id;
 
-                  const qrData = textoQr({
-                    codigo: r.codigo,
-                    tipo,
-                    fecha: fechaCompleta(r.fecha),
-                    horario,
-                    canchas: [canchasTexto],
-                    nombre: r.nombre || '',
-                    telefono: r.telefono || '',
-                    total: r.total || 0,
-                    torneo: r.torneo,
-                  });
+                const qrData = textoQr({
+                  codigo: r.codigo,
+                  tipo,
+                  fecha: fechaCompleta(r.fecha),
+                  horario,
+                  canchas: [canchasTexto],
+                  nombre: r.nombre || '',
+                  telefono: r.telefono || '',
+                  total: r.total || 0,
+                  torneo: r.torneo,
+                });
 
-                  return (
-                    <li key={r.id || r.codigo} className="mis-reservas__tarjeta">
-                      <div className="mis-reservas__tarjeta-cabecera">
-                        <div>
-                          <span className="mis-reservas__tarjeta-tipo">{tipo}</span>
-                          <strong className="mis-reservas__tarjeta-codigo">{r.codigo}</strong>
-                        </div>
-                        <span className="mis-reservas__tarjeta-precio">
-                          {formatoPrecio.format(r.total || 0)}
-                        </span>
+                return (
+                  <li key={r.id || r.codigo} className="mis-reservas__tarjeta">
+                    <div className="mis-reservas__tarjeta-cabecera">
+                      <div>
+                        <span className="mis-reservas__tarjeta-tipo">{tipo}</span>
+                        <strong className="mis-reservas__tarjeta-codigo">{r.codigo}</strong>
                       </div>
+                      <span className="mis-reservas__tarjeta-precio">
+                        {formatoPrecio.format(r.total || 0)}
+                      </span>
+                    </div>
 
-                      <div className="mis-reservas__tarjeta-detalles">
-                        <p className="mis-reservas__tarjeta-canchas">{canchasTexto}</p>
-                        {tieneFasesTorneo ? (
-                          <ul className="mis-reservas__torneo-fases">
-                            {jornadasTorneo.map((j, idx) => (
-                              <li
-                                key={j.ronda || idx}
-                                className="mis-reservas__torneo-fase"
-                              >
-                                <strong>{j.nombreRonda}:</strong>{' '}
-                                {j.fecha
-                                  ? fechaCompleta(j.fecha)
-                                  : fechaCompleta(r.fecha)}{' '}
-                                · {formatearHorasDeJornada(j, canchas)}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p className="mis-reservas__tarjeta-fecha">
-                            {fechaCompleta(r.fecha)} · {horario}
-                          </p>
-                        )}
-                      </div>
-
-                      {qrVisible && (
-                        <div className="mis-reservas__qr-caja">
-                          <QRCodeCanvas
-                            value={qrData}
-                            size={160}
-                            level="M"
-                            marginSize={2}
-                            bgColor="#ffffff"
-                            fgColor="#141414"
-                            title={`Código QR de la reserva ${r.codigo}`}
-                          />
-                          <p className="mis-reservas__qr-aviso">
-                            Muestra este código al llegar a las canchas.
-                          </p>
-                        </div>
-                      )}
-
-                      {cancelandoId === r.id ? (
-                        <div className="mis-reservas__confirmar callout warning">
-                          <p className="mis-reservas__confirmar-texto">
-                            ¿Seguro? Esta acción libera el horario.
-                          </p>
-                          <div className="mis-reservas__confirmar-acciones">
-                            <button
-                              type="button"
-                              className="button alert small"
-                              onClick={() => ejecutarCancelacion(r.id)}
+                    <div className="mis-reservas__tarjeta-detalles">
+                      <p className="mis-reservas__tarjeta-canchas">{canchasTexto}</p>
+                      {tieneFasesTorneo ? (
+                        <ul className="mis-reservas__torneo-fases">
+                          {jornadasTorneo.map((j, idx) => (
+                            <li
+                              key={j.ronda || idx}
+                              className="mis-reservas__torneo-fase"
                             >
-                              Sí, cancelar
-                            </button>
-                            <button
-                              type="button"
-                              className="button secondary hollow small"
-                              onClick={() => setCancelandoId(null)}
-                            >
-                              No
-                            </button>
-                          </div>
-                        </div>
+                              <strong>{j.nombreRonda}:</strong>{' '}
+                              {j.fecha
+                                ? fechaCompleta(j.fecha)
+                                : fechaCompleta(r.fecha)}{' '}
+                              · {formatearHorasDeJornada(j, canchas)}
+                            </li>
+                          ))}
+                        </ul>
                       ) : (
-                        <div className="mis-reservas__acciones">
+                        <p className="mis-reservas__tarjeta-fecha">
+                          {fechaCompleta(r.fecha)} · {horario}
+                        </p>
+                      )}
+                    </div>
+
+                    {qrVisible && (
+                      <div className="mis-reservas__qr-caja">
+                        <QRCodeCanvas
+                          value={qrData}
+                          size={160}
+                          level="M"
+                          marginSize={2}
+                          bgColor="#ffffff"
+                          fgColor="#141414"
+                          title={`Código QR de la reserva ${r.codigo}`}
+                        />
+                        <p className="mis-reservas__qr-aviso">
+                          Muestra este código al llegar a las canchas.
+                        </p>
+                      </div>
+                    )}
+
+                    {cancelandoId === r.id ? (
+                      <div
+                        className="mis-reservas__confirmar callout warning"
+                        role="group"
+                        aria-label="Confirmar cancelación"
+                      >
+                        <p
+                          ref={preguntaRef}
+                          tabIndex={-1}
+                          className="mis-reservas__confirmar-texto"
+                        >
+                          ¿Seguro? Esta acción libera el horario.
+                        </p>
+                        <div className="mis-reservas__confirmar-acciones">
                           <button
                             type="button"
-                            className="button hollow small mis-reservas__btn-qr"
-                            onClick={() => setQrVisibleId(qrVisible ? null : r.id)}
+                            className="button alert small"
+                            onClick={() => ejecutarCancelacion(r.id)}
                           >
-                            <QrCode size={15} aria-hidden="true" />
-                            <span>{qrVisible ? 'Ocultar QR' : 'Ver QR'}</span>
+                            Sí, cancelar
                           </button>
-
-                          {verif.ok ? (
-                            <button
-                              type="button"
-                              className="button alert hollow small mis-reservas__btn-cancelar"
-                              onClick={() => {
-                                setCancelandoId(r.id);
-                                setErrorCancelacion(null);
-                              }}
-                            >
-                              Cancelar reserva
-                            </button>
-                          ) : (
-                            <p className="mis-reservas__no-cancelable">{verif.error}</p>
-                          )}
+                          <button
+                            type="button"
+                            className="button secondary hollow small"
+                            onClick={() => {
+                              volverACancelarRef.current = r.id;
+                              setCancelandoId(null);
+                            }}
+                          >
+                            No
+                          </button>
                         </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-        )}
+                      </div>
+                    ) : (
+                      <div className="mis-reservas__acciones">
+                        <button
+                          type="button"
+                          className="button hollow small mis-reservas__btn-qr"
+                          onClick={() => setQrVisibleId(qrVisible ? null : r.id)}
+                        >
+                          <QrCode size={15} aria-hidden="true" />
+                          <span>{qrVisible ? 'Ocultar QR' : 'Ver QR'}</span>
+                        </button>
+
+                        {verif.ok ? (
+                          <button
+                            ref={(el) => {
+                              // Con "No" este botón se monta de nuevo y
+                              // recupera el foco.
+                              if (volverACancelarRef.current === r.id) {
+                                volverACancelarRef.current = null;
+                                el?.focus();
+                              }
+                            }}
+                            type="button"
+                            className="button alert hollow small mis-reservas__btn-cancelar"
+                            onClick={() => {
+                              setCancelandoId(r.id);
+                              setErrorCancelacion(null);
+                              // Sin esto, una segunda cancelación dejaría el
+                              // mismo mensaje y no lo enfocaría ni anunciaría.
+                              setMensajeExito(null);
+                            }}
+                          >
+                            Cancelar reserva
+                          </button>
+                        ) : (
+                          <p className="mis-reservas__no-cancelable">{verif.error}</p>
+                        )}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       </div>
     </dialog>
   );

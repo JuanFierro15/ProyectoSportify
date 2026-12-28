@@ -208,6 +208,7 @@ function VistaCanchas() {
 
   const rootRef = useRef(null);
   const tituloRef = useRef(null);
+  const tituloConfirmadaRef = useRef(null);
   const tituloDescartadaRef = useRef(null);
   const tabsRef = useRef([]);
 
@@ -358,6 +359,15 @@ function VistaCanchas() {
       window.scrollTo({ top: 0 });
     }
   }, [reserva.confirmado]);
+
+  // El foco pasa al título de la confirmación una vez por reserva: depende del
+  // código, así que otro render no lo vuelve a tomar.
+  const codigoConfirmado = reserva.confirmado?.codigo;
+  useEffect(() => {
+    if (codigoConfirmado) {
+      tituloConfirmadaRef.current?.focus({ preventScroll: true });
+    }
+  }, [codigoConfirmado]);
 
   const confirmacionDescartada = Boolean(reserva.confirmado?.descartada);
 
@@ -636,6 +646,7 @@ function VistaCanchas() {
                 textoQr={reserva.confirmado.textoQr}
                 resumen={reserva.confirmado.resumen}
                 onListo={cerrarVista}
+                tituloRef={tituloConfirmadaRef}
               />
             </div>
           )

@@ -757,3 +757,147 @@ describe('VistaCanchas — Confirmación descartada por choque (#61)', () => {
     expect(screen.queryByText(/ya no está libre/i)).toBeNull();
   });
 });
+
+describe('VistaCanchas — Foco al confirmar (#89)', () => {
+  const setItemOriginal = Storage.prototype.setItem;
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-09T07:00:00'));
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.useRealTimers();
+    window.history.pushState({}, '', '/');
+  });
+
+  const tituloConfirmada = () =>
+    screen.getByRole('heading', { name: 'Reserva confirmada' });
+
+  function confirmar() {
+    const boton = screen.getByRole('button', { name: 'Confirmar reserva' });
+    boton.focus();
+    fireEvent.click(boton);
+  }
+
+  function reservarCancha(container) {
+    const hora = container.querySelector('.formulario-reserva__hora:not(:disabled)');
+    fireEvent.click(hora);
+    fireEvent.change(screen.getByLabelText('Nombre'), {
+      target: { value: 'Laura Gómez' },
+    });
+    confirmar();
+    return hora.getAttribute('data-hora');
+  }
+
+  it('en modo cancha enfoca el título sin mover el scroll y no vuelve a tomar el foco en otro render', () => {
+    const espiaFoco = vi.spyOn(HTMLElement.prototype, 'focus');
+    const { container } = renderVistaConAviso('/reservar/padel');
+    const base = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+
+    reservarCancha(container);
+
+    const titulo = tituloConfirmada();
+    expect(titulo).toHaveFocus();
+    const llamada = espiaFoco.mock.contexts.indexOf(titulo);
+    expect(espiaFoco.mock.calls[llamada]).toEqual([{ preventScroll: true }]);
+
+    const copiar = screen.getByRole('button', { name: 'Copiar código' });
+    copiar.focus();
+    // Otra pestaña reserva en otra cancha: la página se vuelve a pintar
+    despacharChoqueStorage({
+      setItemOriginal,
+      base,
+      canchaId: 'padel-2',
+      fecha: '2026-11-09',
+      hora: '16:00',
+      codigoExterno: 'SPF-OTRA2',
+    });
+
+    expect(copiar).toHaveFocus();
+  });
+
+  it('en una segunda reserva sin recargar el foco vuelve a llegar al título', () => {
+    const { container } = renderVistaConAviso('/reservar/padel');
+    const base = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
+
+    const espiaSetItem = vi
+      .spyOn(Storage.prototype, 'setItem')
+      .mockImplementation(() => {
+        throw new DOMException('QuotaExceededError', 'QuotaExceededError');
+      });
+    const hora = reservarCancha(container);
+    expect(tituloConfirmada()).toHaveFocus();
+
+    despacharChoqueStorage({
+      setItemOriginal,
+      base,
+      canchaId: 'padel-1',
+      fecha: '2026-11-09',
+      hora,
+    });
+    espiaSetItem.mockRestore();
+    fireEvent.click(screen.getByRole('button', { name: 'Elegir otro horario' }));
+
+    reservarCancha(container);
+
+    expect(tituloConfirmada()).toHaveFocus();
+  });
+
+  it('en modo cumpleaños enfoca el título', () => {
+    const { container } = renderVistaConAviso('/reservar/padel');
+    fireEvent.click(screen.getByRole('button', { name: 'Cumpleaños' }));
+    fireEvent.change(screen.getByLabelText('Invitados'), { target: { value: '20' } });
+
+    reservarCancha(container);
+
+    expect(tituloConfirmada()).toHaveFocus();
+  });
+
+  function programarTorneo({ horasFinal }) {
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar al evento' }));
+    const fases = [
+      { tab: /Cuartos de final/i, seccion: 'Fase 1: Cuartos de final', nombre: 'Cuartos de final', horas: ['11:00', '12:00'] },
+      { tab: /Semifinal/i, seccion: 'Fase 2: Semifinal', nombre: 'Semifinal', horas: ['11:00'] },
+      { tab: /^Final\b/i, seccion: 'Fase 3: Final', nombre: 'Final', horas: horasFinal },
+    ];
+    fases.forEach((fase, i) => {
+      fireEvent.click(screen.getByRole('tab', { name: fase.tab }));
+      const dias = within(screen.getByLabelText(fase.seccion))
+        .getByRole('group', { name: 'Elige el día' })
+        .querySelectorAll('button');
+      fireEvent.click(dias[i + 1]);
+      fase.horas.forEach((hora) => {
+        fireEvent.click(
+          screen.getByRole('button', { name: `${fase.nombre}, Cancha 1, ${hora}` })
+        );
+      });
+    });
+    fireEvent.change(screen.getByLabelText('Nombre'), {
+      target: { value: 'Laura Gómez' },
+    });
+  }
+
+  it('en modo torneo enfoca el título', () => {
+    renderVistaConAviso('/reservar/padel?modo=torneo');
+    programarTorneo({ horasFinal: ['11:00'] });
+
+    confirmar();
+
+    expect(tituloConfirmada()).toHaveFocus();
+  });
+
+  it('en torneo, al confirmar con "Reservar igual" desde el diálogo, enfoca el título', () => {
+    renderVistaConAviso('/reservar/padel?modo=torneo');
+    programarTorneo({ horasFinal: ['10:00', '11:00'] });
+
+    confirmar();
+    const reservarIgual = screen.getByRole('button', { name: 'Reservar igual' });
+    reservarIgual.focus();
+    fireEvent.click(reservarIgual);
+
+    expect(tituloConfirmada()).toHaveFocus();
+  });
+});
