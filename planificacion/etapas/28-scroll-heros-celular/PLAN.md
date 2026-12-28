@@ -1,6 +1,6 @@
 # Etapa 28: scroll natural de los heros en celular
 
-Estado: **en curso** (plan aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
+Estado: **cerrada** (plan aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
 
 Issue: #94. Un PR, rama `feat/scroll-heros-celular`, bloques `h1` y `h2`. Nivel normal: solo cambia la navegación del inicio, sin datos ni despliegue.
 
