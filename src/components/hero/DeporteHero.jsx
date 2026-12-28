@@ -11,6 +11,7 @@ import {
   heroEstaReproduciendo,
   mostrarHeroEnfocado,
   registrarHeroSnap,
+  ultimaEntradaTactil,
 } from './controladorSnapHero';
 import './DeporteHero.css';
 
@@ -27,11 +28,14 @@ const PX_POR_SEGUNDO = 150;
 // interpola y "asienta" en pocos frames al soltar el scroll.
 const SUAVIZADO = 0.3;
 
+// Segundos antes del final donde se detiene el video cuando manda el dedo.
+const MARGEN_ULTIMO_CUADRO = 0.1;
+
 // Sin margen extra: la primera medición ocurre antes de `loadedmetadata`,
 // cuando el pin usa la duración de respaldo (1 s = 150 px), por lo que un
 // margen de precarga alcanzaba al hero siguiente y lo descargaba al cargar.
 // Así solo se precarga el hero ya visible; el siguiente lo precarga
-// `controladorSnapHero.js` al iniciar la reproducción.
+// `controladorSnapHero.js` al iniciar la reproducción o al tocar el hero.
 const MARGEN_PRECARGA_VISIBLE = '0px';
 
 /**
@@ -58,10 +62,11 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  * Comportamiento:
  *  - Ocupa 100vh con el video cubriendo la sección (object-fit: cover) + overlay.
  *  - La sección se ancla (`pin: true`) durante un tramo proporcional a la
- *    duración del video (`duración * PX_POR_SEGUNDO`): tras un gesto hacia abajo
- *    el video se reproduce solo mientras el scroll avanza con él, y hacia arriba
- *    el `currentTime` del `<video>` sigue al scroll con scrub; al terminar el
- *    tramo pasa a la siguiente sección.
+ *    duración del video (`duración * PX_POR_SEGUNDO`): con rueda, trackpad o
+ *    teclado, tras un gesto hacia abajo el video se reproduce solo mientras el
+ *    scroll avanza con él y al terminar pasa a la siguiente sección, y hacia
+ *    arriba el `currentTime` del `<video>` sigue al scroll con scrub. Con el
+ *    dedo sigue al scroll en los dos sentidos.
  *  - Fluidez: el video NO se mueve directamente desde la timeline de GSAP.
  *    El ScrollTrigger sólo guarda el progreso objetivo y un bucle en
  *    `gsap.ticker` acerca `currentTime` a ese objetivo con easing (SUAVIZADO),
@@ -75,13 +80,20 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *  - Navegación por secciones (snap): coordinada por un controlador único compartido
  *    (`controladorSnapHero.js`) con estado y listeners globales. Cada hero tiene
  *    dos puntos estables: inicio (reposo 0.15, texto y CTA visibles) y final
- *    (`st.end`, último cuadro). Dentro de la zona de heros intercepta el gesto al
- *    empezar (`wheel`, `touchmove` > 30 px o teclas) para reproducir de inmediato
- *    hacia abajo desde inicio, deslizar al inicio del siguiente (o `#eventos`) desde
- *    final, rebobinar al inicio hacia arriba desde final o deslizar al final del
- *    hero anterior hacia arriba desde inicio; al terminar el video desliza al
- *    inicio del siguiente hero en pausa (o a `#eventos`), y si el scroll se
- *    detiene entre puntos estables acomoda al más cercano.
+ *    (`st.end`, último cuadro).
+ *    - Rueda, trackpad y teclado: dentro de la zona de heros intercepta el gesto
+ *      al empezar (`wheel` o teclas) para reproducir de inmediato hacia abajo
+ *      desde inicio, deslizar al inicio del siguiente (o `#eventos`) desde
+ *      final, rebobinar al inicio hacia arriba desde final o deslizar al final
+ *      del hero anterior hacia arriba desde inicio; al terminar el video desliza
+ *      al inicio del siguiente hero en pausa (o a `#eventos`), y si el scroll se
+ *      detiene entre puntos estables acomoda al más cercano.
+ *    - Dedo: dentro de un hero el scroll es el nativo; no se intercepta el
+ *      gesto ni se reproduce el video (sigue al scroll y se detiene 0,1 s antes
+ *      de su final), y soltar no mueve la página. Solo en el hueco entre dos
+ *      secciones, al soltar o cuando llega la inercia, desliza hacia donde iba
+ *      el gesto (~0,65 s): abajo, al reposo del siguiente hero o a `#eventos`;
+ *      arriba, al final del hero de arriba.
  *  - Todo dentro de `gsap.matchMedia()` con `mm.revert()` en el cleanup.
  *  - `ScrollTrigger.refresh()` cuando el video reporta su duración, para que el
  *    largo del pin (que depende de esa duración) quede bien medido.
@@ -186,7 +198,10 @@ function DeporteHero({
         if (heroEstaReproduciendo(seccion)) return;
         const dur = video?.duration;
         if (!dur || video?.seeking) return; // aún buscando -> no pedir otro seek
-        const objetivo = progresoObjetivo * dur;
+        // Con el dedo no se llega al final: algunos celulares dejan de dibujar
+        // un video terminado.
+        const tope = ultimaEntradaTactil() ? dur - MARGEN_ULTIMO_CUADRO : dur;
+        const objetivo = Math.min(progresoObjetivo * dur, tope);
         const delta = objetivo - video.currentTime;
         if (Math.abs(delta) < 0.033) return; // ~1 frame: nada que hacer
         video.currentTime += delta * SUAVIZADO;

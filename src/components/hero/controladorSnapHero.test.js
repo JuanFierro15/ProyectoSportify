@@ -145,15 +145,18 @@ describe('controladorSnapHero', () => {
     });
 
     const addWheel = spyWinAdd.mock.calls.filter(([ev]) => ev === 'wheel');
-    const addTouchMove = spyWinAdd.mock.calls.filter(
-      ([ev]) => ev === 'touchmove'
-    );
     const addClick = spyWinAdd.mock.calls.filter(([ev]) => ev === 'click');
     const addScrollEnd = spySTAdd.mock.calls.filter(([ev]) => ev === 'scrollEnd');
     expect(addWheel).toHaveLength(1);
     expect(addWheel[0][2]).toEqual({ passive: false });
-    expect(addTouchMove).toHaveLength(1);
-    expect(addTouchMove[0][2]).toEqual({ passive: false });
+    expect(
+      spyWinAdd.mock.calls.filter(([ev]) => ev === 'touchmove')
+    ).toHaveLength(0);
+    const addSoltar = ['touchend', 'touchcancel'].map((evento) => {
+      const altas = spyWinAdd.mock.calls.filter(([ev]) => ev === evento);
+      expect(altas).toHaveLength(1);
+      return altas[0];
+    });
     expect(addClick).toHaveLength(1);
     expect(addClick[0][2]).toEqual({ capture: true, passive: true });
     expect(addScrollEnd).toHaveLength(1);
@@ -173,9 +176,6 @@ describe('controladorSnapHero', () => {
     d2();
 
     const removeWheel = spyWinRemove.mock.calls.filter(([ev]) => ev === 'wheel');
-    const removeTouchMove = spyWinRemove.mock.calls.filter(
-      ([ev]) => ev === 'touchmove'
-    );
     const removeClick = spyWinRemove.mock.calls.filter(([ev]) => ev === 'click');
     const removeScrollEnd = spySTRemove.mock.calls.filter(
       ([ev]) => ev === 'scrollEnd'
@@ -183,14 +183,16 @@ describe('controladorSnapHero', () => {
     expect(removeWheel).toHaveLength(1);
     expect(removeWheel[0][1]).toBe(addWheel[0][1]);
     expect(removeWheel[0][2]).toEqual({ passive: false });
-    expect(removeTouchMove).toHaveLength(1);
-    expect(removeTouchMove[0][1]).toBe(addTouchMove[0][1]);
-    expect(removeTouchMove[0][2]).toEqual({ passive: false });
     expect(removeClick).toHaveLength(1);
     expect(removeClick[0][1]).toBe(addClick[0][1]);
     expect(removeClick[0][2]).toEqual({ capture: true });
     expect(removeScrollEnd).toHaveLength(1);
     expect(removeScrollEnd[0][1]).toBe(addScrollEnd[0][1]);
+    for (const [evento, fn] of addSoltar) {
+      const bajas = spyWinRemove.mock.calls.filter(([ev]) => ev === evento);
+      expect(bajas).toHaveLength(1);
+      expect(bajas[0][1]).toBe(fn);
+    }
   });
 
   it('inicia reproducción nativa tras un gesto hacia abajo y parada en progreso 0.5', () => {
@@ -767,66 +769,222 @@ describe('controladorSnapHero', () => {
     expect(heroEstaReproduciendo(seccion)).toBe(false);
   });
 
-  it('con dedoAbajo (touchstart sin touchend), scrollEnd no actúa; tras touchend y 200 ms sin inercia sí actúa', () => {
+  it('con entrada táctil, scrollEnd no mueve la página con el dedo abajo, al soltar ni al detenerse la inercia, tampoco al repetir el gesto', () => {
     vi.useFakeTimers();
-    const seccion = document.createElement('section');
     const video = crearVideoMock({ duration: 10 });
     registrar({
-      seccion,
+      seccion: document.createElement('section'),
       video,
       st: { start: 0, end: 1000 },
       progresoObjetivo: () => 0.5,
     });
 
-    window.dispatchEvent(new Event('touchstart'));
-    window.dispatchEvent(new Event('touchmove'));
-    fijarScrollY(500);
-    window.dispatchEvent(new Event('scroll'));
+    for (const [conDedo, trasInercia] of [
+      [500, 560],
+      [700, 760],
+    ]) {
+      window.dispatchEvent(crearEventoTouch('touchstart', 300));
+      window.dispatchEvent(crearEventoTouch('touchmove', 100));
+      fijarScrollY(conDedo);
+      dispararScrollEnd();
+      vi.advanceTimersByTime(10000);
 
-    dispararScrollEnd();
+      window.dispatchEvent(crearEventoTouch('touchend'));
+      vi.advanceTimersByTime(10000);
+      dispararScrollEnd();
+
+      fijarScrollY(trasInercia);
+      dispararScrollEnd();
+      vi.advanceTimersByTime(10000);
+    }
+
     expect(gsap.to).not.toHaveBeenCalled();
-
-    window.dispatchEvent(new Event('touchend'));
-    vi.advanceTimersByTime(199);
-    expect(gsap.to).not.toHaveBeenCalled();
-
-    vi.advanceTimersByTime(1);
-    expect(gsap.to).toHaveBeenCalledTimes(1);
-    expect(tweens[0].vars.scrollTo.y).toBe(150);
-
-    vi.useRealTimers();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    expect(video.play).not.toHaveBeenCalled();
   });
 
-  it('tras touchend, si scrollY cambia por inercia antes de 200 ms, el timeout no actúa', () => {
+  it('con entrada táctil, touchcancel no mueve la página aunque luego llegue scrollEnd', () => {
     vi.useFakeTimers();
-    const seccion = document.createElement('section');
-    const video = crearVideoMock({ duration: 10 });
     registrar({
-      seccion,
-      video,
+      seccion: document.createElement('section'),
+      video: crearVideoMock({ duration: 10 }),
       st: { start: 0, end: 1000 },
       progresoObjetivo: () => 0.5,
     });
 
-    window.dispatchEvent(new Event('touchstart'));
-    window.dispatchEvent(new Event('touchmove'));
+    window.dispatchEvent(crearEventoTouch('touchstart', 300));
     fijarScrollY(500);
-    window.dispatchEvent(new Event('scroll'));
-    window.dispatchEvent(new Event('touchend'));
-
-    // La inercia mueve scrollY antes de que venzan los 200 ms.
-    fijarScrollY(560);
-    vi.advanceTimersByTime(200);
-    expect(gsap.to).not.toHaveBeenCalled();
-
-    // El nuevo touchstart también limpia cualquier timeout previo y touchcancel libera dedoAbajo.
-    window.dispatchEvent(new Event('touchstart'));
-    window.dispatchEvent(new Event('touchcancel'));
+    window.dispatchEvent(crearEventoTouch('touchcancel'));
+    vi.advanceTimersByTime(10000);
     dispararScrollEnd();
+
+    expect(gsap.to).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('touchstart durante un deslizamiento lo cancela y la página se queda donde está', () => {
+    registrar({
+      seccion: document.createElement('section'),
+      video: crearVideoMock({ duration: 10 }),
+      st: { start: 0, end: 1000 },
+      progresoObjetivo: () => 1,
+    });
+
+    fijarScrollY(1000);
+    window.dispatchEvent(crearEventoWheel(-120));
+    expect(gsap.to).toHaveBeenCalledTimes(1);
+
+    fijarScrollY(600);
+    window.dispatchEvent(crearEventoTouch('touchstart', 300));
+    dispararScrollEnd();
+
+    expect(tweens[0].kill).toHaveBeenCalledTimes(1);
+    expect(gsap.to).toHaveBeenCalledTimes(1);
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    expect(window.scrollY).toBe(600);
+  });
+
+  it.each([
+    ['en el primer hero', 500, ['metadata', 'auto', 'metadata']],
+    ['en el segundo hero', 2500, ['metadata', 'metadata', 'auto']],
+    ['en el último hero', 4500, ['metadata', 'metadata', 'metadata']],
+    ['antes de la zona', 50, ['metadata', 'metadata', 'metadata']],
+    ['después de la zona', 6000, ['metadata', 'metadata', 'metadata']],
+  ])('touchstart %s precarga solo el video del hero siguiente', (_caso, y, esperado) => {
+    const videos = [0, 1, 2].map(() => crearVideoMock());
+    [100, 2000, 4000].forEach((start, i) => {
+      registrar({
+        seccion: document.createElement('section'),
+        video: videos[i],
+        st: { start, end: start + 1000 },
+        progresoObjetivo: () => 0,
+      });
+    });
+
+    fijarScrollY(y);
+    window.dispatchEvent(crearEventoTouch('touchstart', 300));
+
+    expect(videos.map((v) => v.preload)).toEqual(esperado);
+  });
+
+  const conPuntero = (pointerType) =>
+    Object.assign(new Event('pointerdown'), { pointerType });
+  const teclaEn = (etiqueta, key, extra = {}) => {
+    const objetivo = document.createElement(etiqueta);
+    document.body.appendChild(objetivo);
+    objetivo.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key,
+        bubbles: true,
+        cancelable: true,
+        ...extra,
+      })
+    );
+    objetivo.remove();
+  };
+
+  function prepararTrasToque() {
+    registrar({
+      seccion: document.createElement('section'),
+      video: crearVideoMock({ duration: 10 }),
+      st: { start: 0, end: 1000 },
+      progresoObjetivo: () => 0.15,
+    });
+    window.dispatchEvent(crearEventoTouch('touchstart', 300));
+    // En el reposo del primer hero, subir no dispara ninguna acción.
+    fijarScrollY(150);
+  }
+
+  it.each([
+    ['la rueda', () => window.dispatchEvent(crearEventoWheel(-120))],
+    ['una tecla de dirección', () => teclaEn('div', 'ArrowUp')],
+    ['la tecla End', () => teclaEn('div', 'End')],
+    ['pointerdown de mouse', () => window.dispatchEvent(conPuntero('mouse'))],
+  ])('tras una entrada táctil, %s devuelve el acomodo al detenerse', (_caso, entrada) => {
+    prepararTrasToque();
+
+    entrada();
+    fijarScrollY(500);
+    dispararScrollEnd();
+
     expect(gsap.to).toHaveBeenCalledTimes(1);
     expect(tweens[0].vars.scrollTo.y).toBe(150);
+  });
 
-    vi.useRealTimers();
+  it.each([
+    [
+      'Ctrl + rueda',
+      () => window.dispatchEvent(crearEventoWheel(-120, { ctrlKey: true })),
+    ],
+    [
+      'la rueda en un campo editable',
+      () => {
+        const campo = document.createElement('input');
+        document.body.appendChild(campo);
+        campo.dispatchEvent(crearEventoWheel(-120));
+        campo.remove();
+      },
+    ],
+    ['una tecla en un campo editable', () => teclaEn('textarea', 'ArrowUp')],
+    ['una tecla que no es de scroll', () => teclaEn('div', 'a')],
+    [
+      'una tecla con modificador',
+      () => teclaEn('div', 'ArrowUp', { altKey: true }),
+    ],
+    ['Espacio sobre un botón', () => teclaEn('button', ' ')],
+    ['pointerdown táctil', () => window.dispatchEvent(conPuntero('touch'))],
+  ])('tras una entrada táctil, %s no devuelve el acomodo', (_caso, entrada) => {
+    prepararTrasToque();
+
+    entrada();
+    fijarScrollY(500);
+    dispararScrollEnd();
+
+    expect(gsap.to).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it('al desregistrar todos los heros y registrar uno nuevo no queda recuerdo de la entrada táctil', () => {
+    const hero = () => ({
+      seccion: document.createElement('section'),
+      video: crearVideoMock({ duration: 10 }),
+      st: { start: 0, end: 1000 },
+      progresoObjetivo: () => 0.5,
+    });
+    const desregistrar = registrar(hero());
+    window.dispatchEvent(crearEventoTouch('touchstart', 300));
+    desregistrar();
+    registrar(hero());
+
+    fijarScrollY(500);
+    // `dispararScrollEnd` descarta una función que se quitó y se volvió a
+    // añadir: aquí se llama la del último alta.
+    const [, alDetenerse] = spySTAdd.mock.calls.findLast(
+      ([ev]) => ev === 'scrollEnd'
+    );
+    alDetenerse();
+
+    expect(gsap.to).toHaveBeenCalledTimes(1);
+    expect(tweens[0].vars.scrollTo.y).toBe(150);
+  });
+
+  it('touchstart y pointerdown se registran como pasivos y se quitan con la misma función', () => {
+    const desregistrar = registrar({
+      seccion: document.createElement('section'),
+      video: crearVideoMock(),
+      st: { start: 0, end: 1000 },
+      progresoObjetivo: () => 0,
+    });
+    desregistrar();
+
+    for (const evento of ['touchstart', 'pointerdown']) {
+      const altas = spyWinAdd.mock.calls.filter(([ev]) => ev === evento);
+      const bajas = spyWinRemove.mock.calls.filter(([ev]) => ev === evento);
+      expect(altas).toHaveLength(1);
+      expect(altas[0][2]).toEqual({ passive: true });
+      expect(bajas).toHaveLength(1);
+      expect(bajas[0][1]).toBe(altas[0][1]);
+    }
   });
 
   it('al reproducir el hero 1 con 3 heros registrados pone preload = "auto" en el hero 2 y deja el 3 en "metadata"', () => {
@@ -1066,30 +1224,6 @@ describe('controladorSnapHero', () => {
     expect(tweens[0].kill).toHaveBeenCalledTimes(1);
   });
 
-  it('al desregistrar el último hero, un timeout de touchend pendiente ya no actúa', () => {
-    vi.useFakeTimers();
-    const video = crearVideoMock({ duration: 10 });
-    const desregistrar = registrar({
-      seccion: document.createElement('section'),
-      video,
-      st: { start: 0, end: 1000 },
-      progresoObjetivo: () => 0.5,
-    });
-
-    window.dispatchEvent(new Event('touchstart'));
-    window.dispatchEvent(new Event('touchmove'));
-    fijarScrollY(500);
-    window.dispatchEvent(new Event('scroll'));
-    window.dispatchEvent(new Event('touchend'));
-
-    desregistrar();
-    vi.advanceTimersByTime(200);
-
-    expect(video.play).not.toHaveBeenCalled();
-
-    vi.useRealTimers();
-  });
-
   it('un ended despachado después de desregistrar el hero que reproducía no llama a gsap.to', () => {
     const seccion = document.createElement('section');
     const video = crearVideoMock({ duration: 10 });
@@ -1140,36 +1274,6 @@ describe('controladorSnapHero', () => {
     expect(video.play).toHaveBeenCalledTimes(1);
     expect(heroEstaReproduciendo(seccion)).toBe(true);
     expect(gsap.to).not.toHaveBeenCalled();
-  });
-
-  it('touchcancel sin inercia reevalúa la parada a los 200 ms (no a los 199 ms)', () => {
-    vi.useFakeTimers();
-    const seccion = document.createElement('section');
-    const video = crearVideoMock({ duration: 10 });
-    registrar({
-      seccion,
-      video,
-      st: { start: 0, end: 1000 },
-      progresoObjetivo: () => 0.5,
-    });
-
-    window.dispatchEvent(new Event('touchstart'));
-    window.dispatchEvent(new Event('touchmove'));
-    fijarScrollY(500);
-    window.dispatchEvent(new Event('scroll'));
-
-    dispararScrollEnd();
-    expect(gsap.to).not.toHaveBeenCalled();
-
-    window.dispatchEvent(new Event('touchcancel'));
-    vi.advanceTimersByTime(199);
-    expect(gsap.to).not.toHaveBeenCalled();
-
-    vi.advanceTimersByTime(1);
-    expect(gsap.to).toHaveBeenCalledTimes(1);
-    expect(tweens[0].vars.scrollTo.y).toBe(150);
-
-    vi.useRealTimers();
   });
 
   it('wheel hacia abajo en reposo inicia play de inmediato sin scrollEnd, llama preventDefault y no hace seek si la diferencia es <= 0.25 s', () => {
@@ -1267,27 +1371,48 @@ describe('controladorSnapHero', () => {
     vi.useRealTimers();
   });
 
-  it('touchmove > 30 px hacia abajo en la zona inicia play de inmediato (30 px no decide, 31 px sí) y llama preventDefault', () => {
-    const seccion = document.createElement('section');
-    const video = crearVideoMock({ duration: 10, currentTime: 1.5 });
-    registrar({
-      seccion,
-      video,
-      st: { start: 0, end: 1000 },
-      progresoObjetivo: () => 0.15,
+  it('un touchmove de cualquier tamaño, en los dos sentidos, no previene el evento, no reproduce ni desliza', () => {
+    const eventos = document.createElement('div');
+    eventos.id = 'eventos';
+    eventos.style.scrollMarginTop = '0px';
+    eventos.getBoundingClientRect = () => ({
+      top: 2000 - window.scrollY,
+    });
+    document.body.appendChild(eventos);
+
+    const videos = [0, 1000].map((start) => {
+      const video = crearVideoMock({ duration: 10, currentTime: 1.5 });
+      registrar({
+        seccion: document.createElement('section'),
+        video,
+        st: { start, end: start + 1000 },
+        progresoObjetivo: () => 0.15,
+      });
+      return video;
     });
 
-    fijarScrollY(150);
-    window.dispatchEvent(crearEventoTouch('touchstart', 300));
-    const evMoveCorto = crearEventoTouch('touchmove', 270); // 30 px <= 30 px
-    window.dispatchEvent(evMoveCorto);
-    expect(evMoveCorto.defaultPrevented).toBe(true);
-    expect(video.play).not.toHaveBeenCalled();
+    // Primer hero (inicio y final), último hero y entrada desde #eventos.
+    for (const y of [150, 1000, 1150, 2000, 2040]) {
+      for (const destino of [
+        [269],
+        [331],
+        [0],
+        [900],
+        [100, 500],
+      ]) {
+        fijarScrollY(y);
+        window.dispatchEvent(crearEventoTouch('touchstart', 300));
+        const ev = crearEventoTouch('touchmove', destino);
+        window.dispatchEvent(ev);
+        expect(ev.defaultPrevented).toBe(false);
+        window.dispatchEvent(crearEventoTouch('touchend'));
+      }
+    }
 
-    const evMoveLargo = crearEventoTouch('touchmove', 269); // 31 px > 30 px
-    window.dispatchEvent(evMoveLargo);
-    expect(evMoveLargo.defaultPrevented).toBe(true);
-    expect(video.play).toHaveBeenCalledTimes(1);
+    expect(videos[0].play).not.toHaveBeenCalled();
+    expect(videos[1].play).not.toHaveBeenCalled();
+    expect(gsap.to).not.toHaveBeenCalled();
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
   it('wheel hacia arriba en inicio va al final del hero anterior sin seek al cuadro de reposo; en el primer hero no llama preventDefault', () => {
@@ -2169,7 +2294,7 @@ describe('controladorSnapHero', () => {
     expect(heroEstaReproduciendo(seccion)).toBe(true);
   });
 
-  it('gestos táctiles con más de un dedo (pellizco) no previenen default, reinician el toque y no reproducen', () => {
+  it('gestos táctiles con más de un dedo (pellizco) no previenen default y no reproducen', () => {
     const seccion = document.createElement('section');
     const video = crearVideoMock({ duration: 10, currentTime: 1.5 });
     registrar({
@@ -2189,7 +2314,7 @@ describe('controladorSnapHero', () => {
     expect(evMoveDos.defaultPrevented).toBe(false);
     expect(video.play).not.toHaveBeenCalled();
 
-    // Un touchmove residual con 1 dedo del mismo pellizco tampoco actúa porque toqueInicioY quedó en null.
+    // Un touchmove residual con 1 dedo del mismo pellizco tampoco actúa.
     const evResidual = crearEventoTouch('touchmove', [200]);
     window.dispatchEvent(evResidual);
     expect(evResidual.defaultPrevented).toBe(false);
@@ -2277,6 +2402,385 @@ describe('controladorSnapHero', () => {
     } finally {
       cajaVisible.remove();
     }
+  });
+
+  describe('salida del hueco entre dos secciones con el dedo', () => {
+    // Huecos: (1000, 1500) entre los heros y (2500, 3000) antes de #eventos.
+    function prepararHeros({ conEventos = true } = {}) {
+      if (conEventos) {
+        const eventos = document.createElement('div');
+        eventos.id = 'eventos';
+        eventos.style.scrollMarginTop = '0px';
+        eventos.getBoundingClientRect = () => ({ top: 3000 - window.scrollY });
+        document.body.appendChild(eventos);
+      }
+      const videos = [0, 1500].map(() => crearVideoMock());
+      const quitar = [0, 1500].map((start, i) =>
+        registrar({
+          seccion: document.createElement('section'),
+          video: videos[i],
+          st: { start, end: start + 1000 },
+          progresoObjetivo: () => 0.15,
+        })
+      );
+      return { videos, quitar };
+    }
+
+    function tocar(y) {
+      fijarScrollY(y);
+      window.dispatchEvent(crearEventoTouch('touchstart', 300));
+    }
+
+    function mover(y) {
+      fijarScrollY(y);
+      gsap.ticker.tick();
+    }
+
+    function soltar(tipo = 'touchend', dedos) {
+      window.dispatchEvent(crearEventoTouch(tipo, dedos));
+    }
+
+    const destinos = () => tweens.map((t) => t.vars.scrollTo.y);
+    const conFreno = () =>
+      document.documentElement.classList.contains('frena-inercia');
+
+    function retenerCuadros() {
+      const cuadros = [];
+      vi.spyOn(window, 'requestAnimationFrame').mockImplementation((fn) =>
+        cuadros.push(fn)
+      );
+      return () => cuadros.splice(0).forEach((fn) => fn(0));
+    }
+
+    it.each([
+      ['bajando entre los heros', 900, 1200, 1650],
+      ['bajando tras el último', 2400, 2700, 3000],
+      ['subiendo entre los heros', 1650, 1200, 1000],
+      ['subiendo desde antes de #eventos', 3100, 2700, 2500],
+    ])('al soltar %s desliza en ese mismo evento', (_caso, desde, hasta, destino) => {
+      prepararHeros();
+      for (const tipo of ['touchend', 'touchcancel']) {
+        tocar(desde);
+        fijarScrollY(hasta);
+        soltar(tipo);
+      }
+
+      expect(destinos()).toEqual([destino, destino]);
+      expect(tweens[0].vars.duration).toBe(0.65);
+      expect(tweens[0].vars.ease).toBe('power2.out');
+    });
+
+    it('al llegar deja en pausa el video de destino, en reposo al bajar y donde estaba al subir', () => {
+      const { videos } = prepararHeros();
+      tocar(900);
+      fijarScrollY(1200);
+      soltar();
+      tweens[0].vars.onComplete();
+      expect(videos[1].pause).toHaveBeenCalledTimes(1);
+      expect(videos[1].currentTime).toBe(1.5);
+
+      tocar(1650);
+      fijarScrollY(1200);
+      soltar();
+      tweens[1].vars.onComplete();
+      expect(videos[0].pause).toHaveBeenCalledTimes(1);
+      expect(videos[0].currentTime).toBe(0);
+    });
+
+    it.each([500, 1000, 1500, 2500, 3000])(
+      'al soltar en y = %s, fuera del hueco, no mueve la página',
+      (y) => {
+        prepararHeros();
+        tocar(800);
+        mover(y);
+        soltar();
+
+        expect(gsap.to).not.toHaveBeenCalled();
+        expect(window.scrollTo).not.toHaveBeenCalled();
+      }
+    );
+
+    it('un toque quieto a una fracción de píxel antes de #eventos no mueve la página', () => {
+      prepararHeros();
+      tocar(2000);
+      mover(1800);
+      soltar();
+      dispararScrollEnd();
+
+      tocar(2999.857);
+      soltar();
+
+      expect(gsap.to).not.toHaveBeenCalled();
+    });
+
+    it('con el dedo en la pantalla no mueve la página, y soltar uno de dos dedos no cuenta', () => {
+      prepararHeros();
+      tocar(900);
+      mover(1200);
+      mover(1250);
+      dispararScrollEnd();
+      soltar('touchend', 300);
+
+      expect(gsap.to).not.toHaveBeenCalled();
+
+      soltar();
+      expect(destinos()).toEqual([1650]);
+    });
+
+    it.each([
+      ['un temblor de 10 px hacia arriba', 1650, 900, 1200, 1190],
+      ['11 px hacia arriba', 1000, 900, 1200, 1189],
+      ['un temblor de 10 px hacia abajo', 1000, 1650, 1200, 1210],
+      ['11 px hacia abajo', 1650, 1650, 1200, 1211],
+    ])('con %s al soltar va a %s', (_caso, destino, desde, lejos, alSoltarEn) => {
+      prepararHeros();
+      tocar(desde);
+      mover(lejos);
+      fijarScrollY(alSoltarEn);
+      soltar();
+
+      expect(destinos()).toEqual([destino]);
+    });
+
+    it.each([
+      ['bajando', 500, 800, 1001, 1650],
+      ['subiendo', 2000, 1800, 1499, 1000],
+    ])(
+      '%s, la inercia que entra al hueco desliza en el primer cuadro y una sola vez',
+      (_caso, desde, conDedo, enHueco, destino) => {
+        prepararHeros();
+        tocar(desde);
+        mover(conDedo);
+        soltar();
+        expect(gsap.to).not.toHaveBeenCalled();
+
+        mover(enHueco);
+        mover(enHueco);
+
+        expect(destinos()).toEqual([destino]);
+        expect(conFreno()).toBe(true);
+      }
+    );
+
+    it('scrollEnd respalda el hueco y, si el deslizamiento se corta solo, se reintenta', () => {
+      prepararHeros();
+      tocar(500);
+      mover(800);
+      soltar();
+
+      fijarScrollY(1200);
+      dispararScrollEnd();
+      expect(destinos()).toEqual([1650]);
+
+      tweens[0].vars.scrollTo.onAutoKill();
+      mover(1210);
+      expect(destinos()).toEqual([1650, 1650]);
+    });
+
+    it.each([
+      [
+        'un toque sin mover',
+        () => {
+          tocar(500);
+          soltar();
+        },
+      ],
+      [
+        'un gesto que ya se detuvo',
+        () => {
+          tocar(500);
+          mover(800);
+          soltar();
+          dispararScrollEnd();
+        },
+      ],
+      [
+        'un gesto que se detuvo bajo el dedo',
+        () => {
+          tocar(500);
+          mover(800);
+          dispararScrollEnd();
+          soltar();
+        },
+      ],
+      [
+        'un gesto seguido del mouse',
+        () => {
+          tocar(500);
+          mover(800);
+          soltar();
+          window.dispatchEvent(conPuntero('mouse'));
+        },
+      ],
+    ])('tras %s, un desplazamiento ajeno al dedo cruza el hueco sin interrupciones', (_caso, antes) => {
+      prepararHeros();
+      antes();
+
+      mover(1200);
+
+      expect(gsap.to).not.toHaveBeenCalled();
+    });
+
+    it.each([
+      ['un toque sin mover', () => {}],
+      ['un gesto ya detenido', () => {
+        mover(800);
+        soltar();
+      }],
+    ])('tras %s, scrollEnd en el hueco no acomoda la página', (_caso, gesto) => {
+      prepararHeros();
+      tocar(500);
+      gesto();
+      soltar();
+      dispararScrollEnd();
+
+      fijarScrollY(1200);
+      dispararScrollEnd();
+
+      expect(gsap.to).not.toHaveBeenCalled();
+    });
+
+    it('al llegar a su destino el gesto queda cumplido', () => {
+      prepararHeros();
+      tocar(900);
+      mover(1200);
+      soltar();
+      fijarScrollY(1650);
+      tweens[0].vars.onComplete();
+
+      mover(1200);
+
+      expect(gsap.to).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ['abajo', 900, 1650],
+      ['arriba', 1650, 1000],
+    ])(
+      'tocar el deslizamiento hacia %s lo detiene y soltar sin mover lo continúa sin frenar',
+      (_sentido, desde, destino) => {
+        const pasarCuadro = retenerCuadros();
+        prepararHeros();
+        tocar(desde);
+        mover(1200);
+        soltar();
+        pasarCuadro();
+        pasarCuadro();
+
+        tocar(1300);
+        expect(tweens[0].kill).toHaveBeenCalledTimes(1);
+        expect(gsap.to).toHaveBeenCalledTimes(1);
+        soltar();
+
+        expect(destinos()).toEqual([destino, destino]);
+        expect(conFreno()).toBe(false);
+      }
+    );
+
+    it.each([
+      ['fuera de los controles no corta', 'div', 0],
+      ['en un enlace corta', 'a', 1],
+      ['en un botón corta', 'button', 1],
+      ['en un campo de texto corta', 'input', 1],
+      ['en una lista desplegable corta', 'select', 1],
+      ['en un área de texto corta', 'textarea', 1],
+      ['en una etiqueta corta', 'label', 1],
+      ['en un ancla sin destino no corta', 'a-sin-href', 0],
+    ])('el clic del toque %s el deslizamiento reanudado', (_caso, etiqueta, cortes) => {
+      prepararHeros();
+      const objetivo = document.createElement(etiqueta.replace('-sin-href', ''));
+      if (etiqueta === 'a') objetivo.href = '#ubicacion';
+      const hijo = document.createElement('span');
+      objetivo.appendChild(hijo);
+      document.body.appendChild(objetivo);
+
+      tocar(1200);
+      soltar();
+      hijo.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      objetivo.remove();
+
+      expect(tweens[0].kill).toHaveBeenCalledTimes(cortes);
+    });
+
+    it('un clic sin entrada táctil corta el deslizamiento aunque caiga fuera de los controles', () => {
+      prepararHeros();
+      fijarScrollY(1000);
+      window.dispatchEvent(crearEventoWheel(120));
+
+      document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+      expect(tweens[0].kill).toHaveBeenCalledTimes(1);
+    });
+
+    it('soltar no reemplaza el deslizamiento que inició el teclado con el dedo puesto', () => {
+      prepararHeros();
+      tocar(1000);
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      fijarScrollY(1200);
+      soltar();
+
+      expect(gsap.to).toHaveBeenCalledTimes(1);
+      expect(tweens[0].kill).not.toHaveBeenCalled();
+    });
+
+    it('sin #eventos no hay adónde bajar tras el último hero', () => {
+      prepararHeros({ conEventos: false });
+      tocar(2400);
+      fijarScrollY(2500.5);
+      soltar();
+
+      expect(gsap.to).not.toHaveBeenCalled();
+      expect(conFreno()).toBe(false);
+    });
+
+    it('frena la inercia con una clase durante dos cuadros, sin tocar style.overflow', () => {
+      const pasarCuadro = retenerCuadros();
+      const { style } = document.documentElement;
+      prepararHeros();
+      tocar(900);
+      mover(1200);
+      soltar();
+
+      expect(conFreno()).toBe(true);
+      expect(style.overflow).toBe('');
+      // Un diálogo que se abre y se cierra durante el freno.
+      style.overflow = 'hidden';
+      pasarCuadro();
+      expect(conFreno()).toBe(true);
+      style.overflow = '';
+      pasarCuadro();
+
+      expect(conFreno()).toBe(false);
+      expect(style.overflow).toBe('');
+    });
+
+    it('al desregistrar el último hero quita el freno y olvida el sentido del gesto', () => {
+      retenerCuadros();
+      const { quitar } = prepararHeros();
+      tocar(1650);
+      mover(1200);
+      soltar();
+      expect(conFreno()).toBe(true);
+
+      quitar.forEach((d) => d());
+      expect(conFreno()).toBe(false);
+
+      document.getElementById('eventos').remove();
+      prepararHeros();
+      tocar(1200);
+      soltar();
+
+      expect(destinos()).toEqual([1000, 1650]);
+    });
+
+    it('touchend y touchcancel se registran como pasivos', () => {
+      prepararHeros();
+
+      for (const evento of ['touchend', 'touchcancel']) {
+        const [alta] = spyWinAdd.mock.calls.filter(([ev]) => ev === evento);
+        expect(alta[2]).toEqual({ passive: true });
+      }
+    });
   });
 
   describe('mostrarHeroEnfocado', () => {

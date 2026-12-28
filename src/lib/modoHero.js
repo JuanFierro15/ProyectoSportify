@@ -68,6 +68,17 @@ export function indiceHeroEnZona(y, tramos, limiteZona) {
 }
 
 /**
+ * Índice del hero cuyo tramo ya terminó cuando `y` cae entre dos heros (o entre
+ * el último y `limiteZona`), donde se ven dos secciones a medias. `-1` si no.
+ * El último píxel antes de `limiteZona` no cuenta: `#eventos` puede quedar en
+ * una posición fraccionaria que el navegador redondea por debajo.
+ */
+export function indiceEnHueco(y, tramos, limiteZona) {
+  const i = indiceHeroEnZona(y, tramos, limiteZona);
+  return i >= 0 && y > tramos[i].end && y < limiteZona - 1 ? i : -1;
+}
+
+/**
  * Encuentra el punto estable más cercano a `y` entre los puntos `inicio` y `final`
  * de cada tramo en `tramos` (ordenados por `start`).
  * En empate exacto de distancia, elige el siguiente punto estable hacia adelante.

@@ -185,6 +185,39 @@ describe('DeporteHero - controlador snap', () => {
     expect(spyRemove).toHaveBeenCalledWith('scrollEnd', handler);
   });
 
+  it('con el dedo el video se detiene 0,1 s antes del final; con rueda o teclado llega al final', () => {
+    simularMatchMedia('(prefers-reduced-motion: no-preference)');
+    const { container, unmount } = render(
+      <div>
+        <DeporteHero {...PROPS_VALIDAS} />
+      </div>
+    );
+    const video = container.querySelector('video');
+    Object.defineProperty(video, 'duration', { value: 10 });
+    Object.defineProperty(video, 'currentTime', { value: 0, writable: true });
+    const { vars } = ScrollTrigger.getAll()[0];
+    // El scroll al final del pin; se repite porque un refresh pendiente lo pisa.
+    const seguir = () => {
+      for (let i = 0; i < 40; i++) {
+        vars.onUpdate({ progress: 1 });
+        gsap.ticker.tick();
+      }
+    };
+
+    window.dispatchEvent(new Event('touchstart'));
+    seguir();
+    expect(video.currentTime).toBeLessThanOrEqual(9.9);
+    expect(video.currentTime).toBeGreaterThan(9.85);
+
+    window.dispatchEvent(
+      Object.assign(new Event('pointerdown'), { pointerType: 'mouse' })
+    );
+    seguir();
+    expect(video.currentTime).toBeGreaterThan(9.95);
+
+    unmount();
+  });
+
   it("crea IntersectionObserver con rootMargin '0px' para la precarga del video", () => {
     simularMatchMedia('(prefers-reduced-motion: no-preference)');
     const spyObserver = vi.fn(function (callback, options) {

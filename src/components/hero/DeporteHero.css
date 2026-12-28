@@ -10,6 +10,12 @@
   color: #fefefe;
 }
 
+/* Freno momentáneo de la inercia al salir del hueco entre dos heros; lo pone y
+   lo quita `controladorSnapHero.js`. */
+html.frena-inercia {
+  overflow: hidden;
+}
+
 /* Fondo: el video cubre toda la sección. */
 .deporte-hero__bg {
   position: absolute;
