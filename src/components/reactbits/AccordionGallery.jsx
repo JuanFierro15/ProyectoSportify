@@ -10,6 +10,8 @@
  * - Prop ariaLabel en vez del texto fijo en inglés; el aria-label de cada
  *   panel es "label: detalle" cuando hay detalle.
  * - <img loading="lazy" decoding="async">.
+ * - item.imageLg (opcional): foto grande que reemplaza a item.image desde 64em,
+ *   con <picture>; así cada ancho pide un solo tamaño.
  */
 
 import { useRef, useEffect, useState, useCallback } from 'react';
@@ -200,6 +202,9 @@ const AccordionGallery = ({
       {items.map((item, i) => {
         const isActive = i === active;
         const Tag = item.link ? 'a' : 'div';
+        const imagen = (
+          <img src={item.image} alt={item.alt ?? item.label ?? ''} draggable="false" loading="lazy" decoding="async" />
+        );
         return (
           <Tag
             key={i}
@@ -218,7 +223,14 @@ const AccordionGallery = ({
           >
             <span className="ag-panel__frame">
               <span className="ag-panel__media" ref={el => (mediaRefs.current[i] = el)}>
-                <img src={item.image} alt={item.alt ?? item.label ?? ''} draggable="false" loading="lazy" decoding="async" />
+                {item.imageLg ? (
+                  <picture>
+                    <source media="(min-width: 64em)" srcSet={item.imageLg} />
+                    {imagen}
+                  </picture>
+                ) : (
+                  imagen
+                )}
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

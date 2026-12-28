@@ -901,3 +901,111 @@ describe('VistaCanchas — Foco al confirmar (#89)', () => {
     expect(tituloConfirmada()).toHaveFocus();
   });
 });
+
+describe('VistaCanchas — Fotos según el ancho (#92)', () => {
+  const matchMediaOriginal = window.matchMedia;
+  let precargadas;
+
+  function simularAncho(desde40em) {
+    window.matchMedia = (query) => ({
+      ...matchMediaOriginal(query),
+      matches: desde40em && query === '(min-width: 40em)',
+    });
+  }
+
+  beforeEach(() => {
+    window.localStorage.clear();
+    precargadas = [];
+    vi.stubGlobal(
+      'Image',
+      class {
+        set src(valor) {
+          precargadas.push(valor);
+        }
+      }
+    );
+  });
+
+  afterEach(() => {
+    window.matchMedia = matchMediaOriginal;
+    vi.unstubAllGlobals();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('el encabezado pide la foto de 720 px y la grande solo desde 40em', () => {
+    const { container } = renderVistaCanchas('/reservar/padel');
+
+    const img = container.querySelector('.vista-canchas__encabezado-img');
+    expect(img).toHaveAttribute('src', '/img/canchas/padel-1.webp');
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveAttribute('aria-hidden', 'true');
+    expect(img.parentElement.tagName).toBe('PICTURE');
+    const source = img.previousElementSibling;
+    expect(source).toHaveAttribute('media', '(min-width: 40em)');
+    expect(source).toHaveAttribute('srcset', '/img/canchas/padel-1-lg.webp');
+  });
+
+  it('el carrusel declara en celular un ancho que se cubre con la foto de 720 px hasta 4×', () => {
+    const { container } = renderVistaCanchas('/reservar/padel');
+
+    const img = container.querySelector('.depth-carousel img');
+    expect(img).toHaveAttribute('sizes', '(max-width: 639px) 180px, 612px');
+    expect(img).toHaveAttribute(
+      'srcset',
+      '/img/canchas/padel-1.webp 720w, /img/canchas/padel-1-lg.webp 1440w'
+    );
+  });
+
+  it('la foto del visor es diferida, para que con el diálogo cerrado no se pida', () => {
+    const { container } = renderVistaCanchas('/reservar/padel');
+
+    const img = container.querySelector('.vista-canchas__visor-imagen');
+    expect(img).toHaveAttribute('src', '/img/canchas/padel-1-lg.webp');
+    expect(img).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('tras abrir y cerrar el visor, otra cancha usa un <img> nuevo y diferido', ({ onTestFinished }) => {
+    // jsdom no implementa <dialog>: se simula lo justo para abrir y cerrar.
+    const { prototype } = window.HTMLDialogElement;
+    const originales = { showModal: prototype.showModal, close: prototype.close };
+    onTestFinished(() => Object.assign(prototype, originales));
+    prototype.showModal = function showModal() {
+      this.open = true;
+    };
+    prototype.close = function close() {
+      this.open = false;
+    };
+    const { container } = renderVistaCanchas('/reservar/padel');
+    const foto = () => container.querySelector('.vista-canchas__visor-imagen');
+
+    fireEvent.click(screen.getByRole('button', { name: /ver cancha 1 de pádel en grande/i }));
+    expect(container.querySelector('dialog').open).toBe(true);
+    const primera = foto();
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar imagen en grande' }));
+    expect(container.querySelector('dialog').open).toBe(false);
+    fireEvent.click(screen.getAllByRole('button', { name: /ir a la cancha/i })[1]);
+
+    expect(foto()).not.toBe(primera);
+    expect(foto()).toHaveAttribute('src', '/img/canchas/padel-2-lg.webp');
+    expect(foto()).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('desde 40em precarga la foto grande de la cancha activa, también al cambiar de tarjeta', () => {
+    simularAncho(true);
+    renderVistaCanchas('/reservar/padel');
+    expect(precargadas).toContain('/img/canchas/padel-1-lg.webp');
+
+    fireEvent.click(screen.getAllByRole('button', { name: /ir a la cancha/i })[1]);
+    expect(precargadas).toContain('/img/canchas/padel-2-lg.webp');
+  });
+
+  it('en celular no precarga fotos, ni al cambiar de tarjeta o de deporte', () => {
+    simularAncho(false);
+    renderVistaCanchas('/reservar/padel');
+
+    fireEvent.click(screen.getAllByRole('button', { name: /ir a la cancha/i })[1]);
+    fireEvent.click(screen.getByRole('tab', { name: 'Fútbol' }));
+
+    expect(precargadas).toEqual([]);
+  });
+});
