@@ -22,6 +22,12 @@
   mismo cuadro del video en `main` y en la rama.
 - El bloque se aprobó sin correcciones.
 
+## Límite conocido
+
+Con el texto de un hero a medio aparecer, una pulsación larga sobre «Ver
+canchas» puede llevar la página al reposo de ese hero, porque el enlace recibe
+el foco. Un toque normal abre la reserva. Es un caso raro y se deja así.
+
 ## Escapes
 
 Ninguno hasta ahora.
@@ -37,3 +43,7 @@ Ninguno hasta ahora.
 | Bloque | Estado | Implementó | Rondas | Intentos | USD | Duración |
 |---|---|---|---|---|---|---|
 | h1-scroll-tactil | APROBADO | sonnet@high | 0 | 1 | 2,10 | 8 min |
+
+Rigor: nivel normal; ataque no; rondas del ciclo 1; rondas de revisión 1;
+bloqueantes 0. La revisión del PR #95 (Neon) aprobó y gastó cerca del 1 % de la
+cuota semanal.
