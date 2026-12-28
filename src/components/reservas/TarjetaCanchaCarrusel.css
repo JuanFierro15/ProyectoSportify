@@ -63,6 +63,14 @@
   );
 }
 
+/* En celular la tarjeta es baja: el degradado sube menos para que el botón
+   de 44 px no empuje el contenido fuera de ella. */
+@media screen and (max-width: 39.9375em) {
+  .tarjeta-cancha__cuerpo {
+    padding-top: 2rem;
+  }
+}
+
 .tarjeta-cancha__nombre {
   margin: 0;
   font-size: 1.25rem;
@@ -134,6 +142,7 @@
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-height: 44px;
   padding: 0.55rem 1rem;
   margin: 0.35rem 0 0;
   border-radius: 8px;

@@ -76,6 +76,8 @@ function FormularioReserva({ reserva, dias, seccion }) {
 
           {seccion === 'fechas' && (
             <>
+              {/* Nivel intermedio antes de los títulos de cada fase */}
+              <h3 className="show-for-sr">Fechas por fase</h3>
               <PasoFechas reserva={reserva} dias={dias} canchas={canchas} />
               <PasoCapacidad reserva={reserva} />
             </>
@@ -209,6 +211,7 @@ function FormularioReserva({ reserva, dias, seccion }) {
                 <PasoCapacidad reserva={reserva} />
               </fieldset>
 
+              <h3 className="show-for-sr">Fechas por fase</h3>
               <PasoFechas reserva={reserva} dias={dias} canchas={canchas} />
               <PasoGuardados
                 torneosGuardados={torneosGuardados}

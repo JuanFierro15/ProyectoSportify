@@ -7,12 +7,6 @@
   max-width: 100%;
 }
 
-@media screen and (max-width: 359px) {
-  .selector-dia {
-    gap: 2px;
-  }
-}
-
 @media screen and (min-width: 40em) {
   .selector-dia {
     gap: 0.5rem;
@@ -102,27 +96,43 @@
   display: none;
 }
 
-/* La letra del estado escala con el ancho útil real de cada pastilla (cqi)
-   para que "bloqueado" quepa completo sin depender del ancho de la ventana. */
+/* La letra del estado escala con el ancho útil real de cada pastilla (cqi),
+   sin bajar de 10 px. Con overflow visible la tinta nunca se recorta. */
 .selector-dia__libres {
-  font-size: clamp(8px, 20cqi, 12px);
+  font-size: clamp(10px, 20cqi, 12px);
   color: var(--reserva-texto-tenue, #a8a8a8);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: clip;
   white-space: nowrap;
 }
 
-/* En pastillas angostas (hasta 45 px útiles), donde "bloqueado" a 9 px no
-   cabe con tracking normal, el tracking negativo lo encaja con letra de 8 a
-   9 px (9 px desde unos 37 px útiles); así la letra no baja de 9 px al pasar a
-   la regla general. Con overflow visible la tinta de la última letra no se
-   recorta contra la caja del span. */
-@container pastilla (max-width: 45px) {
+/* "N libres" no baja de 11 px y pasa a dos líneas si no cabe en una. */
+.selector-dia__libres--cuenta {
+  font-size: clamp(11px, 20cqi, 12px);
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* En ventanas angostas, para que "bloqueado" quepa a 10 px desde 360 px de
+   ancho: la tira usa casi todo el margen interior de su tarjeta, las casillas
+   no dejan relleno lateral y las palabras fijas se juntan un poco. */
+@media screen and (max-width: 479px) {
+  .selector-dia {
+    gap: 2px;
+    max-width: none;
+    margin-inline: -0.75rem;
+  }
+
+  .selector-dia .selector-dia__opcion {
+    padding-inline: 0;
+  }
+
   .selector-dia__libres {
-    font-size: clamp(8px, 24cqi, 9px);
-    letter-spacing: -0.7px;
-    overflow: visible;
+    letter-spacing: -0.6px;
+  }
+
+  .selector-dia__libres--cuenta {
+    letter-spacing: normal;
   }
 }
 
@@ -130,7 +140,11 @@
    declaración con cqi y el estado heredaría la letra del botón. */
 @supports not (font-size: 1cqi) {
   .selector-dia__libres {
-    font-size: clamp(9px, 2.2vw, 12px);
+    font-size: clamp(10px, 2.2vw, 12px);
+  }
+
+  .selector-dia__libres--cuenta {
+    font-size: clamp(11px, 2.2vw, 12px);
   }
 }
 

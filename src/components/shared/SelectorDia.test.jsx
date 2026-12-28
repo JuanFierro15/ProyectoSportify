@@ -104,3 +104,37 @@ describe('SelectorDia', () => {
     expect(onChange).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('SelectorDia — cuenta de horarios libres', () => {
+  it('dice "1 libre" y "2 libres" en el texto y en el aria-label', () => {
+    render(
+      <SelectorDia
+        dias={DIAS}
+        valor={DIAS[0]}
+        onChange={() => {}}
+        contarLibres={(iso) => (iso === DIAS[0] ? 1 : 2)}
+      />
+    );
+
+    const uno = screen.getByRole('button', { name: /Hoy 19 de nov, 1 libre$/ });
+    expect(within(uno).getByText('1 libre')).toHaveClass('selector-dia__libres--cuenta');
+
+    const dos = screen.getByRole('button', { name: /Mañana 20 de nov, 2 libres$/ });
+    expect(within(dos).getByText('2 libres')).toHaveClass('selector-dia__libres--cuenta');
+  });
+
+  it('solo la cuenta puede ocupar dos líneas: "completo" y "bloqueado" no', () => {
+    render(
+      <SelectorDia
+        dias={DIAS}
+        valor={DIAS[2]}
+        onChange={() => {}}
+        contarLibres={(iso) => (iso === DIAS[1] ? 0 : 5)}
+        esDiaBloqueado={(iso) => iso === DIAS[0]}
+      />
+    );
+
+    expect(screen.getByText('bloqueado')).not.toHaveClass('selector-dia__libres--cuenta');
+    expect(screen.getByText('completo')).not.toHaveClass('selector-dia__libres--cuenta');
+  });
+});

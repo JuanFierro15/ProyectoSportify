@@ -17,7 +17,8 @@ import './VoucherReserva.css';
  *
  * Props: tipoEtiqueta, fechaTexto, horas (bloque elegido), precio (resultado
  * de calcularPrecioEvento o calcularPrecioJornadas), puedeConfirmar, motivoBloqueo (por qué aún no se
- * puede confirmar), onConfirmar, onCancelar, torneo (opcional), invitados (opcional).
+ * puede confirmar), onConfirmar, onCancelar, torneo (opcional), invitados (opcional),
+ * resumenRef (opcional: ref del comprobante, para BarraConfirmar).
  */
 function VoucherReserva({
   tipoEtiqueta,
@@ -31,6 +32,7 @@ function VoucherReserva({
   torneo = null,
   invitados = null,
   canchas = [],
+  resumenRef,
 }) {
   const reservasCtx = useContext(ReservasContext);
   const canchasContexto = reservasCtx?.canchas;
@@ -117,10 +119,10 @@ function VoucherReserva({
   }, [torneo, canchas, canchasContexto, precio]);
 
   return (
-    <aside className="voucher-reserva" aria-label="Resumen de tu reserva">
+    <aside ref={resumenRef} className="voucher-reserva" aria-label="Resumen de tu reserva">
       <div className="voucher-reserva__superior">
         <div className="voucher-reserva__cabecera">
-          <h3 className="voucher-reserva__titulo">Tu reserva</h3>
+          <h2 className="voucher-reserva__titulo">Tu reserva</h2>
           {tipoEtiqueta && (
             <span className="voucher-reserva__tipo">{tipoEtiqueta}</span>
           )}

@@ -21,6 +21,7 @@ import SelectorModo from '../reservas/SelectorModo';
 import CanchasElegidas from '../reservas/CanchasElegidas';
 import FormularioReserva from '../reservas/FormularioReserva';
 import VoucherReserva from '../reservas/VoucherReserva';
+import BarraConfirmar from '../reservas/BarraConfirmar';
 import ConfirmacionReserva from '../reservas/ConfirmacionReserva';
 import TarjetaCanchaCarrusel from '../reservas/TarjetaCanchaCarrusel';
 import IndicadorPasos from '../reservas/torneo/IndicadorPasos';
@@ -163,9 +164,9 @@ function VisorCancha({
         </div>
 
         <div className="vista-canchas__visor-info">
-          <h3 id={tituloId} className="vista-canchas__visor-nombre">
+          <h2 id={tituloId} className="vista-canchas__visor-nombre">
             {tituloConDeporte(cancha, infoDeporte)}
-          </h3>
+          </h2>
           <p className="vista-canchas__visor-precio">
             {formatoPrecio.format(cancha.precioHora)}
             <span className="vista-canchas__panel-unidad"> / hora</span>
@@ -217,6 +218,7 @@ function VistaCanchas() {
   const tituloConfirmadaRef = useRef(null);
   const tituloDescartadaRef = useRef(null);
   const tabsRef = useRef([]);
+  const resumenRef = useRef(null);
 
   const activarPestanaDeporte = (slug, enfocar = false) => {
     if (reserva.modo === 'cancha') {
@@ -606,14 +608,16 @@ function VistaCanchas() {
             {reserva.modoInfo.titulo}
           </h1>
 
-          <p className="vista-canchas__subtitulo">
-            {subtituloModo(reserva.modo, reserva.equipos)}
-          </p>
-
           {!reserva.confirmado && (
-            <div className="vista-canchas__modo">
-              <SelectorModo modo={reserva.modo} onCambiar={reserva.cambiarModo} />
-            </div>
+            <>
+              <p className="vista-canchas__subtitulo">
+                {subtituloModo(reserva.modo, reserva.equipos)}
+              </p>
+
+              <div className="vista-canchas__modo">
+                <SelectorModo modo={reserva.modo} onCambiar={reserva.cambiarModo} />
+              </div>
+            </>
           )}
         </div>
       </section>
@@ -751,8 +755,11 @@ function VistaCanchas() {
                       torneo={reserva.modo === 'torneo' ? reserva.torneoPlan : null}
                       invitados={reserva.modo === 'cumpleanos' ? reserva.invitados : null}
                       canchas={canchas}
+                      resumenRef={resumenRef}
                     />
                   </div>
+
+                  <BarraConfirmar reserva={reserva} resumenRef={resumenRef} />
 
                   {reserva.modo === 'torneo' && (
                     <>

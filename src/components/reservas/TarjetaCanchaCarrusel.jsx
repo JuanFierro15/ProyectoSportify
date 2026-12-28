@@ -44,7 +44,7 @@ function TarjetaCanchaCarrusel({
       </div>
 
       <div className="tarjeta-cancha__cuerpo">
-        <h3 className="tarjeta-cancha__nombre">{tituloCancha(cancha)}</h3>
+        <h2 className="tarjeta-cancha__nombre">{tituloCancha(cancha)}</h2>
 
         {activa && (
           <>

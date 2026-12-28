@@ -114,13 +114,13 @@ function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo, tituloRef
         aria-hidden="true"
       />
 
-      <h3
+      <h2
         ref={tituloRef}
         tabIndex={tituloRef ? -1 : undefined}
         className="confirmacion-reserva__titulo"
       >
         Reserva confirmada
-      </h3>
+      </h2>
 
       <div className="confirmacion-reserva__codigo-caja">
         <span className="confirmacion-reserva__codigo-etiqueta">
@@ -239,12 +239,14 @@ function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo, tituloRef
 
       {torneo && (
         <div className="confirmacion-reserva__bracket">
+          {/* Nivel intermedio antes de los títulos de ronda de las llaves */}
+          <h3 className="show-for-sr">Llaves del torneo</h3>
           <Bracket partidos={torneo.partidos || []} canchas={canchas} compacto />
         </div>
       )}
 
       <div className="confirmacion-reserva__condiciones">
-        <h4 className="confirmacion-reserva__condiciones-titulo">Condiciones</h4>
+        <h3 className="confirmacion-reserva__condiciones-titulo">Condiciones</h3>
         <ul className="confirmacion-reserva__condiciones-lista">
           <li>
             Abono del {negocio.pagos.abonoPorcentaje} % dentro de las {negocio.pagos.abonoPlazoHoras} horas siguientes por {mediosAbono}.

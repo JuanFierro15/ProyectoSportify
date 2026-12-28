@@ -1009,3 +1009,119 @@ describe('VistaCanchas — Fotos según el ancho (#92)', () => {
     expect(precargadas).toEqual([]);
   });
 });
+
+describe('VistaCanchas — encabezados y subtítulo (#98)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-09T07:00:00'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    window.history.pushState({}, '', '/');
+  });
+
+  const niveles = (raiz) =>
+    Array.from(raiz.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((h) =>
+      Number(h.tagName[1])
+    );
+
+  function sinSaltos(lista) {
+    lista.reduce((previo, nivel) => {
+      expect(nivel - previo).toBeLessThanOrEqual(1);
+      return nivel;
+    }, 0);
+  }
+
+  function confirmarReserva() {
+    const hora = Array.from(document.querySelectorAll('[data-hora]')).find(
+      (b) => !b.disabled
+    );
+    fireEvent.click(hora);
+    fireEvent.change(screen.getByLabelText('Nombre'), {
+      target: { value: 'Ana Pérez' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Confirmar reserva' }));
+  }
+
+  const subtitulo = () => screen.queryByText(/^Elige (la cancha|las canchas),/);
+
+  it('la página, el visor y la confirmación no saltan niveles', () => {
+    const { container } = renderVistaCanchas('/reservar/padel?modo=cumpleanos');
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Tu reserva' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Canchas seleccionadas' })
+    ).toBeInTheDocument();
+    expect(container.querySelector('.tarjeta-cancha__nombre').tagName).toBe('H2');
+    expect(container.querySelector('.vista-canchas__visor-nombre').tagName).toBe('H2');
+    sinSaltos(niveles(container));
+  });
+
+  it('la confirmación usa h2 y h3', () => {
+    const { container } = renderVistaCanchas('/reservar/padel');
+    confirmarReserva();
+
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Reserva confirmada' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Condiciones' })
+    ).toBeInTheDocument();
+    sinSaltos(niveles(container));
+  });
+
+  it('en torneo hay un nivel intermedio antes de los títulos de fase', () => {
+    renderVistaCanchas('/reservar/padel?modo=torneo');
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Fechas por fase' })
+    ).toBeInTheDocument();
+  });
+
+  it('el subtítulo se quita con la reserva confirmada y vuelve con otra página', () => {
+    const { unmount } = renderVistaCanchas('/reservar/padel');
+    expect(subtitulo()).toBeInTheDocument();
+
+    confirmarReserva();
+    expect(subtitulo()).not.toBeInTheDocument();
+
+    unmount();
+    renderVistaCanchas('/reservar/padel');
+    expect(subtitulo()).toBeInTheDocument();
+  });
+
+  it('el subtítulo no aparece con la reserva descartada y vuelve al elegir otro horario', () => {
+    const setItemOriginal = Storage.prototype.setItem;
+    renderVistaConAviso('/reservar/padel');
+    const base = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    const hora = document
+      .querySelector('.formulario-reserva__hora:not(:disabled)')
+      .getAttribute('data-hora');
+    // Sin poder guardar, la reserva queda pendiente y otra pestaña puede ganarle.
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('QuotaExceededError', 'QuotaExceededError');
+    });
+    confirmarReserva();
+
+    despacharChoqueStorage({
+      setItemOriginal,
+      base,
+      canchaId: 'padel-1',
+      fecha: '2026-11-09',
+      hora,
+    });
+
+    expect(
+      screen.getByRole('heading', { name: 'Tu reserva no pudo completarse' })
+    ).toBeInTheDocument();
+    expect(subtitulo()).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Elegir otro horario' }));
+    expect(subtitulo()).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+});

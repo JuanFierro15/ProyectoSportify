@@ -25,6 +25,8 @@ function SelectorDia({ dias, valor, onChange, contarLibres, esDiaBloqueado }) {
         const bloqueado = esDiaBloqueado ? Boolean(esDiaBloqueado(iso)) : false;
         const libres = contarLibres ? contarLibres(iso) : null;
         const lleno = libres === 0;
+        const textoLibres = libres === 1 ? '1 libre' : `${libres} libres`;
+        const conCuenta = !bloqueado && !lleno;
         const deshabilitado = Boolean(bloqueado || (lleno && !sel));
 
         let estadoAria = '';
@@ -33,7 +35,7 @@ function SelectorDia({ dias, valor, onChange, contarLibres, esDiaBloqueado }) {
         } else if (lleno) {
           estadoAria = ', sin horarios libres';
         } else if (libres != null) {
-          estadoAria = `, ${libres} libres`;
+          estadoAria = `, ${textoLibres}`;
         }
         const textoAria = `${etiquetaDia(iso, dias)} ${d.getDate()} de ${MES_CORTO[d.getMonth()]}${estadoAria}`;
 
@@ -56,8 +58,13 @@ function SelectorDia({ dias, valor, onChange, contarLibres, esDiaBloqueado }) {
             <span className="selector-dia__num">{d.getDate()}</span>
             <span className="selector-dia__mes">{MES_CORTO[d.getMonth()]}</span>
             {(bloqueado || libres != null) && (
-              <span className="selector-dia__libres">
-                {bloqueado ? 'bloqueado' : lleno ? 'completo' : `${libres} libres`}
+              <span
+                className={
+                  'selector-dia__libres' +
+                  (conCuenta ? ' selector-dia__libres--cuenta' : '')
+                }
+              >
+                {bloqueado ? 'bloqueado' : lleno ? 'completo' : textoLibres}
               </span>
             )}
           </button>
