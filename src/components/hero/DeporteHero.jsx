@@ -58,10 +58,11 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  * Comportamiento:
  *  - Ocupa 100vh con el video cubriendo la sección (object-fit: cover) + overlay.
  *  - La sección se ancla (`pin: true`) durante un tramo proporcional a la
- *    duración del video (`duración * PX_POR_SEGUNDO`): tras un gesto hacia abajo
- *    el video se reproduce solo mientras el scroll avanza con él, y hacia arriba
- *    el `currentTime` del `<video>` sigue al scroll con scrub; al terminar el
- *    tramo pasa a la siguiente sección.
+ *    duración del video (`duración * PX_POR_SEGUNDO`): con rueda, trackpad o
+ *    teclado, tras un gesto hacia abajo el video se reproduce solo mientras el
+ *    scroll avanza con él y al terminar pasa a la siguiente sección, y hacia
+ *    arriba el `currentTime` del `<video>` sigue al scroll con scrub. Con el
+ *    dedo sigue al scroll en los dos sentidos.
  *  - Fluidez: el video NO se mueve directamente desde la timeline de GSAP.
  *    El ScrollTrigger sólo guarda el progreso objetivo y un bucle en
  *    `gsap.ticker` acerca `currentTime` a ese objetivo con easing (SUAVIZADO),
@@ -75,13 +76,16 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *  - Navegación por secciones (snap): coordinada por un controlador único compartido
  *    (`controladorSnapHero.js`) con estado y listeners globales. Cada hero tiene
  *    dos puntos estables: inicio (reposo 0.15, texto y CTA visibles) y final
- *    (`st.end`, último cuadro). Dentro de la zona de heros intercepta el gesto al
- *    empezar (`wheel`, `touchmove` > 30 px o teclas) para reproducir de inmediato
- *    hacia abajo desde inicio, deslizar al inicio del siguiente (o `#eventos`) desde
- *    final, rebobinar al inicio hacia arriba desde final o deslizar al final del
- *    hero anterior hacia arriba desde inicio; al terminar el video desliza al
- *    inicio del siguiente hero en pausa (o a `#eventos`), y si el scroll se
- *    detiene entre puntos estables acomoda al más cercano.
+ *    (`st.end`, último cuadro).
+ *    - Rueda, trackpad y teclado: dentro de la zona de heros intercepta el gesto
+ *      al empezar (`wheel` o teclas) para reproducir de inmediato hacia abajo
+ *      desde inicio, deslizar al inicio del siguiente (o `#eventos`) desde
+ *      final, rebobinar al inicio hacia arriba desde final o deslizar al final
+ *      del hero anterior hacia arriba desde inicio; al terminar el video desliza
+ *      al inicio del siguiente hero en pausa (o a `#eventos`), y si el scroll se
+ *      detiene entre puntos estables acomoda al más cercano.
+ *    - Dedo: el scroll es el nativo; no se intercepta el gesto, no se reproduce
+ *      el video y nada mueve la página al soltar.
  *  - Todo dentro de `gsap.matchMedia()` con `mm.revert()` en el cleanup.
  *  - `ScrollTrigger.refresh()` cuando el video reporta su duración, para que el
  *    largo del pin (que depende de esa duración) quede bien medido.

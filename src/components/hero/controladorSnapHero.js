@@ -19,8 +19,6 @@ gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 const TOLERANCIA_SCROLL_EXTERNO = 4;
 const MARGEN_FIN_VIDEO = 0.05;
 const UMBRAL_SEEK = 0.25;
-const DEMORA_FIN_TOQUE_MS = 200;
-const UMBRAL_TOQUE_PX = 30;
 const VENTANA_GESTO_WHEEL_MS = 250;
 const DURACION_REPOSAR = 0.4;
 const DURACION_DESLIZAMIENTO = 0.8;
@@ -45,10 +43,8 @@ let heroDestino = null;
 let limpiarListenersVideo = null;
 let ultimaYEscrita = 0;
 let autoActivo = false;
-let dedoAbajo = false;
-let toqueInicioY = null;
-let toqueDecidido = false;
-let timeoutTouchEnd = null;
+// Con el dedo manda el scroll nativo: nada lo intercepta ni lo acomoda.
+let entradaTactil = false;
 let ultimoWheelMs = 0;
 let ultimaDireccionWheel = 0;
 
@@ -102,13 +98,6 @@ function debeIgnorarObjetivo(target, dir) {
   return puedeDesplazarAncestro(ancestros, dir);
 }
 
-function limpiarTimeoutTouchEnd() {
-  if (timeoutTouchEnd !== null) {
-    clearTimeout(timeoutTouchEnd);
-    timeoutTouchEnd = null;
-  }
-}
-
 function destinoEventos() {
   const el = document.getElementById('eventos');
   if (!el) return null;
@@ -137,7 +126,6 @@ function finAuto() {
 }
 
 function cancelar({ pausar = true } = {}) {
-  limpiarTimeoutTouchEnd();
   if (tween) {
     tween.kill();
     tween = null;
@@ -154,9 +142,7 @@ function cancelar({ pausar = true } = {}) {
 
 function reiniciarEstado() {
   cancelar({ pausar: false });
-  dedoAbajo = false;
-  toqueInicioY = null;
-  toqueDecidido = false;
+  entradaTactil = false;
   ultimoWheelMs = 0;
   ultimaDireccionWheel = 0;
 }
@@ -410,6 +396,12 @@ function cancelarSiActivo() {
   }
 }
 
+function alPointerDown(e) {
+  // Arrastrar la barra de desplazamiento en un portátil táctil.
+  if (e.pointerType === 'mouse') entradaTactil = false;
+  cancelarSiActivo();
+}
+
 function entrarDesdeEventos(ordenados) {
   if (tween) return;
   const ultimo = ordenados[ordenados.length - 1];
@@ -424,6 +416,7 @@ function entrarDesdeEventos(ordenados) {
 function alWheel(e) {
   if (e.ctrlKey) return;
   if (esCampoEditable(e.target)) return;
+  entradaTactil = false;
 
   const dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
   if (dir === 0) return;
@@ -462,82 +455,15 @@ function alWheel(e) {
   }
 }
 
-function alTouchStart(e) {
-  dedoAbajo = true;
-  limpiarTimeoutTouchEnd();
-  if (e.touches && e.touches.length > 1) {
-    toqueInicioY = null;
-    toqueDecidido = false;
-    return;
-  }
-  toqueInicioY = e.touches?.[0]?.clientY ?? null;
-  toqueDecidido = false;
-  if (reproduciendo || tween) {
-    cancelar();
-  }
-}
+function alTouchStart() {
+  entradaTactil = true;
+  cancelarSiActivo();
 
-function alTouchMove(e) {
-  if (e.touches && e.touches.length > 1) {
-    toqueInicioY = null;
-    toqueDecidido = false;
-    return;
-  }
-  if (esCampoEditable(e.target)) return;
-
-  const clientY = e.touches?.[0]?.clientY;
-  if (typeof clientY !== 'number' || toqueInicioY === null) return;
-
-  const deltaY = toqueInicioY - clientY;
-  const dir = deltaY > 0 ? 1 : deltaY < 0 ? -1 : 0;
-
-  const { ordenados, tramos, eventosY, zonaFin } = contextoZona();
-  if (ordenados.length === 0) return;
-
-  const y = window.scrollY;
-  const indiceHero = indiceHeroEnZona(y, tramos, zonaFin);
-
-  if (indiceHero >= 0) {
-    const accion =
-      dir !== 0 ? accionParaHeroEnY(dir, ordenados, indiceHero, y) : 'ignorar';
-    if (accion === null) return;
-    if (debeIgnorarObjetivo(e.target, dir)) return;
-
-    e.preventDefault();
-    if (!toqueDecidido && dir !== 0 && Math.abs(deltaY) > UMBRAL_TOQUE_PX) {
-      toqueDecidido = true;
-      ejecutarAccion(accion, ordenados, indiceHero);
-    }
-    return;
-  }
-
-  if (
-    dir === -1 &&
-    eventosY !== null &&
-    y >= zonaFin &&
-    (y === zonaFin || y - Math.abs(deltaY) < zonaFin)
-  ) {
-    if (debeIgnorarObjetivo(e.target, dir)) return;
-    e.preventDefault();
-    if (!toqueDecidido && Math.abs(deltaY) > UMBRAL_TOQUE_PX) {
-      toqueDecidido = true;
-      entrarDesdeEventos(ordenados);
-    }
-  }
-}
-
-function alTouchEnd() {
-  dedoAbajo = false;
-  toqueInicioY = null;
-  if (reproduciendo || tween) return;
-  limpiarTimeoutTouchEnd();
-  const y = window.scrollY;
-  timeoutTouchEnd = setTimeout(() => {
-    timeoutTouchEnd = null;
-    if (window.scrollY === y) {
-      alDetenerse();
-    }
-  }, DEMORA_FIN_TOQUE_MS);
+  // Con el dedo no hay reproducción que precargue el video siguiente. Fuera de
+  // la zona el índice es -1 y no hay siguiente.
+  const { ordenados, tramos, zonaFin } = contextoZona();
+  const indice = indiceHeroEnZona(window.scrollY, tramos, zonaFin);
+  precargarSiguiente(ordenados[indice]);
 }
 
 function direccionDeTecla(e) {
@@ -556,6 +482,7 @@ function alPresionarTecla(e) {
   if (e.key === ' ' && coincideConSelector(e.target, SELECTOR_CONTROLES_ESPACIO)) {
     return;
   }
+  entradaTactil = false;
 
   const dir = direccionDeTecla(e);
   if (dir === 0) {
@@ -600,7 +527,7 @@ function alPresionarTecla(e) {
 }
 
 function alDetenerse() {
-  if (autoActivo || dedoAbajo) return;
+  if (autoActivo || entradaTactil) return;
 
   const { ordenados, tramos, zonaFin } = contextoZona();
   if (ordenados.length === 0) return;
@@ -629,15 +556,12 @@ function instalarListeners() {
   listenersActivos = true;
   reiniciarEstado();
   window.addEventListener('wheel', alWheel, { passive: false });
-  window.addEventListener('pointerdown', cancelarSiActivo, { passive: true });
+  window.addEventListener('pointerdown', alPointerDown, { passive: true });
   window.addEventListener('click', cancelarSiActivo, {
     capture: true,
     passive: true,
   });
   window.addEventListener('touchstart', alTouchStart, { passive: true });
-  window.addEventListener('touchmove', alTouchMove, { passive: false });
-  window.addEventListener('touchend', alTouchEnd, { passive: true });
-  window.addEventListener('touchcancel', alTouchEnd, { passive: true });
   window.addEventListener('keydown', alPresionarTecla);
   ScrollTrigger.addEventListener('scrollEnd', alDetenerse);
   gsap.ticker.add(alTick);
@@ -647,12 +571,9 @@ function quitarListeners() {
   if (!listenersActivos) return;
   listenersActivos = false;
   window.removeEventListener('wheel', alWheel, { passive: false });
-  window.removeEventListener('pointerdown', cancelarSiActivo);
+  window.removeEventListener('pointerdown', alPointerDown);
   window.removeEventListener('click', cancelarSiActivo, { capture: true });
   window.removeEventListener('touchstart', alTouchStart);
-  window.removeEventListener('touchmove', alTouchMove, { passive: false });
-  window.removeEventListener('touchend', alTouchEnd);
-  window.removeEventListener('touchcancel', alTouchEnd);
   window.removeEventListener('keydown', alPresionarTecla);
   ScrollTrigger.removeEventListener('scrollEnd', alDetenerse);
   gsap.ticker.remove(alTick);
