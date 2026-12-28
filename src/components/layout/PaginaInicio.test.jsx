@@ -61,4 +61,25 @@ describe('PaginaInicio', () => {
       expect(sources[2]).toHaveAttribute('src', `${base}media/${archivo}.mp4`);
     }
   });
+
+  it('tiene un solo h1, para lectores de pantalla y antes del primer hero', () => {
+    const { container } = render(
+      <ReservasProvider>
+        <VistaCanchasProvider>
+          <PaginaInicio />
+        </VistaCanchasProvider>
+      </ReservasProvider>
+    );
+
+    const titulos = container.querySelectorAll('h1');
+    expect(titulos).toHaveLength(1);
+    expect(titulos[0]).toHaveTextContent(
+      'Sportify: reserva canchas de vóley playa, pádel y fútbol'
+    );
+    expect(titulos[0]).toHaveClass('show-for-sr');
+    expect(
+      titulos[0].compareDocumentPosition(container.querySelector('section.deporte-hero')) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
 });
