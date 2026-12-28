@@ -5,9 +5,11 @@ import { esClicNormal, rutaReserva } from '../../lib/rutas';
 import {
   DURACION_FADE_CONTENIDO,
   MEDIA_VIDEO_GRANDE,
+  MEDIA_VIDEO_VERTICAL,
 } from '../../lib/modoHero';
 import { POSICIONES_TEXTO_HERO } from '../../data/deportes';
 import {
+  cancelarReproduccionDe,
   heroEstaReproduciendo,
   mostrarHeroEnfocado,
   registrarHeroSnap,
@@ -44,8 +46,11 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  * Props:
  *  - nombre        {string}  nombre del deporte (ej. "Voley Playa")
  *  - slug          {string}  slug del deporte; va en data-sport para que el chat sepa qué deporte se está viendo
- *  - videoSrc      {string}  ruta del video de fondo (720p para móvil y respaldo)
+ *  - videoSrc      {string}  ruta del video de fondo (720p, también de respaldo)
  *  - videoSrcLg    {string}  [opcional] ruta del video en 1080p para pantallas grandes (`MEDIA_VIDEO_GRANDE`, 64em)
+ *  - videoSrcVertical {string} [opcional] ruta del recorte vertical (480×720)
+ *    para pantallas verticales (`MEDIA_VIDEO_VERTICAL`, proporción 2/3 o más
+ *    angosta)
  *  - posterSrc     {string}  ruta de la imagen de respaldo (poster) del video
  *  - tituloCTA     {string}  texto del botón
  *  - colorAcento   {string}  color de acento (hex) para el CTA y el "eyebrow"
@@ -97,12 +102,17 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *  - Todo dentro de `gsap.matchMedia()` con `mm.revert()` en el cleanup.
  *  - `ScrollTrigger.refresh()` cuando el video reporta su duración, para que el
  *    largo del pin (que depende de esa duración) quede bien medido.
+ *  - Giro (solo con `videoSrcVertical`, también con movimiento reducido): el
+ *    navegador elige el `<source>` al cargar, así que cuando cambia
+ *    `MEDIA_VIDEO_VERTICAL` se cancela la reproducción de este hero y se llama a
+ *    `video.load()`. Mientras recarga, el pin conserva la última duración.
  */
 function DeporteHero({
   nombre,
   slug,
   videoSrc,
   videoSrcLg,
+  videoSrcVertical,
   posterSrc,
   tituloCTA,
   colorAcento,
@@ -127,6 +137,24 @@ function DeporteHero({
     const video = videoRef.current;
 
     const mm = gsap.matchMedia(rootRef);
+    // Mientras el video recarga, `duration` es `NaN`: con la última válida el
+    // pin no se encoge. El 1 queda para cuando nunca hubo duración.
+    let ultimaDuracion = 1;
+
+    // El navegador elige el <source> solo al cargar: al girar hay que pedirle
+    // que vuelva a elegir. La clave `all` hace que corra siempre, también con
+    // movimiento reducido (el video está quieto, pero se ve).
+    if (videoSrcVertical) {
+      mm.add({ all: 'all' }, () => {
+        const vertical = window.matchMedia(MEDIA_VIDEO_VERTICAL);
+        const alGirar = () => {
+          cancelarReproduccionDe(seccion);
+          video.load();
+        };
+        vertical.addEventListener('change', alGirar);
+        return () => vertical.removeEventListener('change', alGirar);
+      });
+    }
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       // Progreso objetivo del scroll (0..1) que persigue el bucle del ticker.
@@ -140,11 +168,12 @@ function DeporteHero({
           start: 'top top',
           // El pin dura lo que dure el video (en px de scroll).
           end: () => {
-            const dur =
-              video && Number.isFinite(video.duration) && video.duration > 0
-                ? video.duration
-                : 1;
-            return '+=' + Math.max(1, Math.round(dur * PX_POR_SEGUNDO));
+            if (Number.isFinite(video?.duration) && video.duration > 0) {
+              ultimaDuracion = video.duration;
+            }
+            return (
+              '+=' + Math.max(1, Math.round(ultimaDuracion * PX_POR_SEGUNDO))
+            );
           },
           scrub: true,
           pin: true,
@@ -268,7 +297,7 @@ function DeporteHero({
       mm.revert();
       video?.pause();
     };
-  }, [textoVisibleAlInicio]);
+  }, [textoVisibleAlInicio, videoSrcVertical]);
 
   return (
     <section
@@ -281,7 +310,7 @@ function DeporteHero({
         <video
           ref={videoRef}
           className="deporte-hero__video"
-          src={videoSrcLg ? undefined : videoSrc}
+          src={videoSrcLg || videoSrcVertical ? undefined : videoSrc}
           poster={posterSrc}
           muted
           playsInline
@@ -289,13 +318,22 @@ function DeporteHero({
           tabIndex="-1"
           aria-hidden="true"
         >
-          {videoSrcLg ? (
+          {videoSrcLg || videoSrcVertical ? (
             <>
-              <source
-                src={videoSrcLg}
-                media={MEDIA_VIDEO_GRANDE}
-                type="video/mp4"
-              />
+              {videoSrcLg ? (
+                <source
+                  src={videoSrcLg}
+                  media={MEDIA_VIDEO_GRANDE}
+                  type="video/mp4"
+                />
+              ) : null}
+              {videoSrcVertical ? (
+                <source
+                  src={videoSrcVertical}
+                  media={MEDIA_VIDEO_VERTICAL}
+                  type="video/mp4"
+                />
+              ) : null}
               <source src={videoSrc} type="video/mp4" />
             </>
           ) : null}

@@ -30,7 +30,7 @@ describe('PaginaInicio', () => {
     }
   });
 
-  it('cablea las rutas 1080p (-lg.mp4) y 720p (.mp4) por deporte en los tres heros', () => {
+  it('cablea las rutas 1080p (-lg.mp4), vertical (-v.mp4) y 720p (.mp4) por deporte en los tres heros', () => {
     const { container } = render(
       <ReservasProvider>
         <VistaCanchasProvider>
@@ -55,9 +55,10 @@ describe('PaginaInicio', () => {
       expect(video).not.toBeNull();
 
       const sources = video.querySelectorAll('source');
-      expect(sources).toHaveLength(2);
+      expect(sources).toHaveLength(3);
       expect(sources[0]).toHaveAttribute('src', `${base}media/${archivo}-lg.mp4`);
-      expect(sources[1]).toHaveAttribute('src', `${base}media/${archivo}.mp4`);
+      expect(sources[1]).toHaveAttribute('src', `${base}media/${archivo}-v.mp4`);
+      expect(sources[2]).toHaveAttribute('src', `${base}media/${archivo}.mp4`);
     }
   });
 });

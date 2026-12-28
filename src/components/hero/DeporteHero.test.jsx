@@ -1,4 +1,5 @@
 import React from 'react';
+import { existsSync } from 'node:fs';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/react';
 import { gsap } from 'gsap';
@@ -12,7 +13,11 @@ import {
 import {
   DURACION_FADE_CONTENIDO,
   MEDIA_VIDEO_GRANDE,
+  MEDIA_VIDEO_VERTICAL,
 } from '../../lib/modoHero';
+import { ReservasProvider } from '../../context/ReservasContext';
+import { VistaCanchasProvider } from '../../context/VistaCanchasContext';
+import PaginaInicio from '../layout/PaginaInicio';
 
 vi.mock('./controladorSnapHero', async (importOriginal) => {
   const original = await importOriginal();
@@ -610,5 +615,221 @@ describe('DeporteHero - foco y clics del bloque de texto', () => {
     expect(bloque.style.pointerEvents).toBe('');
     expect(heroEstaReproduciendo).not.toHaveBeenCalled();
     expect(mostrarHeroEnfocado).not.toHaveBeenCalled();
+  });
+});
+
+describe('DeporteHero - video vertical', () => {
+  const VERTICAL = '/media/hero_voleyplaya-v.mp4';
+  const GRANDE = '/media/hero_voleyplaya-lg.mp4';
+  const SIN_MOVIMIENTO = '(prefers-reduced-motion: reduce)';
+  const CON_MOVIMIENTO = '(prefers-reduced-motion: no-preference)';
+
+  let matchMediaOriginal;
+
+  beforeEach(() => {
+    matchMediaOriginal = window.matchMedia;
+  });
+
+  afterEach(() => {
+    window.matchMedia = matchMediaOriginal;
+    ScrollTrigger.getAll().forEach((t) => t.kill());
+    vi.restoreAllMocks();
+  });
+
+  // `matchMedia` que deja disparar el `change` de la consulta vertical.
+  function simularPantalla(preferencia) {
+    const oyentes = new Set();
+    let vertical = true;
+    simularMatchMedia(preferencia);
+    const base = window.matchMedia;
+    window.matchMedia = vi.fn((query) => {
+      const consulta = base(query);
+      if (query !== MEDIA_VIDEO_VERTICAL) return consulta;
+      return {
+        ...consulta,
+        matches: vertical,
+        addEventListener: (tipo, fn) => tipo === 'change' && oyentes.add(fn),
+        removeEventListener: (tipo, fn) =>
+          tipo === 'change' && oyentes.delete(fn),
+      };
+    });
+    const girar = () => {
+      vertical = !vertical;
+      oyentes.forEach((fn) => fn({ matches: vertical }));
+    };
+    return { oyentes, girar };
+  }
+
+  function montar(props) {
+    const vista = render(
+      <div>
+        <DeporteHero {...PROPS_VALIDAS} {...props} />
+      </div>
+    );
+    const video = vista.container.querySelector('video');
+    const seccion = vista.container.querySelector('section');
+    return { ...vista, video, seccion };
+  }
+
+  // Duración que la prueba puede cambiar, como al recargar el video.
+  function fijarDuracion(video, inicial) {
+    const estado = { duracion: inicial };
+    Object.defineProperty(video, 'duration', {
+      configurable: true,
+      get: () => estado.duracion,
+    });
+    return estado;
+  }
+
+  function fuentes(video) {
+    return [...video.querySelectorAll('source')].map((s) => [
+      s.getAttribute('src'),
+      s.getAttribute('media'),
+      s.getAttribute('type'),
+    ]);
+  }
+
+  it('ordena las fuentes 1080p, vertical y 720p', () => {
+    const { video } = montar({ videoSrcLg: GRANDE, videoSrcVertical: VERTICAL });
+
+    expect(video).not.toHaveAttribute('src');
+    expect(fuentes(video)).toEqual([
+      [GRANDE, MEDIA_VIDEO_GRANDE, 'video/mp4'],
+      [VERTICAL, MEDIA_VIDEO_VERTICAL, 'video/mp4'],
+      [PROPS_VALIDAS.videoSrc, null, 'video/mp4'],
+    ]);
+  });
+
+  it('solo con videoSrcVertical deja la vertical y la 720p', () => {
+    const { video } = montar({ videoSrcVertical: VERTICAL });
+
+    expect(video).not.toHaveAttribute('src');
+    expect(fuentes(video)).toEqual([
+      [VERTICAL, MEDIA_VIDEO_VERTICAL, 'video/mp4'],
+      [PROPS_VALIDAS.videoSrc, null, 'video/mp4'],
+    ]);
+  });
+
+  it.each([CON_MOVIMIENTO, SIN_MOVIMIENTO])(
+    'con %s recarga el video una vez por giro y deja de escuchar al desmontar',
+    (preferencia) => {
+      const { oyentes, girar } = simularPantalla(preferencia);
+      const load = vi.spyOn(window.HTMLMediaElement.prototype, 'load');
+      const { unmount } = montar({ videoSrcVertical: VERTICAL });
+      expect(load).not.toHaveBeenCalled();
+
+      for (let veces = 1; veces <= 4; veces++) {
+        girar();
+        expect(load).toHaveBeenCalledTimes(veces);
+      }
+
+      unmount();
+      expect(oyentes.size).toBe(0);
+    }
+  );
+
+  it('si videoSrcVertical llega después de montar, también recarga al girar', () => {
+    const { girar } = simularPantalla(CON_MOVIMIENTO);
+    const load = vi.spyOn(window.HTMLMediaElement.prototype, 'load');
+    const { rerender } = montar();
+
+    rerender(
+      <div>
+        <DeporteHero {...PROPS_VALIDAS} videoSrcVertical={VERTICAL} />
+      </div>
+    );
+    girar();
+
+    expect(load).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([CON_MOVIMIENTO, SIN_MOVIMIENTO])(
+    'con %s y sin videoSrcVertical no recarga al girar',
+    (preferencia) => {
+      const { girar } = simularPantalla(preferencia);
+      const load = vi.spyOn(window.HTMLMediaElement.prototype, 'load');
+      montar({ videoSrcLg: GRANDE });
+
+      girar();
+
+      expect(load).not.toHaveBeenCalled();
+    }
+  );
+
+  it('mientras recarga, el pin conserva la última duración válida', () => {
+    simularPantalla(CON_MOVIMIENTO);
+    const { video } = montar({ videoSrcVertical: VERTICAL });
+    const estado = fijarDuracion(video, 10);
+    const { vars } = ScrollTrigger.getAll()[0];
+    fireEvent(video, new Event('loadedmetadata'));
+
+    estado.duracion = NaN;
+    expect(vars.end()).toBe('+=1500');
+
+    estado.duracion = 8;
+    expect(vars.end()).toBe('+=1200');
+    estado.duracion = 0;
+    expect(vars.end()).toBe('+=1200');
+    estado.duracion = Infinity;
+    expect(vars.end()).toBe('+=1200');
+  });
+
+  it('sin ninguna duración todavía, el pin mide lo de 1 segundo', () => {
+    simularPantalla(CON_MOVIMIENTO);
+    const { video } = montar({ videoSrcVertical: VERTICAL });
+    fijarDuracion(video, NaN);
+
+    expect(ScrollTrigger.getAll()[0].vars.end()).toBe('+=150');
+  });
+
+  it('al girar durante la reproducción la cancela antes de recargar y acepta el siguiente gesto', () => {
+    const { girar } = simularPantalla(CON_MOVIMIENTO);
+    const load = vi.spyOn(window.HTMLMediaElement.prototype, 'load');
+    const play = vi.spyOn(window.HTMLMediaElement.prototype, 'play');
+    const { video, seccion } = montar({ videoSrcVertical: VERTICAL });
+    fijarDuracion(video, 10);
+    fireEvent(video, new Event('loadedmetadata'));
+    const bajar = () => fireEvent.keyDown(window, { key: 'ArrowDown' });
+
+    bajar();
+    expect(heroEstaReproduciendo(seccion)).toBe(true);
+    const pause = vi.spyOn(window.HTMLMediaElement.prototype, 'pause');
+
+    girar();
+
+    expect(heroEstaReproduciendo(seccion)).toBe(false);
+    expect(pause).toHaveBeenCalledTimes(1);
+    expect(pause.mock.invocationCallOrder[0]).toBeLessThan(
+      load.mock.invocationCallOrder[0]
+    );
+
+    bajar();
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(heroEstaReproduciendo(seccion)).toBe(true);
+  });
+
+  it('los tres heros del inicio reciben su video vertical, que existe en public/media', () => {
+    const { container } = render(
+      <ReservasProvider>
+        <VistaCanchasProvider>
+          <PaginaInicio />
+        </VistaCanchasProvider>
+      </ReservasProvider>
+    );
+
+    for (const [slug, archivo] of [
+      ['voley-playa', 'hero_voleyplaya-v.mp4'],
+      ['padel', 'hero_padel-v.mp4'],
+      ['futbol', 'hero_futbol-v.mp4'],
+    ]) {
+      const fuente = container.querySelector(
+        `section[data-sport="${slug}"] source[media="${MEDIA_VIDEO_VERTICAL}"]`
+      );
+      expect(fuente).toHaveAttribute(
+        'src',
+        `${import.meta.env.BASE_URL}media/${archivo}`
+      );
+      expect(existsSync(`public/media/${archivo}`)).toBe(true);
+    }
   });
 });

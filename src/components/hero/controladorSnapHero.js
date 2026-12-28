@@ -750,3 +750,11 @@ export function mostrarHeroEnfocado(seccion) {
 export function heroEstaReproduciendo(seccion) {
   return Boolean(seccion && reproduciendo?.seccion === seccion);
 }
+
+/**
+ * Cancela la reproducción solo si es la del hero de `seccion`. Se usa antes de
+ * recargar su video, que ya no emitiría `ended`.
+ */
+export function cancelarReproduccionDe(seccion) {
+  if (heroEstaReproduciendo(seccion)) cancelar();
+}

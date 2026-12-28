@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   DURACION_FADE_CONTENIDO,
   MEDIA_VIDEO_GRANDE,
+  MEDIA_VIDEO_VERTICAL,
   REPOSO_HERO,
   TOLERANCIA_REPOSO,
   accionPorGesto,
@@ -21,6 +22,7 @@ describe('modoHero', () => {
     expect(REPOSO_HERO).toBe(0.15);
     expect(TOLERANCIA_REPOSO).toBe(0.01);
     expect(MEDIA_VIDEO_GRANDE).toBe('(min-width: 64em)');
+    expect(MEDIA_VIDEO_VERTICAL).toBe('(max-aspect-ratio: 2/3)');
   });
 
   it('mantiene REPOSO_HERO >= DURACION_FADE_CONTENIDO para que el CTA quede visible', () => {
