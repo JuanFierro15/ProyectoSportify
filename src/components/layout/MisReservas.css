@@ -168,6 +168,18 @@
   border-color: #cc4b37 !important;
 }
 
+/* Texto de ejemplo legible (al menos 4,5:1), también sobre el fondo rosado
+   que Foundation pone al campo con error. */
+.mis-reservas__input::placeholder,
+.mis-reservas__input.is-invalid-input:not(:focus)::placeholder {
+  color: #5f6c80;
+}
+
+/* Foundation sube el error 0.5rem y quedaría sobre el borde del campo. */
+.mis-reservas__campo .form-error {
+  margin: 0.375rem 0 0;
+}
+
 .mis-reservas__btn-buscar {
   margin: 0 !important;
   display: inline-flex;

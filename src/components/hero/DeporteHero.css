@@ -182,6 +182,10 @@ html.frena-inercia {
    es más compacto y su texto se acorta a "Ver canchas" (ver DeporteHero.jsx). */
 @media screen and (max-width: 39.9375em) {
   .deporte-hero__cta.button.large {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
     padding: 0.6rem 1.4rem;
     font-size: 0.95rem;
   }
@@ -191,4 +195,23 @@ html.frena-inercia {
 .deporte-hero__cta.button.large:focus {
   filter: brightness(0.92);
   color: #1e1e1e;
+}
+
+/* Ventanas bajas (celular en horizontal): sin la descripción y con rellenos
+   propios, para que el texto empiece bajo el menú y el botón quepa. Los 6.75rem
+   (108 px) libran también el menú de dos filas (101 px). Va al final para ganar
+   a las posiciones de `large`. */
+@media screen and (max-height: 480px) {
+  .deporte-hero .deporte-hero__texto {
+    display: none;
+  }
+
+  .deporte-hero .deporte-hero__contenido {
+    padding-top: 6.75rem;
+    padding-bottom: 3rem;
+  }
+
+  .deporte-hero .deporte-hero__cta.button.large {
+    margin-bottom: 0;
+  }
 }

@@ -106,6 +106,10 @@ function PaginaInicio() {
 
   return (
     <main id="contenido-principal" tabIndex={-1}>
+      <h1 className="show-for-sr">
+        Sportify: reserva canchas de vóley playa, pádel y fútbol
+      </h1>
+
       <div id="hero-placeholder">
         {DEPORTES.map((d, i) => (
           <DeporteHero
