@@ -31,7 +31,7 @@ const SUAVIZADO = 0.3;
 // cuando el pin usa la duración de respaldo (1 s = 150 px), por lo que un
 // margen de precarga alcanzaba al hero siguiente y lo descargaba al cargar.
 // Así solo se precarga el hero ya visible; el siguiente lo precarga
-// `controladorSnapHero.js` al iniciar la reproducción.
+// `controladorSnapHero.js` al iniciar la reproducción o al tocar el hero.
 const MARGEN_PRECARGA_VISIBLE = '0px';
 
 /**
