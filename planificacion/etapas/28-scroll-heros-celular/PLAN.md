@@ -2,7 +2,7 @@
 
 Estado: **en curso** (plan aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
 
-Issue: #94. Un PR, rama `feat/scroll-heros-celular`, bloque `h1`. Nivel normal: solo cambia la navegación del inicio, sin datos ni despliegue.
+Issue: #94. Un PR, rama `feat/scroll-heros-celular`, bloques `h1` y `h2`. Nivel normal: solo cambia la navegación del inicio, sin datos ni despliegue.
 
 ## Qué se pidió y qué hay hoy
 
@@ -15,6 +15,8 @@ En PC, Miguel probó la demo y decidió que siga comportándose igual que hoy en
 - **Con el dedo:** scroll nativo en los dos sentidos. El video sigue a la página y nada la mueve al levantar el dedo.
 - **Con rueda, trackpad y teclado:** sin cambios frente a `main`. De la demo no se toma la aceleración a 2,5x ni la pausa de llegada, así que `src/lib/modoHero.js` no se toca.
 - **Se decide por el tipo de entrada, no por el ancho de pantalla.** Así una tableta o un portátil táctil responden bien a las dos formas de uso. Al volver a la rueda, al teclado o al ratón, regresa el comportamiento de PC.
+- **Entre dos heros (bloque `h2`, agregado el 28-12-2026 tras la prueba de Miguel en su celular):** al soltar el dedo, o cuando la inercia entra a ese tramo, la página se desliza de inmediato hacia donde iba: al siguiente hero (o a Eventos) o de vuelta al de arriba. Se descartó esperar a que el scroll se detuviera, porque se sentía desfasado. Dentro de un hero el scroll sigue libre.
+- **Último cuadro:** con el dedo, el video no llega a su final, porque en su celular el hero de arriba se veía negro al terminar.
 - La rama de la demo no se fusiona: se toma solo la parte táctil y se borra al cerrar, si Miguel lo autoriza.
 
 ## Cambios
