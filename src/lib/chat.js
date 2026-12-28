@@ -274,6 +274,29 @@ export function mensajeChoque({ canchaNombre, fecha, libres }) {
   return `Esa franja ya no está libre, así que no hice la reserva. ${canchaNombre} ya no tiene franjas libres ${fechaEnFrase(fecha)}.`;
 }
 
+// Reemplaza la confirmación de una reserva que se descartó porque otra pestaña
+// ocupó el horario antes de que quedara guardada.
+export function mensajeReservaDescartada(codigo) {
+  return `Tu reserva con código ${codigo} no pudo completarse porque el horario se ocupó antes de quedar registrada.`;
+}
+
+// Marca en la conversación las reservas descartadas: el mensaje que la confirmaba
+// cambia de texto y pierde el comprobante, y la tarjeta del mismo intento queda
+// como fallida. Si nada cambia devuelve el mismo arreglo, para que la lista no
+// se mueva.
+export function marcarReservasDescartadas(mensajes, codigos) {
+  const marcados = mensajes.map((m) => {
+    if (m.comprobante && codigos.has(m.comprobante.codigo)) {
+      const { comprobante, ...resto } = m;
+      return { ...resto, texto: mensajeReservaDescartada(comprobante.codigo) };
+    }
+    return m.codigo && m.estado !== 'fallida' && codigos.has(m.codigo)
+      ? { ...m, estado: 'fallida' }
+      : m;
+  });
+  return marcados.some((m, i) => m !== mensajes[i]) ? marcados : mensajes;
+}
+
 export const MENSAJE_RESERVA_NO_HECHA = 'Listo, no hice la reserva. ¿Te ayudo con algo más?';
 
 export function mensajeSinCoincidencias() {

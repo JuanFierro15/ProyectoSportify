@@ -13,6 +13,7 @@ import {
   parsearConversacion,
   detectarSiNo,
   MENSAJE_CANCELACION_NO_HECHA,
+  marcarReservasDescartadas,
 } from '../../lib/chat';
 
 // Estado del chat: mensajes (persistidos en sessionStorage, con respaldo en
@@ -20,7 +21,7 @@ import {
 // espera y error. Solo lee de useReservas; nunca envía reservas ni datos
 // personales en el contexto.
 export default function useChatbot() {
-  const { dias, canchas, disponibilidad, reservas } = useReservas();
+  const { dias, canchas, disponibilidad, reservas, avisosConflicto } = useReservas();
 
   const [mensajes, setMensajes] = useState(() => {
     try {
@@ -59,6 +60,13 @@ export default function useChatbot() {
       // Si la sesión no permite escritura, el estado persiste en memoria.
     }
   }, [mensajes]);
+
+  // Una reserva descartada al sincronizar queda marcada en la conversación, que
+  // se guarda: la marca sigue aunque se cierre el aviso o se recargue.
+  useEffect(() => {
+    const codigos = new Set(avisosConflicto.map((aviso) => aviso.codigo));
+    setMensajes((prev) => marcarReservasDescartadas(prev, codigos));
+  }, [avisosConflicto]);
 
   useEffect(() => {
     return () => {

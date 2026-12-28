@@ -72,7 +72,8 @@ export default function useAccionesReserva({ agregarMensaje, actualizarMensaje }
         return;
       }
 
-      actualizarMensaje(mensaje.id, { estado: 'confirmada' });
+      // El código permite reconocer la tarjeta si la reserva se descarta después.
+      actualizarMensaje(mensaje.id, { estado: 'confirmada', codigo: res.codigo });
       const precio = calcularPrecio(cancha ? cancha.precioHora : 0, horas.length);
       const horario = `${horas[0]} a ${finDeFranja(horas[horas.length - 1])}`;
       const fechaTexto = fechaCompleta(fecha);
