@@ -8,6 +8,7 @@ import {
   enFinalDeTramo,
   enReposoDeTramo,
   finalDeTramo,
+  indiceEnHueco,
   indiceHeroEnZona,
   puedeDesplazarAncestro,
   puntoEstableMasCercano,
@@ -106,6 +107,31 @@ describe('indiceHeroEnZona', () => {
     expect(indiceHeroEnZona(1199, tramos, 2500)).toBe(0);
     expect(indiceHeroEnZona(1200, tramos, 2500)).toBe(1);
     expect(indiceHeroEnZona(2499, tramos, 2500)).toBe(1);
+  });
+});
+
+describe('indiceEnHueco', () => {
+  const tramos = [
+    { start: 0, end: 1000 },
+    { start: 1500, end: 2500 },
+  ];
+
+  it('devuelve el hero de arriba entre su final y el siguiente inicio o el límite', () => {
+    expect(indiceEnHueco(1001, tramos, 3000)).toBe(0);
+    expect(indiceEnHueco(1499, tramos, 3000)).toBe(0);
+    expect(indiceEnHueco(2501, tramos, 3000)).toBe(1);
+    expect(indiceEnHueco(2998.9, tramos, 3000)).toBe(1);
+  });
+
+  it('no toma como hueco el último píxel antes del límite', () => {
+    expect(indiceEnHueco(2999, tramos, 3000)).toBe(-1);
+    expect(indiceEnHueco(2999.857, tramos, 3000)).toBe(-1);
+  });
+
+  it('devuelve -1 dentro de un hero, en sus bordes y fuera de la zona', () => {
+    for (const y of [-1, 0, 500, 1000, 1500, 2500, 3000, Number.NaN]) {
+      expect(indiceEnHueco(y, tramos, 3000)).toBe(-1);
+    }
   });
 });
 

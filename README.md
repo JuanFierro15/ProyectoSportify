@@ -67,7 +67,8 @@ Cada deporte tiene su sección a pantalla completa con un video de fondo: el
 primer hero muestra su texto desde que carga la página; un gesto hacia abajo
 reproduce el video y pasa solo al siguiente, y hacia arriba el video sigue al
 scroll. En celular, en cambio, el video avanza y retrocede con el dedo, sin
-reproducirse solo. En pantallas grandes cada deporte ubica su texto según la
+reproducirse solo, y si sueltas entre dos deportes la página termina de pasar
+hacia donde ibas. En pantallas grandes cada deporte ubica su texto según la
 escena (en voley playa va arriba a la izquierda para no tapar a la jugadora, en
 pádel a la izquierda y en fútbol abajo a la derecha). Cada sección tiene su
 color de

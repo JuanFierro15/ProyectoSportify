@@ -8,6 +8,7 @@ import {
   enFinalDeTramo,
   enReposoDeTramo,
   finalDeTramo,
+  indiceEnHueco,
   indiceHeroEnZona,
   puedeDesplazarAncestro,
   puntoEstableMasCercano,
@@ -23,6 +24,10 @@ const VENTANA_GESTO_WHEEL_MS = 250;
 const DURACION_REPOSAR = 0.4;
 const DURACION_DESLIZAMIENTO = 0.8;
 const DURACION_REBOBINADO = 1.1;
+const DURACION_SALIDA_HUECO = 0.65;
+// Un temblor del dedo al soltar no cambia el sentido.
+const HOLGURA_SENTIDO_PX = 10;
+const CLASE_FRENO_INERCIA = 'frena-inercia';
 
 const TECLAS_SCROLL = new Set([
   'ArrowDown',
@@ -43,8 +48,15 @@ let heroDestino = null;
 let limpiarListenersVideo = null;
 let ultimaYEscrita = 0;
 let autoActivo = false;
-// Con el dedo manda el scroll nativo: nada lo intercepta ni lo acomoda.
+// Con el dedo manda el scroll nativo: el gesto no se intercepta y dentro de un
+// hero nada lo acomoda; solo se sale del hueco entre dos secciones.
 let entradaTactil = false;
+let dedoAbajo = false;
+let yToque = 0;
+// La página se mueve por el gesto (dedo o inercia), no por un enlace.
+let gestoMueve = false;
+let direccionToque = 1;
+let yReferencia = 0;
 let ultimoWheelMs = 0;
 let ultimaDireccionWheel = 0;
 
@@ -62,6 +74,7 @@ function esCampoEditable(target) {
 const SELECTOR_ZONAS_EXCLUIDAS = '.chatbot, dialog[open], [role="dialog"]';
 const SELECTOR_CONTROLES_ESPACIO =
   'button, summary, [role="button"], [role="tab"], [role="menuitem"], [role="checkbox"], [role="radio"], [role="switch"]';
+const SELECTOR_CONTROLES_CLIC = `a[href], input, select, textarea, label, ${SELECTOR_CONTROLES_ESPACIO}`;
 
 function elementoDeObjetivo(target) {
   if (!target || typeof target !== 'object') return null;
@@ -143,6 +156,12 @@ function cancelar({ pausar = true } = {}) {
 function reiniciarEstado() {
   cancelar({ pausar: false });
   entradaTactil = false;
+  dedoAbajo = false;
+  yToque = 0;
+  gestoMueve = false;
+  direccionToque = 1;
+  yReferencia = 0;
+  document.documentElement.classList.remove(CLASE_FRENO_INERCIA);
   ultimoWheelMs = 0;
   ultimaDireccionWheel = 0;
 }
@@ -173,7 +192,7 @@ function deslizarA(
   y,
   duracion,
   destino = null,
-  { puntoDestino = 'inicio' } = {}
+  { puntoDestino = 'inicio', ease = 'power2.inOut' } = {}
 ) {
   if (tween) {
     tween.kill();
@@ -198,8 +217,10 @@ function deslizarA(
   tween = gsap.to(window, {
     scrollTo: { y, autoKill: true, onAutoKill: cancelar },
     duration: duracion,
-    ease: 'power2.inOut',
+    ease,
     onComplete: () => {
+      // Al llegar, el gesto queda cumplido: lo que se mueva después no es suyo.
+      gestoMueve = false;
       asentarEnDestino(destino, puntoDestino);
       finAuto();
     },
@@ -219,16 +240,22 @@ function precargarSiguiente(hero) {
   }
 }
 
-function irAlSiguiente(hero) {
+/** Hacia abajo: el reposo del hero que sigue o, tras el último, `#eventos`. */
+function destinoSiguiente(hero) {
   const siguiente = heroSiguiente(hero);
-  const destino = siguiente ? reposoDeTramo(siguiente.st) : destinoEventos();
+  const y = siguiente ? reposoDeTramo(siguiente.st) : destinoEventos();
+  return { siguiente, y };
+}
 
-  if (destino === null) {
+function irAlSiguiente(hero) {
+  const { siguiente, y } = destinoSiguiente(hero);
+
+  if (y === null) {
     finAuto();
     return;
   }
 
-  deslizarA(destino, DURACION_DESLIZAMIENTO, siguiente, {
+  deslizarA(y, DURACION_DESLIZAMIENTO, siguiente, {
     puntoDestino: 'inicio',
   });
 }
@@ -377,6 +404,7 @@ function esMismoGestoWheel(dir) {
 }
 
 function alTick() {
+  vigilarToque();
   if (!reproduciendo) return;
   if (Math.abs(window.scrollY - ultimaYEscrita) > TOLERANCIA_SCROLL_EXTERNO) {
     cancelar();
@@ -394,6 +422,15 @@ function cancelarSiActivo() {
   if (reproduciendo || tween) {
     cancelar();
   }
+}
+
+function alClick(e) {
+  // El clic que acompaña a un toque fuera de los controles no detiene la salida
+  // del hueco que acaba de reanudarse al soltar.
+  if (entradaTactil && !coincideConSelector(e.target, SELECTOR_CONTROLES_CLIC)) {
+    return;
+  }
+  cancelarSiActivo();
 }
 
 function alPointerDown(e) {
@@ -457,6 +494,10 @@ function alWheel(e) {
 
 function alTouchStart() {
   entradaTactil = true;
+  dedoAbajo = true;
+  gestoMueve = false;
+  yToque = window.scrollY;
+  yReferencia = yToque;
   cancelarSiActivo();
 
   // Con el dedo no hay reproducción que precargue el video siguiente. Fuera de
@@ -526,8 +567,78 @@ function alPresionarTecla(e) {
   }
 }
 
+/** Invierte el sentido solo si el movimiento en contra supera la holgura. */
+function seguirSentido(y) {
+  if (direccionToque === 1) yReferencia = Math.max(yReferencia, y);
+  else yReferencia = Math.min(yReferencia, y);
+  if ((yReferencia - y) * direccionToque > HOLGURA_SENTIDO_PX) {
+    direccionToque = -direccionToque;
+    yReferencia = y;
+  }
+}
+
+/**
+ * Corta la inercia nativa, que si no pelea con el deslizamiento. Usa una clase y
+ * no `style.overflow`, que los diálogos guardan y restauran.
+ */
+function frenarInercia() {
+  const { classList } = document.documentElement;
+  classList.add(CLASE_FRENO_INERCIA);
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => classList.remove(CLASE_FRENO_INERCIA))
+  );
+}
+
+/** Con el dedo solo se acomoda el hueco entre dos secciones, hacia donde iba. */
+function salirDelHueco() {
+  const { ordenados, tramos, zonaFin } = contextoZona();
+  const hero = ordenados[indiceEnHueco(window.scrollY, tramos, zonaFin)];
+  if (!hero) return;
+
+  const baja = direccionToque === 1;
+  const { siguiente: destino, y } = baja
+    ? destinoSiguiente(hero)
+    : { siguiente: hero, y: finalDeTramo(hero.st) };
+
+  if (gestoMueve) frenarInercia();
+  deslizarA(y, DURACION_SALIDA_HUECO, destino, {
+    puntoDestino: baja ? 'inicio' : 'final',
+    ease: 'power2.out',
+  });
+}
+
+/** Sigue el gesto en cada cuadro y saca del hueco a la inercia. */
+function vigilarToque() {
+  if (!entradaTactil || autoActivo) return;
+  const y = window.scrollY;
+  if (dedoAbajo && y !== yToque) gestoMueve = true;
+  if (!gestoMueve) return;
+  seguirSentido(y);
+  if (!dedoAbajo) salirDelHueco();
+}
+
+function alSoltar(e) {
+  if (e.touches?.length > 0) return;
+  vigilarToque();
+  dedoAbajo = false;
+  if (!autoActivo) salirDelHueco();
+}
+
 function alDetenerse() {
-  if (autoActivo || entradaTactil) return;
+  if (autoActivo) return;
+  if (entradaTactil) {
+    if (dedoAbajo) {
+      // Quieta bajo el dedo: solo un movimiento posterior puede dejar inercia.
+      gestoMueve = false;
+      yToque = window.scrollY;
+      return;
+    }
+    // Respaldo del hueco, solo para el movimiento que empezó con el dedo.
+    if (!gestoMueve) return;
+    salirDelHueco();
+    if (!autoActivo) gestoMueve = false;
+    return;
+  }
 
   const { ordenados, tramos, zonaFin } = contextoZona();
   if (ordenados.length === 0) return;
@@ -557,11 +668,13 @@ function instalarListeners() {
   reiniciarEstado();
   window.addEventListener('wheel', alWheel, { passive: false });
   window.addEventListener('pointerdown', alPointerDown, { passive: true });
-  window.addEventListener('click', cancelarSiActivo, {
+  window.addEventListener('click', alClick, {
     capture: true,
     passive: true,
   });
   window.addEventListener('touchstart', alTouchStart, { passive: true });
+  window.addEventListener('touchend', alSoltar, { passive: true });
+  window.addEventListener('touchcancel', alSoltar, { passive: true });
   window.addEventListener('keydown', alPresionarTecla);
   ScrollTrigger.addEventListener('scrollEnd', alDetenerse);
   gsap.ticker.add(alTick);
@@ -572,11 +685,18 @@ function quitarListeners() {
   listenersActivos = false;
   window.removeEventListener('wheel', alWheel, { passive: false });
   window.removeEventListener('pointerdown', alPointerDown);
-  window.removeEventListener('click', cancelarSiActivo, { capture: true });
+  window.removeEventListener('click', alClick, { capture: true });
   window.removeEventListener('touchstart', alTouchStart);
+  window.removeEventListener('touchend', alSoltar);
+  window.removeEventListener('touchcancel', alSoltar);
   window.removeEventListener('keydown', alPresionarTecla);
   ScrollTrigger.removeEventListener('scrollEnd', alDetenerse);
   gsap.ticker.remove(alTick);
+}
+
+/** Indica si la última entrada del usuario fue con el dedo. */
+export function ultimaEntradaTactil() {
+  return entradaTactil;
 }
 
 /**

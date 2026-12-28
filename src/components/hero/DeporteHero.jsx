@@ -11,6 +11,7 @@ import {
   heroEstaReproduciendo,
   mostrarHeroEnfocado,
   registrarHeroSnap,
+  ultimaEntradaTactil,
 } from './controladorSnapHero';
 import './DeporteHero.css';
 
@@ -26,6 +27,9 @@ const PX_POR_SEGUNDO = 150;
 // esta fracción (0-1). 1 = 1:1 duro con el scroll (más brusco). ~0.2-0.4 =
 // interpola y "asienta" en pocos frames al soltar el scroll.
 const SUAVIZADO = 0.3;
+
+// Segundos antes del final donde se detiene el video cuando manda el dedo.
+const MARGEN_ULTIMO_CUADRO = 0.1;
 
 // Sin margen extra: la primera medición ocurre antes de `loadedmetadata`,
 // cuando el pin usa la duración de respaldo (1 s = 150 px), por lo que un
@@ -84,8 +88,12 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *      del hero anterior hacia arriba desde inicio; al terminar el video desliza
  *      al inicio del siguiente hero en pausa (o a `#eventos`), y si el scroll se
  *      detiene entre puntos estables acomoda al más cercano.
- *    - Dedo: el scroll es el nativo; no se intercepta el gesto, no se reproduce
- *      el video y nada mueve la página al soltar.
+ *    - Dedo: dentro de un hero el scroll es el nativo; no se intercepta el
+ *      gesto ni se reproduce el video (sigue al scroll y se detiene 0,1 s antes
+ *      de su final), y soltar no mueve la página. Solo en el hueco entre dos
+ *      secciones, al soltar o cuando llega la inercia, desliza hacia donde iba
+ *      el gesto (~0,65 s): abajo, al reposo del siguiente hero o a `#eventos`;
+ *      arriba, al final del hero de arriba.
  *  - Todo dentro de `gsap.matchMedia()` con `mm.revert()` en el cleanup.
  *  - `ScrollTrigger.refresh()` cuando el video reporta su duración, para que el
  *    largo del pin (que depende de esa duración) quede bien medido.
@@ -190,7 +198,10 @@ function DeporteHero({
         if (heroEstaReproduciendo(seccion)) return;
         const dur = video?.duration;
         if (!dur || video?.seeking) return; // aún buscando -> no pedir otro seek
-        const objetivo = progresoObjetivo * dur;
+        // Con el dedo no se llega al final: algunos celulares dejan de dibujar
+        // un video terminado.
+        const tope = ultimaEntradaTactil() ? dur - MARGEN_ULTIMO_CUADRO : dur;
+        const objetivo = Math.min(progresoObjetivo * dur, tope);
         const delta = objetivo - video.currentTime;
         if (Math.abs(delta) < 0.033) return; // ~1 frame: nada que hacer
         video.currentTime += delta * SUAVIZADO;
