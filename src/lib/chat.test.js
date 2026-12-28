@@ -17,6 +17,7 @@ import {
   mensajeReservaHecha,
   mensajeChoque,
   mensajeCancelacionHecha,
+  marcarReservasDescartadas,
 } from './chat';
 
 describe('constantes y valores iniciales', () => {
@@ -298,3 +299,33 @@ describe('mensajes y textos de reserva y cancelación en chat', () => {
   });
 });
 
+
+describe('marcarReservasDescartadas', () => {
+  const tarjeta = { id: 't', rol: 'bot', texto: 'Te propongo:', estado: 'confirmada', codigo: 'SPF-AAA' };
+  const hecha = { id: 'h', rol: 'bot', texto: 'Quedó confirmada', comprobante: { codigo: 'SPF-AAA' } };
+  const otra = { id: 'o', rol: 'bot', texto: 'Quedó confirmada', comprobante: { codigo: 'SPF-BBB' } };
+  const usuario = { id: 'u', rol: 'usuario', texto: 'sí' };
+
+  test('cambia solo el mensaje y la tarjeta de la reserva descartada', () => {
+    const [t, h, o, u] = marcarReservasDescartadas([tarjeta, hecha, otra, usuario], new Set(['SPF-AAA']));
+    expect(t).toEqual({ ...tarjeta, estado: 'fallida' });
+    expect(h).toEqual({
+      id: 'h',
+      rol: 'bot',
+      texto: 'Tu reserva con código SPF-AAA no pudo completarse porque el horario se ocupó antes de quedar registrada.',
+    });
+    expect(o).toBe(otra);
+    expect(u).toBe(usuario);
+  });
+
+  test('un aviso sin código o de una reserva ajena al chat no cambia nada', () => {
+    const mensajes = [tarjeta, hecha, otra, usuario];
+    expect(marcarReservasDescartadas(mensajes, new Set([null, undefined, 'SPF-ZZZ']))).toBe(mensajes);
+  });
+
+  test('repetir el aviso de una reserva ya marcada devuelve el mismo arreglo', () => {
+    const codigos = new Set(['SPF-AAA']);
+    const marcados = marcarReservasDescartadas([tarjeta, hecha, otra, usuario], codigos);
+    expect(marcarReservasDescartadas(marcados, codigos)).toBe(marcados);
+  });
+});

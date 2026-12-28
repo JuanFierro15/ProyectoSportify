@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { gsap } from 'gsap';
 import { MessageCircle, X, RotateCcw, Send } from 'lucide-react';
@@ -8,8 +8,34 @@ import { deportePorSlug } from '../../data/deportes';
 import { estiloAcento } from '../../lib/canchas';
 import { MAX_MENSAJE } from '../../lib/chat';
 import MensajeChat from './MensajeChat';
+import ReservaDescartada from './ReservaDescartada';
 import ConfirmacionReserva from '../reservas/ConfirmacionReserva';
 import './Chatbot.css';
+
+// Misma consulta que el panel a pantalla completa de Chatbot.css.
+const CONSULTA_PANTALLA_COMPLETA = '(max-width: 39.9375em)';
+const SELECTOR_ENFOCABLES =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const leerPantallaCompleta = () => window.matchMedia(CONSULTA_PANTALLA_COMPLETA).matches;
+
+function suscribirPantallaCompleta(avisar) {
+  const consulta = window.matchMedia(CONSULTA_PANTALLA_COMPLETA);
+  consulta.addEventListener('change', avisar);
+  return () => consulta.removeEventListener('change', avisar);
+}
+
+// Tab en el último control vuelve al primero, y Mayús+Tab al revés.
+function contenerFoco(e, contenedor) {
+  const enfocables = contenedor.querySelectorAll(SELECTOR_ENFOCABLES);
+  const primero = enfocables[0];
+  const ultimo = enfocables[enfocables.length - 1];
+  const [borde, destino] = e.shiftKey ? [primero, ultimo] : [ultimo, primero];
+  if (document.activeElement === borde) {
+    e.preventDefault();
+    destino.focus();
+  }
+}
 
 // Asistente Sportify: botón flotante + panel, en un portal a document.body.
 // Se monta una sola vez en App.jsx, así que la conversación (useChatbot) se
@@ -27,6 +53,8 @@ function Chatbot() {
     elegirReserva,
   } = useChatbot();
   const slug = useDeporteActivo();
+  // A pantalla completa el panel es modal.
+  const pantallaCompleta = useSyncExternalStore(suscribirPantallaCompleta, leerPantallaCompleta);
 
   const [abierto, setAbierto] = useState(false);
   const [montado, setMontado] = useState(false);
@@ -71,7 +99,7 @@ function Chatbot() {
     if (
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
-      window.matchMedia('(max-width: 39.9375em)').matches
+      window.matchMedia(CONSULTA_PANTALLA_COMPLETA).matches
     ) {
       cerrar();
     }
@@ -156,6 +184,11 @@ function Chatbot() {
     }
   }, [mensajes, esperando, montado]);
 
+  // El comprobante abierto deja de valer cuando su mensaje pierde la confirmación.
+  const comprobanteDescartado =
+    Boolean(comprobante) &&
+    !mensajes.some((m) => m.comprobante?.codigo === comprobante.codigo);
+
   useEffect(() => {
     if (comprobante) {
       comprobanteRef.current?.focus();
@@ -164,7 +197,7 @@ function Chatbot() {
       comprobantePrevioRef.current = false;
       inputRef.current?.focus();
     }
-  }, [comprobante]);
+  }, [comprobante, comprobanteDescartado]);
 
   // Escape: si hay comprobante abierto, lo cierra; si no, cierra el panel.
   const manejarKeyDown = (e) => {
@@ -175,6 +208,8 @@ function Chatbot() {
       } else {
         cerrar();
       }
+    } else if (e.key === 'Tab' && pantallaCompleta) {
+      contenerFoco(e, panelRef.current);
     }
   };
 
@@ -226,6 +261,7 @@ function Chatbot() {
           ref={panelRef}
           className="chatbot__panel"
           role="dialog"
+          aria-modal={pantallaCompleta || undefined}
           aria-labelledby="chatbot-titulo"
           onKeyDown={manejarKeyDown}
         >
@@ -264,12 +300,16 @@ function Chatbot() {
               tabIndex={-1}
               ref={comprobanteRef}
             >
-              <ConfirmacionReserva
-                codigo={comprobante.codigo}
-                textoQr={comprobante.textoQr}
-                resumen={comprobante.resumen}
-                onListo={() => setComprobante(null)}
-              />
+              {comprobanteDescartado ? (
+                <ReservaDescartada onVolver={() => setComprobante(null)} />
+              ) : (
+                <ConfirmacionReserva
+                  codigo={comprobante.codigo}
+                  textoQr={comprobante.textoQr}
+                  resumen={comprobante.resumen}
+                  onListo={() => setComprobante(null)}
+                />
+              )}
             </div>
           ) : (
             <>
