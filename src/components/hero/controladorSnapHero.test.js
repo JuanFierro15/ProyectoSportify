@@ -3,6 +3,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   heroEstaReproduciendo,
+  mostrarHeroEnfocado,
   registrarHeroSnap,
 } from './controladorSnapHero';
 
@@ -2276,5 +2277,64 @@ describe('controladorSnapHero', () => {
     } finally {
       cajaVisible.remove();
     }
+  });
+
+  describe('mostrarHeroEnfocado', () => {
+    function registrarHero(st = { start: 1000, end: 2000 }, progreso = 0.5) {
+      const seccion = document.createElement('section');
+      const video = crearVideoMock({ duration: 10 });
+      registrar({ seccion, video, st, progresoObjetivo: () => progreso });
+      return { seccion, video };
+    }
+
+    it('cancela la reproducción, va al reposo de ese hero y deja su video en reposo', () => {
+      const primero = registrarHero({ start: 0, end: 1000 });
+      const segundo = registrarHero();
+      simularGestoAbajo(500);
+      expect(heroEstaReproduciendo(primero.seccion)).toBe(true);
+      const spyUpdate = vi.spyOn(ScrollTrigger, 'update');
+
+      expect(mostrarHeroEnfocado(segundo.seccion)).toBe(true);
+
+      expect(heroEstaReproduciendo(primero.seccion)).toBe(false);
+      expect(primero.video.pause).toHaveBeenCalled();
+      expect(window.scrollTo).toHaveBeenLastCalledWith(0, 1150);
+      expect(spyUpdate).toHaveBeenCalled();
+      expect(segundo.video.pause).toHaveBeenCalled();
+      expect(segundo.video.currentTime).toBe(1.5);
+    });
+
+    it('cancela el deslizamiento en curso', () => {
+      const primero = registrarHero({ start: 0, end: 1000 });
+      registrarHero();
+      fijarScrollY(1150);
+      window.dispatchEvent(crearEventoWheel(-120));
+      expect(tweens).toHaveLength(1);
+
+      expect(mostrarHeroEnfocado(primero.seccion)).toBe(true);
+
+      expect(tweens[0].kill).toHaveBeenCalled();
+      expect(window.scrollTo).toHaveBeenLastCalledWith(0, 150);
+    });
+
+    it('con una sección sin registrar devuelve false y no toca nada', () => {
+      const { seccion, video } = registrarHero({ start: 0, end: 1000 });
+      simularGestoAbajo(500);
+
+      expect(mostrarHeroEnfocado(document.createElement('section'))).toBe(false);
+
+      expect(window.scrollTo).not.toHaveBeenCalled();
+      expect(video.pause).not.toHaveBeenCalled();
+      expect(heroEstaReproduciendo(seccion)).toBe(true);
+    });
+
+    it('sin punto de reposo devuelve false y no mueve el scroll', () => {
+      const { seccion, video } = registrarHero({ start: Number.NaN, end: 1000 });
+
+      expect(mostrarHeroEnfocado(seccion)).toBe(false);
+
+      expect(window.scrollTo).not.toHaveBeenCalled();
+      expect(video.pause).not.toHaveBeenCalled();
+    });
   });
 });

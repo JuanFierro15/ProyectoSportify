@@ -10,6 +10,7 @@ import { textoHorario } from '../../lib/negocio';
 import negocio from '../../data/negocio.json';
 import canchasData from '../../data/canchas.json';
 import AccordionGallery from '../reactbits/AccordionGallery';
+import { mantenerVisibleConFoco } from './entradaConFoco';
 import './EventoCTA.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +21,8 @@ const TIPOS_EVENTO = negocio.eventos;
 // Diseño en dos columnas: mensaje y cifras reales a la izquierda, y AccordionGallery con un
 // tipo de evento por deporte a la derecha. Colores desde deportes.js, cifras desde datos reales,
 // animaciones GSAP dentro de gsap.context con ctx.revert y desactivadas si se prefiere movimiento reducido.
+// Las entradas animan `opacity` (el contenido siempre existe para teclado y lectores de pantalla)
+// y la que recibe el foco se completa al instante.
 function EventoCTA() {
   const { canchas, dias } = useReservas();
   const { abrirVista } = useVistaCanchas();
@@ -53,8 +56,10 @@ function EventoCTA() {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         const disparoTexto = { trigger: textoRef.current, start: 'top 75%', toggleActions: 'play none none reverse' };
 
+        const onLeaveBack = (self) => mantenerVisibleConFoco(self.animation);
+
         // 1) Entrada del texto en cascada
-        gsap.from('.evento-cta__anim', { y: 24, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: disparoTexto });
+        const entradaTexto = gsap.from('.evento-cta__anim', { y: 24, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out', scrollTrigger: { ...disparoTexto, onLeaveBack } });
 
         // 2) Conteo de las cifras: el HTML trae el valor final (se ve bien sin
         //    animación); aquí se pone en 0 y se anima hasta data-valor.
@@ -74,9 +79,15 @@ function EventoCTA() {
 
         // 3) Entrada de la galería: se anima el CONTENEDOR, nunca los paneles
         //    (AccordionGallery anima sus paneles por dentro).
-        gsap.from(galeriaRef.current, { x: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: galeriaRef.current, start: 'top 80%', toggleActions: 'play none none reverse' } });
+        const entradaGaleria = gsap.from(galeriaRef.current, { x: 40, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: galeriaRef.current, start: 'top 80%', toggleActions: 'play none none reverse', onLeaveBack } });
+
+        // 4) Con el foco dentro, la entrada no espera al scroll.
+        const seccion = rootRef.current;
+        const alEnfocar = () => [entradaTexto, entradaGaleria].forEach(mantenerVisibleConFoco);
+        seccion.addEventListener('focusin', alEnfocar);
 
         return () => {
+          seccion.removeEventListener('focusin', alEnfocar);
           numeros.forEach((el) => { el.textContent = el.dataset.valor; });
         };
       });
@@ -98,9 +109,13 @@ function EventoCTA() {
                 {stats.map(({ valor, texto, etiqueta }) => (
                   <li className="evento-cta__stat" key={etiqueta}>
                     {valor !== undefined ? (
-                      <span className="evento-cta__stat-numero" data-valor={valor}>
-                        {valor}
-                      </span>
+                      <>
+                        {/* El conteo es solo visual: el lector lee el valor final. */}
+                        <span className="evento-cta__stat-numero" data-valor={valor} aria-hidden="true">
+                          {valor}
+                        </span>
+                        <span className="show-for-sr">{valor}</span>
+                      </>
                     ) : (
                       <span className="evento-cta__stat-numero">{texto}</span>
                     )}

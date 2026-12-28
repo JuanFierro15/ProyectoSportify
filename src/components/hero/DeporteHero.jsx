@@ -9,6 +9,7 @@ import {
 import { POSICIONES_TEXTO_HERO } from '../../data/deportes';
 import {
   heroEstaReproduciendo,
+  mostrarHeroEnfocado,
   registrarHeroSnap,
 } from './controladorSnapHero';
 import './DeporteHero.css';
@@ -50,7 +51,7 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *    un degradado de salida (transparente -> --eventos-fondo) para que no
  *    quede un corte abrupto contra la sección de eventos que sigue.
  *  - textoVisibleAlInicio {bool} [opcional, false] si es true, el bloque de
- *    texto arranca visible (autoAlpha: 1, scale: 1, y: 0) en el progreso 0
+ *    texto arranca visible (opacity: 1, scale: 1, y: 0) en el progreso 0
  *    sin tramo de entrada y conserva solo la salida con el scroll. Usado en
  *    el primer hero para que el texto y el CTA se vean al cargar la página.
  *
@@ -68,6 +69,9 @@ const MARGEN_PRECARGA_VISIBLE = '0px';
  *    Así, en scroll rápido no se encolan decenas de seeks que traban al
  *    decoder.
  *  - El texto/CTA hacen fade + scale (scrubbed) al principio y al final del pin.
+ *    El fade es de `opacity`, así que teclado y lectores de pantalla siempre los
+ *    encuentran; con opacidad 0 el bloque ignora los clics, y si recibe el foco
+ *    sin verse (o durante la reproducción) la página va al reposo de ese hero.
  *  - Navegación por secciones (snap): coordinada por un controlador único compartido
  *    (`controladorSnapHero.js`) con estado y listeners globales. Cada hero tiene
  *    dos puntos estables: inicio (reposo 0.15, texto y CTA visibles) y final
@@ -148,13 +152,13 @@ function DeporteHero({
       // solo hace la salida en el último tramo; en los siguientes entra al
       // inicio del pin y se va al final.
       if (textoVisibleAlInicio) {
-        gsap.set(bloque, { autoAlpha: 1, scale: 1, y: 0 });
+        gsap.set(bloque, { opacity: 1, scale: 1, y: 0 });
       } else {
         tl.fromTo(
           bloque,
-          { autoAlpha: 0, scale: 0.92, y: 20 },
+          { opacity: 0, scale: 0.92, y: 20 },
           {
-            autoAlpha: 1,
+            opacity: 1,
             scale: 1,
             y: 0,
             ease: 'power2.out',
@@ -167,7 +171,7 @@ function DeporteHero({
       tl.to(
         bloque,
         {
-          autoAlpha: 0,
+          opacity: 0,
           scale: 1.06,
           y: -14,
           ease: 'power2.in',
@@ -189,6 +193,24 @@ function DeporteHero({
       };
 
       gsap.ticker.add(seguirVideo);
+
+      // Un bloque transparente no debe recibir clics.
+      const actualizarClics = () => {
+        bloque.style.pointerEvents =
+          Number(gsap.getProperty(bloque, 'opacity')) === 0 ? 'none' : '';
+      };
+      tl.eventCallback('onUpdate', actualizarClics);
+      actualizarClics();
+
+      const alEnfocar = () => {
+        if (
+          heroEstaReproduciendo(seccion) ||
+          Number(gsap.getProperty(bloque, 'opacity')) < 1
+        ) {
+          mostrarHeroEnfocado(seccion);
+        }
+      };
+      bloque.addEventListener('focusin', alEnfocar);
 
       // La duración del video llega de forma asíncrona y de ella depende el largo
       // del pin -> re-medir cuando esté disponible.
@@ -218,6 +240,8 @@ function DeporteHero({
 
       return () => {
         desregistrarSnap();
+        bloque.removeEventListener('focusin', alEnfocar);
+        bloque.style.pointerEvents = '';
         observer?.disconnect();
         gsap.ticker.remove(seguirVideo);
         video?.removeEventListener('loadedmetadata', onLoadedMetadata);
