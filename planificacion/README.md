@@ -59,6 +59,7 @@ odd/
 | `24-revision-correcciones-74-84` | Revisión de las correcciones de Juan (etapa 23) a los hallazgos H1 a H6 de la etapa 22 en las PR #74 a #84: por diferencia, con foco en #80 (H2, H6 y n2) y #76 (H1). Veredicto: todas fusionables en el orden de Juan (560 pruebas); hallazgos K1 (rutas locales en #84 y #82, la nuestra ya corregida), K2 (`null` en `reservas` descarta todo lo guardado, ya existía en `main`) y J1/J2 (detalles) (rama `chore/revision-prs-74-84`, 20-11) | Miguel Medina | sí | no | sí | v1, v2, v3, jd-80 |
 | `25-logo-sportify` | Logo de Sportify vectorizado (potrace) en el navbar con `LogoSportify` (palabra en `currentColor` por estado), favicon SVG con respaldo `.ico` y PNG del manifest; foco del logo por estado (rama `feat/logo-sportify`) | Juan Fierro | sí | no | sí | l1 |
 | `26-accesibilidad-inicio-y-foco` | Accesibilidad con teclado y lector de pantalla: contenido del inicio siempre disponible (#88) y foco y errores al confirmar o cancelar (#89) (ramas `fix/inicio-accesible-teclado` y `fix/foco-confirmacion-mis-reservas`, 27-12) | Miguel Medina | sí | no | sí | b1, b2 (ciclo verificado) |
+| `27-carga-en-celular` | Fotos más livianas en celular (encabezado, carrusel y visor de reserva, y galería de Eventos) y caché de los archivos (#92) (rama `perf/carga-inicio-celular`, 28-12) | Miguel Medina | sí | no | sí | c1 (ciclo verificado) |
 
 Antes del flujo por etapas (sin plan ni reporte, solo commits):
 

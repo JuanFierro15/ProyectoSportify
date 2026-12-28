@@ -37,7 +37,8 @@ function EventoCTA() {
     return {
       label: t.label,
       detalle: t.detalle,
-      image: cancha ? imagenGrandeCancha(cancha.imagen) : undefined,
+      image: cancha?.imagen,
+      imageLg: imagenGrandeCancha(cancha?.imagen),
       alt: '',
       acento: deporte ? deporte.colorAcento : undefined,
     };

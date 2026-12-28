@@ -55,9 +55,11 @@ const ALTO_IMAGEN = 893;
 
 // `sizes` del <img> del carrusel: la tarjeta activa mide hasta 612px de
 // ancho real en pantallas anchas (760px de alto como máximo por el aspect
-// ratio 720/893); en celular ronda el 82 % del ancho del viewport. Sirve
-// para que el navegador elija la foto de 720 o la de 1440 según densidad.
-const TAMANOS_IMAGEN_CARRUSEL = '(max-width: 639px) 82vw, 612px';
+// ratio 720/893). Sirve para que el navegador elija la foto de 720 o la de
+// 1440 según densidad. En celular se declaran 180px, menos que el ancho real
+// a propósito: así los 720 px cubren hasta 4× y una pantalla densa no pide la
+// de 1440.
+const TAMANOS_IMAGEN_CARRUSEL = '(max-width: 639px) 180px, 612px';
 
 // Texto alternativo de cada card del carrusel, ej. "Cancha 2 de vóley playa
 // con iluminación nocturna" (nombre corto + deporte + primera característica).
@@ -149,10 +151,14 @@ function VisorCancha({
         </button>
 
         <div className="vista-canchas__visor-imagen-wrap">
+          {/* Un <img> nuevo por cancha: el que ya cargó una vez pide la foto
+              siguiente aunque el diálogo esté cerrado, pese a `loading="lazy"`. */}
           <img
+            key={cancha.id}
             className="vista-canchas__visor-imagen"
             src={imagenGrandeCancha(cancha.imagen)}
             alt={`${tituloCancha(cancha)} de ${deporte}`}
+            loading="lazy"
           />
         </div>
 
@@ -319,9 +325,11 @@ function VistaCanchas() {
   }, [modoReserva, canchaReserva, canchasFiltradas, elegirCancha]);
 
   // Precarga la foto en grande de la cancha activa así el visor no tiene que
-  // esperar a que cargue cuando el usuario haga clic para abrirlo.
+  // esperar a que cargue cuando el usuario haga clic para abrirlo. Solo desde
+  // 40em: en celular la foto grande se pide al abrir el visor.
   useEffect(() => {
     if (!canchaActiva || !canchaActiva.imagen) return;
+    if (!window.matchMedia('(min-width: 40em)').matches) return;
     const img = new Image();
     img.src = imagenGrandeCancha(canchaActiva.imagen);
   }, [canchaActiva]);
@@ -401,9 +409,7 @@ function VistaCanchas() {
     canchaActiva ||
     canchasDelDeporte(canchas, deporteAbierto)[0] ||
     null;
-  const fotoEncabezado = canchaEncabezado?.imagen
-    ? imagenGrandeCancha(canchaEncabezado.imagen)
-    : null;
+  const fotoEncabezado = canchaEncabezado?.imagen;
 
   const idPanelDeporte = 'panel-canchas-deporte';
 
@@ -566,12 +572,15 @@ function VistaCanchas() {
         }
       >
         {fotoEncabezado && (
-          <img
-            src={fotoEncabezado}
-            alt=""
-            aria-hidden="true"
-            className="vista-canchas__encabezado-img"
-          />
+          <picture>
+            <source media="(min-width: 40em)" srcSet={imagenGrandeCancha(fotoEncabezado)} />
+            <img
+              src={fotoEncabezado}
+              alt=""
+              aria-hidden="true"
+              className="vista-canchas__encabezado-img"
+            />
+          </picture>
         )}
         <div className="vista-canchas__encabezado-velo" aria-hidden="true" />
         <div className="vista-canchas__encabezado-contenido grid-container">

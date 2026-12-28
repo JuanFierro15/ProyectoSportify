@@ -7,6 +7,18 @@ import { ReservasProvider } from '../../context/ReservasContext';
 import { VistaCanchasProvider } from '../../context/VistaCanchasContext';
 import EventoCTA from './EventoCTA';
 
+// Para probar un deporte sin canchas; con `slug: null` todo queda como en la semilla.
+const sinCanchas = vi.hoisted(() => ({ slug: null }));
+
+vi.mock('../../lib/canchas', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    canchasDelDeporte: (canchas, slug) =>
+      slug === sinCanchas.slug ? [] : actual.canchasDelDeporte(canchas, slug),
+  };
+});
+
 function simularMovimiento(queryActiva) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
     matches: query === queryActiva,
@@ -163,5 +175,39 @@ describe('EventoCTA - foco y lectores de pantalla', () => {
     expect(accion.style.opacity).toBe('');
     expect(galeria.style.opacity).toBe('');
     expect(escuchasDeFoco(agregar)).toHaveLength(0);
+  });
+});
+
+describe('EventoCTA - fotos de la galería', () => {
+  afterEach(() => {
+    sinCanchas.slug = null;
+    localStorage.clear();
+  });
+
+  it('cada panel usa la foto de 720 px y la grande solo desde 64em', () => {
+    const { container } = montar();
+    const imagenes = [...container.querySelectorAll('.ag-panel img')];
+
+    expect(
+      imagenes.map((img) => [
+        img.getAttribute('src'),
+        img.previousElementSibling.getAttribute('media'),
+        img.previousElementSibling.getAttribute('srcset'),
+      ])
+    ).toEqual([
+      ['/img/canchas/futbol-1.webp', '(min-width: 64em)', '/img/canchas/futbol-1-lg.webp'],
+      ['/img/canchas/voley-1.webp', '(min-width: 64em)', '/img/canchas/voley-1-lg.webp'],
+      ['/img/canchas/padel-1.webp', '(min-width: 64em)', '/img/canchas/padel-1-lg.webp'],
+    ]);
+  });
+
+  it('un tipo de evento sin cancha queda sin foto y no rompe la sección', () => {
+    sinCanchas.slug = 'padel';
+    const { container } = montar();
+    const imagenes = [...container.querySelectorAll('.ag-panel img')];
+
+    expect(imagenes).toHaveLength(3);
+    expect(imagenes.filter((img) => !img.hasAttribute('src'))).toHaveLength(1);
+    expect(container.querySelectorAll('.ag-panel picture')).toHaveLength(2);
   });
 });

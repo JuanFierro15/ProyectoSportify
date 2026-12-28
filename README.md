@@ -613,8 +613,8 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   que si después cambia el tamaño de la ventana el video sigue en la calidad
   con la que cargó hasta recargar.
 - Las fotos de las canchas son WebP en dos tamaños (720 y 1440 px) con
-  `srcSet`. El mapa y la galería de eventos cargan en diferido
-  (`loading="lazy"`).
+  `srcSet` y `<picture>`; en celular la grande solo se pide al abrir el visor.
+  El mapa y la galería de eventos cargan en diferido (`loading="lazy"`).
 
 ---
 
