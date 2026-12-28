@@ -1,6 +1,6 @@
 # Etapa 27: fotos y caché en celular
 
-Estado: **en curso** (plan corregido y aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
+Estado: **cerrada** (plan corregido y aprobado por Miguel el 28-12-2026). Responsable: Miguel Medina.
 
 Issue: #92. Un PR, rama `perf/carga-inicio-celular`, bloque `c1`. Nivel alto por la caché de `vercel.json` (despliegue), sin tocar datos.
 
@@ -29,7 +29,7 @@ Descartado al medir:
 - Pruebas nuevas, suite completa, lint y build.
 - Navegador: qué foto pide cada parte a 1×, 2× y 3×, y el visor.
 - Capturas del encabezado, el carrusel y Eventos, antes y después, a 3×.
-- Caché: cabeceras en la vista previa de Vercel.
+- Caché: cabeceras en producción después de fusionar (la vista previa pide iniciar sesión).
 
 ## Fuera de esta etapa
 
