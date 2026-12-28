@@ -608,13 +608,13 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 - Al reservar y cancelar, el foco pasa al resultado, y en **Mis reservas** cada
   error queda asociado a su campo.
 - Los videos de los heros son *all-intra* (un keyframe por cuadro), 30 fps,
-  sin audio y cuentan con imagen `poster` de respaldo, servidos en dos
-  calidades según la pantalla (`720p` en móvil y `1080p` desde `large` con
-  `<source media="(min-width: 64em)">`), para que avanzar y retroceder con el
-  scroll sea inmediato y fluido. La calidad se elige al cargar la página: el
-  navegador evalúa `media` en `<source>` solo cuando selecciona la fuente, así
-  que si después cambia el tamaño de la ventana el video sigue en la calidad
-  con la que cargó hasta recargar.
+  sin audio y cuentan con imagen `poster` de respaldo, servidos en tres
+  versiones según la pantalla (`1080p` desde `large`, un recorte vertical de
+  480×720 en pantallas verticales y `720p` en las demás), para que avanzar y
+  retroceder con el scroll sea inmediato y fluido. La versión se elige con
+  `<source media>` al cargar la página y solo se vuelve a elegir cuando la
+  ventana cruza la proporción 2:3, como al girar el celular; con cualquier
+  otro cambio de tamaño el video sigue en la versión con la que cargó.
 - Las fotos de las canchas son WebP en dos tamaños (720 y 1440 px) con
   `srcSet` y `<picture>`; en celular la grande solo se pide al abrir el visor.
   El mapa y la galería de eventos cargan en diferido (`loading="lazy"`).

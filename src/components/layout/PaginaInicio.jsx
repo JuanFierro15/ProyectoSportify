@@ -10,11 +10,12 @@ import Ubicacion from '../ubicacion/Ubicacion';
 gsap.registerPlugin(ScrollTrigger);
 
 // Videos de fondo de los heros por deporte (en public/media/).
-// Hay dos versiones all-intra a 30 fps (keyframe por frame para que el
-// scrubbing por scroll sea fluido) con +faststart: `hero_<deporte>.mp4` (720p
-// para celular y ventanas `< 64em`) y `hero_<deporte>-lg.mp4` (1080p escalado
-// con Lanczos desde `large`, `min-width: 64em`). Los originales en alta calidad
-// están en public/media/fuente/ (fuera del repo).
+// Hay tres versiones all-intra a 30 fps (keyframe por frame para que el
+// scrubbing por scroll sea fluido) con +faststart: `hero_<deporte>-lg.mp4`
+// (1080p escalado con Lanczos desde `large`, `min-width: 64em`),
+// `hero_<deporte>-v.mp4` (recorte vertical) y `hero_<deporte>.mp4` (720p para
+// las demás ventanas `< 64em`). Los originales en alta calidad están en
+// public/media/fuente/ (fuera del repo).
 // BASE_URL de Vite ya termina en '/': con otra barra quedaría `//media/...`,
 // que el navegador interpreta como otro dominio.
 const BASE = import.meta.env.BASE_URL;
@@ -27,6 +28,13 @@ const VIDEOS_LG = {
   'voley-playa': `${BASE}media/hero_voleyplaya-lg.mp4`,
   padel: `${BASE}media/hero_padel-lg.mp4`,
   futbol: `${BASE}media/hero_futbol-lg.mp4`,
+};
+// Recorte central de 480×720 para pantallas verticales, donde del video
+// horizontal solo se vería una franja.
+const VIDEOS_VERTICAL = {
+  'voley-playa': `${BASE}media/hero_voleyplaya-v.mp4`,
+  padel: `${BASE}media/hero_padel-v.mp4`,
+  futbol: `${BASE}media/hero_futbol-v.mp4`,
 };
 const POSTERS = {
   'voley-playa': `${BASE}media/hero_voleyplaya-poster.webp`,
@@ -114,6 +122,7 @@ function PaginaInicio() {
             nombre={d.nombre}
             videoSrc={VIDEOS[d.slug]}
             videoSrcLg={VIDEOS_LG[d.slug]}
+            videoSrcVertical={VIDEOS_VERTICAL[d.slug]}
             posterSrc={POSTERS[d.slug]}
             tituloCTA={`Ver canchas de ${d.nombre.toLowerCase()}`}
             colorAcento={d.colorAcento}

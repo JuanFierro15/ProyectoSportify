@@ -8,6 +8,10 @@ export const TOLERANCIA_REPOSO = 0.01;
 // Breakpoint `large` de Foundation (1024 px), el mismo de las media queries de
 // CSS: desde ahí los heros piden el video 1080p (`hero_<deporte>-lg.mp4`).
 export const MEDIA_VIDEO_GRANDE = '(min-width: 64em)';
+// Pantallas verticales: desde ahí los heros piden el recorte central
+// (`hero_<deporte>-v.mp4`). Mide 480×720, o sea 2/3: en una ventana más ancha
+// el recorte perdería imagen.
+export const MEDIA_VIDEO_VERTICAL = '(max-aspect-ratio: 2/3)';
 
 /** Devuelve la posición `scrollY` de reposo para un tramo `{ start, end }`. */
 export function reposoDeTramo(tramo) {

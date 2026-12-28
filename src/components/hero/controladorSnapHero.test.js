@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
+  cancelarReproduccionDe,
   heroEstaReproduciendo,
   mostrarHeroEnfocado,
   registrarHeroSnap,
@@ -2840,5 +2841,78 @@ describe('controladorSnapHero', () => {
       expect(window.scrollTo).not.toHaveBeenCalled();
       expect(video.pause).not.toHaveBeenCalled();
     });
+  });
+});
+
+describe('cancelarReproduccionDe', () => {
+  let desregistrar = [];
+  let tween;
+
+  function montarHero(start) {
+    const video = new EventTarget();
+    video.duration = 10;
+    video.currentTime = 0;
+    video.play = vi.fn(() => Promise.resolve());
+    video.pause = vi.fn();
+    const seccion = document.createElement('section');
+    desregistrar.push(
+      registrarHeroSnap({
+        seccion,
+        video,
+        st: { start, end: start + 1000 },
+        progresoObjetivo: () => 0,
+      })
+    );
+    return { seccion, video };
+  }
+
+  beforeEach(() => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    tween = { kill: vi.fn() };
+    vi.spyOn(gsap, 'to').mockImplementation((_objetivo, vars) => {
+      tween.vars = vars;
+      return tween;
+    });
+  });
+
+  afterEach(() => {
+    desregistrar.splice(0).forEach((d) => d());
+    vi.restoreAllMocks();
+  });
+
+  function bajar() {
+    window.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowDown', cancelable: true })
+    );
+  }
+
+  it('cancela solo la reproducción del hero indicado', () => {
+    const primero = montarHero(0);
+    const segundo = montarHero(2000);
+    bajar();
+    expect(heroEstaReproduciendo(primero.seccion)).toBe(true);
+
+    cancelarReproduccionDe(segundo.seccion);
+
+    expect(heroEstaReproduciendo(primero.seccion)).toBe(true);
+    expect(primero.video.pause).not.toHaveBeenCalled();
+
+    cancelarReproduccionDe(primero.seccion);
+
+    expect(heroEstaReproduciendo(primero.seccion)).toBe(false);
+    expect(primero.video.pause).toHaveBeenCalledTimes(1);
+  });
+
+  it('no detiene el deslizamiento en curso', () => {
+    const primero = montarHero(0);
+    const segundo = montarHero(2000);
+    bajar();
+    primero.video.dispatchEvent(new Event('ended'));
+    expect(gsap.to).toHaveBeenCalledTimes(1);
+
+    cancelarReproduccionDe(primero.seccion);
+    cancelarReproduccionDe(segundo.seccion);
+
+    expect(tween.kill).not.toHaveBeenCalled();
   });
 });
