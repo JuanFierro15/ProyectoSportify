@@ -602,6 +602,8 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   `Escape` y devuelven el foco al botón que los abrió. Los mensajes del chat se
   anuncian con `aria-live`, y cada aviso global de conflicto de reserva usa una
   sola región viva (`role="alert"`).
+- Al reservar y cancelar, el foco pasa al resultado, y en **Mis reservas** cada
+  error queda asociado a su campo.
 - Los videos de los heros son *all-intra* (un keyframe por cuadro), 30 fps,
   sin audio y cuentan con imagen `poster` de respaldo, servidos en dos
   calidades según la pantalla (`720p` en móvil y `1080p` desde `large` con

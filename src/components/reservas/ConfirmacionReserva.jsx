@@ -19,9 +19,10 @@ import './ConfirmacionReserva.css';
  * y opciones de descargar el QR como imagen y finalizar con Listo.
  *
  * Props: codigo, textoQr, resumen ({ tipoEtiqueta, fechaTexto, horario,
- * canchas, total, packsAgua, torneo, invitados }), onListo.
+ * canchas, total, packsAgua, torneo, invitados }), onListo, tituloRef (opcional:
+ * ref del título para que quien la muestra le pueda llevar el foco).
  */
-function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo }) {
+function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo, tituloRef }) {
   const qrRef = useRef(null);
   const reservasCtx = useContext(ReservasContext);
   const canchas = reservasCtx?.canchas || [];
@@ -113,7 +114,13 @@ function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo }) {
         aria-hidden="true"
       />
 
-      <h3 className="confirmacion-reserva__titulo">Reserva confirmada</h3>
+      <h3
+        ref={tituloRef}
+        tabIndex={tituloRef ? -1 : undefined}
+        className="confirmacion-reserva__titulo"
+      >
+        Reserva confirmada
+      </h3>
 
       <div className="confirmacion-reserva__codigo-caja">
         <span className="confirmacion-reserva__codigo-etiqueta">

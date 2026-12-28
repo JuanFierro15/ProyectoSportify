@@ -1,6 +1,6 @@
 # Etapa 26: accesibilidad del inicio, foco y errores
 
-Estado: **en curso** (plan aprobado por Miguel el 27-12-2026). Responsable: Miguel Medina.
+Estado: **cerrada** (plan aprobado por Miguel el 27-12-2026). Responsable: Miguel Medina.
 
 Issues: #88 (inicio) y #89 (foco y errores). Un PR por issue.
 
