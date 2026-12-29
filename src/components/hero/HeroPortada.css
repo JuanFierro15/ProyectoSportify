@@ -68,7 +68,7 @@
   font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
   font-weight: 500;
   line-height: 1.4;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* Con dos clases para ganarle a los colores de `a:hover` y `a:focus`. */

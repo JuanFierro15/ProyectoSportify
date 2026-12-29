@@ -7,6 +7,12 @@
   font-family: var(--fuente-portada);
 }
 
+/* Mismos márgenes que el menú y los servicios: 1240 px y 20 px a los lados. */
+.footer > .grid-container {
+  max-width: 80rem;
+  padding: 0 1.25rem;
+}
+
 .footer__cuerpo {
   padding-bottom: 2.5rem;
 }

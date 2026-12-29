@@ -11,6 +11,12 @@
   font-family: var(--fuente-portada);
 }
 
+/* Mismos márgenes que el menú y los servicios: 1240 px y 20 px a los lados. */
+.evento-cta > .grid-container {
+  max-width: 80rem;
+  padding: 0 1.25rem;
+}
+
 .evento-cta__titulo {
   margin: 0;
   font-family: var(--fuente-cartel);

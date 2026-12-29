@@ -11,7 +11,7 @@
 }
 
 .ubicacion__contenido > .ubicacion__texto {
-  padding: 2.75rem 0.625rem;
+  padding: 2.75rem 1.25rem;
 }
 
 .ubicacion__titulo {
@@ -89,17 +89,10 @@
   border: 0;
 }
 
-@media screen and (min-width: 40em) {
-  .ubicacion__contenido > .ubicacion__texto {
-    padding-right: 0.9375rem;
-    padding-left: 0.9375rem;
-  }
-}
-
 @media screen and (min-width: 64em) {
-  /* El texto del panel arranca donde el contenido de `.grid-container` (75rem). */
+  /* El texto del panel arranca donde el de las demás secciones (80rem con sus márgenes). */
   .ubicacion__contenido {
-    padding-left: max(0rem, calc((100% - 75rem) / 2));
+    padding-left: max(0rem, calc((100% - 80rem) / 2));
   }
 
   .ubicacion__contenido > .ubicacion__texto {

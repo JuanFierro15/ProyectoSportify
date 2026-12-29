@@ -55,10 +55,10 @@
   right: 0;
   left: 0;
   z-index: -1;
-  height: 150%;
+  height: 125%;
   background: linear-gradient(
     rgba(14, 18, 22, 0.76),
-    rgba(14, 18, 22, 0.64) 66.7%,
+    rgba(14, 18, 22, 0.64) 80%,
     rgba(14, 18, 22, 0)
   );
   pointer-events: none;
