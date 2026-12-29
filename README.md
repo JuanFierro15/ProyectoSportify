@@ -647,8 +647,9 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   [Jonathan Borba](https://unsplash.com/photos/78xD673CVtQ),
   [Alex Batonisashvili](https://unsplash.com/photos/aQ4c7queYJA) y
   [William Dmytrow](https://unsplash.com/photos/QAYcaI6rIZw), en Unsplash, con su
-  [licencia gratuita](https://unsplash.com/license). Los clips del video de la portada se crearon con **Omni**, salvo el
-  de fútbol, que es de [Mixkit](https://mixkit.co) y se usa con su
+  [licencia gratuita](https://unsplash.com/license). Los clips del video de la
+  portada se crearon con **Omni**, salvo el de fútbol, que es de
+  [Mixkit](https://mixkit.co) y se usa con su
   [licencia gratuita](https://mixkit.co/license/).
 - **Componentes:** `DepthCarousel` viene de [React Bits](https://reactbits.dev)
   (David Haz, licencia MIT + Commons Clause) y se adaptó para el proyecto.

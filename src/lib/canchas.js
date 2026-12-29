@@ -56,7 +56,7 @@ export function colorContraste(hex) {
 }
 
 // Objeto de estilo en línea con las variables CSS del tema de acento
-// (--accent, --accent-soft, --accent-contrast, --accent-text) a partir del
+// (--accent, --accent-contrast, --accent-text) a partir del
 // colorCampo de un deporte. Única función que arma este objeto: tanto
 // `.vista-canchas` como el visor en grande la usan para que ambos calculen el
 // mismo tema sin duplicar la fórmula (el visor no depende de heredarlas de
@@ -66,7 +66,6 @@ export function estiloAcento(acento) {
   const color = acento || '#1779ba';
   return {
     '--accent': color,
-    '--accent-soft': `color-mix(in srgb, ${color} 25%, white)`,
     '--accent-contrast': colorContraste(color),
     '--accent-text': `color-mix(in srgb, ${color} 50%, #0f172a)`,
   };
