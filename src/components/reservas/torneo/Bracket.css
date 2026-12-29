@@ -8,7 +8,7 @@
    -------------------------------------------------------------------------- */
 .alerta-tiempo {
   margin-bottom: 1.25rem;
-  border-radius: 12px;
+  border-radius: var(--reserva-radio);
   border: 1px solid var(--reserva-aviso);
   background-color: color-mix(in srgb, var(--reserva-aviso) 8%, var(--reserva-seccion));
   color: var(--reserva-aviso);
@@ -28,7 +28,7 @@
 }
 
 .alerta-tiempo__titulo {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--reserva-aviso);
   line-height: 1.35;
@@ -36,7 +36,7 @@
 
 .alerta-tiempo__detalle {
   margin: 0 0 0.5rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--reserva-aviso);
   line-height: 1.45;
 }
@@ -44,7 +44,7 @@
 .alerta-tiempo__sugerencias {
   margin: 0.5rem 0 0 1.25rem;
   padding: 0;
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--reserva-aviso);
   list-style-type: disc;
 }
@@ -69,7 +69,7 @@
 .asignacion-manual__tarjeta {
   background: var(--reserva-control);
   border: 1px solid var(--reserva-linea);
-  border-radius: 10px;
+  border-radius: var(--reserva-radio);
   padding: 0.75rem 0.85rem;
   display: flex;
   flex-direction: column;
@@ -78,7 +78,7 @@
 
 .asignacion-manual__tarjeta-titulo {
   font-weight: 700;
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--reserva-texto-tenue);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -97,7 +97,7 @@
   padding: 0.45rem 0.6rem;
   font-size: 0.85rem;
   height: auto;
-  border-radius: 8px;
+  border-radius: var(--reserva-radio);
   border: 1px solid var(--reserva-campo-borde);
   background-color: var(--reserva-campo);
   color: var(--reserva-texto);
@@ -120,7 +120,7 @@
 
 .asignacion-manual__vs {
   font-weight: 800;
-  font-size: 0.75rem;
+  font-size: 1rem;
   color: var(--reserva-texto-tenue);
   text-transform: uppercase;
   flex-shrink: 0;
@@ -128,7 +128,7 @@
 
 .asignacion-manual__error {
   margin-top: 0.6rem;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -142,13 +142,16 @@
   margin: 0;
   width: 100%;
   box-sizing: border-box;
+  /* Color del deporte mezclado con el del texto: se lee sobre blanco y sobre
+     `.tema-tiquete` */
+  --bracket-acento: color-mix(in srgb, var(--accent) 55%, var(--reserva-texto));
 }
 
 .bracket-torneo__vacio {
   margin: 0;
   text-align: center;
   color: var(--reserva-texto-tenue);
-  font-size: 0.9rem;
+  font-size: 1rem;
   padding: 2rem 1rem;
 }
 
@@ -203,14 +206,13 @@
 
 .bracket-torneo__ronda-heading {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
+  font: 900 1.6rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
   color: var(--reserva-texto);
-  line-height: 1.25;
 }
 
 .bracket-torneo__ronda-heading--final {
-  color: var(--reserva-texto);
+  color: var(--bracket-acento);
 }
 
 .bracket-torneo__ronda-heading--espejo {
@@ -219,7 +221,7 @@
 
 .bracket-torneo__ronda-fecha {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--reserva-texto-tenue);
   line-height: 1.3;
 }
@@ -235,6 +237,14 @@
   pointer-events: none;
 }
 
+.bracket-torneo__linea {
+  stroke: var(--reserva-texto-tenue);
+}
+
+.bracket-torneo__linea--final {
+  stroke: var(--bracket-acento);
+}
+
 /* Tarjeta de partido */
 .bracket-torneo__partido {
   box-sizing: border-box;
@@ -246,9 +256,10 @@
 
 .bracket-torneo__partido-meta {
   display: block;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--reserva-texto-tenue);
-  line-height: 1.3;
+  /* Con el margen suma los 20 px que el lienzo reserva sobre cada caja */
+  line-height: 16px;
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -272,9 +283,8 @@
   width: 190px;
   height: 76px;
   box-sizing: border-box;
-  border-radius: 10px;
-  border: 1px solid var(--reserva-linea);
-  background: var(--reserva-control);
+  border: 2px solid var(--reserva-control-borde);
+  background: var(--reserva-seccion);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -286,8 +296,8 @@
   height: 38px;
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  font-size: 14px;
+  padding: 0 8px;
+  font-size: 1rem;
 }
 
 .bracket-torneo__equipo-fila:first-child {
@@ -322,7 +332,7 @@
   color: var(--reserva-texto-tenue);
 }
 
-/* Tarjeta especial de la Final (96 px de alto, 2 px borde acento, trofeo) */
+/* Tarjeta especial de la Final (96 px de alto, rellena del acento, trofeo) */
 .bracket-torneo__final-header {
   display: flex;
   flex-direction: column;
@@ -332,23 +342,23 @@
 }
 
 .bracket-torneo__trophy {
-  color: var(--reserva-texto);
+  color: var(--bracket-acento);
   flex-shrink: 0;
 }
 
 .bracket-torneo__caja--final {
   height: 96px;
-  border-radius: 12px;
-  border: 2px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 12%, var(--reserva-seccion));
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .bracket-torneo__caja--final .bracket-torneo__equipo-fila:first-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-contrast) 40%, transparent);
 }
 
 .bracket-torneo__caja--final .bracket-torneo__equipo-nombre {
-  color: var(--reserva-texto);
+  color: var(--accent-contrast);
+  font-weight: 700;
 }
 
 .bracket-torneo__final-premio {
@@ -403,11 +413,7 @@
 }
 
 .bracket-torneo--compacto .bracket-torneo__ronda-heading {
-  font-size: 13px;
-}
-
-.bracket-torneo--compacto .bracket-torneo__ronda-fecha {
-  font-size: 11px;
+  font-size: 1.375rem;
 }
 
 .bracket-torneo--compacto .bracket-torneo__caja {

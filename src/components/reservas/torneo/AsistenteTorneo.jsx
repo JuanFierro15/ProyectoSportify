@@ -65,7 +65,7 @@ export function AsistenteTorneo({
   return (
     <div className="asistente-torneo" data-testid="asistente-torneo">
       {/* Encabezado del paso */}
-      <div className="asistente-torneo__cabecera">
+      <div className="asistente-torneo__cabecera tema-tiquete">
         <h2
           ref={a.encabezadoRef}
           tabIndex={-1}
@@ -151,7 +151,7 @@ export function AsistenteTorneo({
       {/* Barra de navegación fija inferior */}
       <nav
         ref={barraRef}
-        className="asistente-torneo__barra-inferior"
+        className="asistente-torneo__barra-inferior tema-tiquete"
         aria-label="Navegación del asistente"
       >
         <div className="asistente-torneo__barra-contenido">
