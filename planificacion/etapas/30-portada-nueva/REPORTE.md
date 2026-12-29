@@ -58,3 +58,8 @@ Los dos primeros son de unión entre bloques: conviene que el bloque base fije l
 | s1-servicios | Aprobado | 0 | 207 k | 1,3 M | 52 k | 2,25 | 12 min |
 
 Total: 17,83 USD y 94 minutos de trabajo, con cuatro bloques a la vez.
+
+## Revisión del PR #107
+
+- **Ronda 1:** un bloqueante y cuatro detalles. La prueba del menú oculto se corría en el inicio, donde el menú ya no se oculta: ahora corre en la página de reserva. También se corrigieron los títulos de cuatro pruebas y tres `scroll-margin-top` sin efecto.
+- **Se dejan:** en celular el menú toma su fondo unos 20 px antes de salir del video; en la página de reserva, 12 px de la foto de cabecera quedan detrás del menú; si el video no carga y se gira el celular, el póster no cambia.
