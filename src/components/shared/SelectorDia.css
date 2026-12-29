@@ -129,10 +129,10 @@
   }
 }
 
-/* En las fechas del torneo, por debajo de 360 px "bloqueado" no cabe en siete
-   columnas: la tira pasa a cuatro */
+/* Por debajo de 360 px los textos no caben en siete columnas: la tira pasa a
+   cuatro */
 @media screen and (max-width: 22.49875em) {
-  .calendario-torneo .selector-dia {
+  .selector-dia {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
