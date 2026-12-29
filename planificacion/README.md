@@ -62,6 +62,7 @@ odd/
 | `27-carga-en-celular` | Fotos más livianas en celular (encabezado, carrusel y visor de reserva, y galería de Eventos) y caché de los archivos (#92) (rama `perf/carga-inicio-celular`, 28-12) | Miguel Medina | sí | no | sí | c1 (ciclo verificado) |
 | `28-scroll-heros-celular` | Scroll natural de los heros con el dedo; con rueda, trackpad y teclado, igual que antes (#94) (rama `feat/scroll-heros-celular`, 28-12) | Miguel Medina | sí | no | sí | h1 y h2 (ciclo verificado) |
 | `29-mejoras-celular` | Videos verticales (#96), chat (#73), menú e inicio (#97), barra de la reserva (#98) y `ws` (#99), en paralelo (28-12) | Miguel Medina | sí | no | sí | v1, c1, i1 y r1 (ciclo verificado) |
+| `30-portada-nueva` | Portada nueva con un solo video, resumen de servicios, menú, eventos, ubicación y pie (#106) (rama `feat/portada-nueva`, 28-12) | Miguel Medina | sí | no | sí | b0, p1, n1, s1, e1 y l1 (ciclo verificado) |
 
 Antes del flujo por etapas (sin plan ni reporte, solo commits):
 
