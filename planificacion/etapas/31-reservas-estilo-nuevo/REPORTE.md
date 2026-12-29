@@ -1,6 +1,6 @@
 # Reporte — etapa 31: reservas con el estilo de la portada
 
-Estado: **en revisión** (29-12-2026). Issue #108, rama `feat/reservas-estilo-nuevo`. Falta que Miguel la pruebe en computador y celular antes de fusionar.
+Estado: **publicada** el 29-12-2026 (PR #109, unión `84cca10`). Issue #108, rama `feat/reservas-estilo-nuevo`.
 
 ## Qué cambió
 
