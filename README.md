@@ -642,8 +642,12 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 
 ## Créditos
 
-- **Material visual:** las fotos de las canchas se crearon con Gemini
-  (**Nano Banana**) y los clips del video de la portada con **Omni**, salvo el
+- **Material visual:** las fotos de las canchas de pádel y fútbol se crearon con
+  Gemini (**Nano Banana**). Las de vóley son de
+  [Jonathan Borba](https://unsplash.com/photos/78xD673CVtQ),
+  [Alex Batonisashvili](https://unsplash.com/photos/aQ4c7queYJA) y
+  [William Dmytrow](https://unsplash.com/photos/QAYcaI6rIZw), en Unsplash, con su
+  [licencia gratuita](https://unsplash.com/license). Los clips del video de la portada se crearon con **Omni**, salvo el
   de fútbol, que es de [Mixkit](https://mixkit.co) y se usa con su
   [licencia gratuita](https://mixkit.co/license/).
 - **Componentes:** `DepthCarousel` viene de [React Bits](https://reactbits.dev)
