@@ -16,7 +16,7 @@
   font-size: 1.35rem;
   font-weight: 700;
   margin: 0;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .asistente-torneo__titulo-paso:focus {
@@ -24,7 +24,7 @@
 }
 
 .asistente-torneo__titulo-paso:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -34,9 +34,9 @@
   font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 9999px;
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
-  color: var(--reserva-texto-2, #c4c4c4);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
+  color: var(--reserva-texto-2);
   white-space: nowrap;
 }
 
@@ -51,12 +51,9 @@
   left: 0;
   right: 0;
   z-index: var(--z-barra-asistente);
-  background: rgba(22, 22, 22, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border-top: var(--reserva-separador);
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
 }
 
 .asistente-torneo__barra-contenido {
@@ -81,12 +78,12 @@
 .asistente-torneo__texto-paso {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .asistente-torneo__motivo-bloqueo {
   font-size: 0.75rem;
-  color: #f28b82;
+  color: var(--reserva-error);
   margin-top: 0.15rem;
   line-height: 1.2;
   white-space: normal;
@@ -104,27 +101,27 @@
 }
 
 .asistente-torneo__boton-anterior {
-  color: var(--reserva-texto-2, #c4c4c4);
-  border-color: var(--reserva-seccion-borde, #3a3a3a);
+  color: var(--reserva-texto-2);
+  border-color: var(--reserva-control-borde);
 }
 
 .asistente-torneo__boton-anterior:hover:not(:disabled),
 .asistente-torneo__boton-anterior:focus-visible {
-  color: var(--reserva-texto, #ffffff);
-  border-color: var(--reserva-texto-2, #888888);
+  color: var(--reserva-texto);
+  border-color: var(--reserva-control-borde);
 }
 
 .asistente-torneo__boton-siguiente {
-  background: var(--accent, #5bd67d);
-  border-color: var(--accent, #5bd67d);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
 }
 
 .asistente-torneo__boton-siguiente:hover:not(:disabled),
 .asistente-torneo__boton-siguiente:focus-visible {
   filter: brightness(1.1);
-  background: var(--accent, #5bd67d);
+  background: var(--accent);
 }
 
 .asistente-torneo__boton-nav:disabled {

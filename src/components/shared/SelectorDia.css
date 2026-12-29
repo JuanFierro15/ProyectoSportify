@@ -1,4 +1,4 @@
-/* Selector de día compartido: fila de 7 casillas iguales con el tema oscuro */
+/* Selector de día compartido: fila de 7 casillas iguales con los tokens de la reserva */
 
 .selector-dia {
   display: grid;
@@ -25,9 +25,9 @@
   gap: 2px;
   padding: 0.45rem 1px;
   border-radius: 12px;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-control-borde);
+  color: var(--reserva-texto);
   cursor: pointer;
   line-height: 1.1;
   transition: border-color 0.15s ease, background-color 0.15s ease;
@@ -46,31 +46,30 @@
 }
 
 .selector-dia__opcion:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
 .selector-dia__opcion:hover:not(:disabled):not(.selector-dia__opcion--sel) {
-  border-color: var(--reserva-texto-tenue, #a8a8a8);
+  border-color: var(--reserva-texto-tenue);
 }
 
-/* La elegida: borde de 2 px del acento (var(--accent)) y el nombre del día en color de acento */
+/* La elegida: rellena del color del deporte, con su texto de contraste */
 .selector-dia__opcion--sel,
 .selector-dia__opcion--sel:hover {
-  border: 2px solid var(--accent, #5bd67d);
-  background: var(--reserva-control, #1f1f1f);
-  color: var(--reserva-texto, #f2f2f2);
+  border: 2px solid var(--reserva-control-borde);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .selector-dia__opcion--sel .selector-dia__sem {
-  color: var(--accent, #5bd67d);
   font-weight: 700;
 }
 
 .selector-dia__sem {
   font-size: clamp(10px, 2.6vw, 13px);
   font-weight: 600;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
   max-width: 100%;
   overflow: hidden;
   text-overflow: clip;
@@ -89,7 +88,7 @@
   font-size: clamp(18px, 4.5vw, 24px);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .selector-dia__mes {
@@ -100,7 +99,7 @@
    sin bajar de 10 px. Con overflow visible la tinta nunca se recorta. */
 .selector-dia__libres {
   font-size: clamp(10px, 20cqi, 12px);
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   white-space: nowrap;
 }
 
@@ -148,20 +147,22 @@
   }
 }
 
+.selector-dia__opcion--sel .selector-dia__sem,
+.selector-dia__opcion--sel .selector-dia__num,
 .selector-dia__opcion--sel .selector-dia__libres {
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: inherit;
 }
 
 .selector-dia__opcion--lleno:not(.selector-dia__opcion--sel):not(:disabled) {
-  border-color: var(--reserva-control-borde, #4a4a4a);
+  border-color: var(--reserva-control-borde);
 }
 
 .selector-dia__opcion--bloqueado,
 .selector-dia__opcion:disabled {
   cursor: not-allowed;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px dashed var(--reserva-linea, #3a3a3a);
-  color: #8c8c8c;
+  background: var(--reserva-suave);
+  border: 1px dashed var(--reserva-linea);
+  color: var(--reserva-texto-tenue);
 }
 
 .selector-dia__opcion--bloqueado .selector-dia__sem,
@@ -170,7 +171,7 @@
 .selector-dia__opcion:disabled .selector-dia__num,
 .selector-dia__opcion--bloqueado .selector-dia__libres,
 .selector-dia__opcion:disabled .selector-dia__libres {
-  color: #8c8c8c;
+  color: var(--reserva-texto-tenue);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,13 +5,20 @@
 .voucher-reserva {
   display: flex;
   flex-direction: column;
-  background: var(--reserva-elevada, #1a1a1a);
-  border: 1px solid var(--reserva-elevada-borde, #333333);
-  border-radius: 18px;
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-elevada-borde);
+  border-radius: var(--reserva-radio);
   position: relative;
+  grid-area: comprobante;
   scroll-margin-top: 6rem;
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.65);
   box-sizing: border-box;
+}
+
+@media screen and (min-width: 64em) {
+  .vista-canchas__fila-reserva > .voucher-reserva {
+    position: sticky;
+    top: 5.5rem;
+  }
 }
 
 /* Sección superior del tiquete */
@@ -33,7 +40,7 @@
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   letter-spacing: -0.01em;
 }
 
@@ -42,8 +49,8 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  border: 1px solid var(--accent, #5bd67d);
-  color: var(--accent, #5bd67d);
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
   background: transparent;
   font-size: 12px;
   font-weight: 700;
@@ -65,13 +72,13 @@
 }
 
 .voucher-reserva__etiqueta {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   font-weight: 400;
   flex-shrink: 0;
 }
 
 .voucher-reserva__valor {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   font-weight: 600;
   text-align: right;
   word-break: break-word;
@@ -85,12 +92,12 @@
 
 .voucher-reserva__fila--fase {
   font-size: 14px;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .voucher-reserva__fase-item {
   font-weight: 600;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   line-height: 1.35;
 }
 
@@ -107,27 +114,27 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--reserva-fondo, #0d0d0d);
+  background: var(--reserva-fondo);
   box-sizing: border-box;
 }
 
 .voucher-reserva__muesca--izq {
   left: -13px;
   border: 0;
-  border-right: 1px solid var(--reserva-elevada-borde, #333333);
+  border-right: 1px solid var(--reserva-elevada-borde);
 }
 
 .voucher-reserva__muesca--der {
   right: -13px;
   border: 0;
-  border-left: 1px solid var(--reserva-elevada-borde, #333333);
+  border-left: 1px solid var(--reserva-elevada-borde);
 }
 
 .voucher-reserva__linea-puntos {
   flex: 1;
   margin: 0 20px;
   border: 0;
-  border-top: 2px dashed var(--reserva-linea, #3a3a3a);
+  border-top: 2px dashed var(--reserva-linea);
 }
 
 /* Sección inferior del tiquete */
@@ -148,9 +155,9 @@
   margin: 0.5rem 0;
   padding: 0.85rem;
   border-radius: 10px;
-  background: var(--reserva-campo, #0f0f0f);
-  border: 1px dashed var(--reserva-linea, #3a3a3a);
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  background: var(--reserva-campo);
+  border: 1px dashed var(--reserva-linea);
+  color: var(--reserva-texto-tenue);
   font-size: 14px;
   text-align: center;
   line-height: 1.4;
@@ -168,7 +175,7 @@
   justify-content: space-between;
   gap: 12px;
   font-size: 14px;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
 }
 
 .voucher-reserva__linea-info {
@@ -180,12 +187,12 @@
 
 .voucher-reserva__linea-nombre {
   font-weight: 600;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .voucher-reserva__linea-calculo {
   font-size: 13px;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .voucher-reserva__linea-precio {
@@ -199,19 +206,19 @@
 }
 
 .voucher-reserva__linea-tachado {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   font-size: 13px;
   text-decoration: line-through;
 }
 
 .voucher-reserva__linea-total {
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .voucher-reserva__separador {
   border: 0;
-  border-top: 1px dashed var(--reserva-linea, #3a3a3a);
+  border-top: 1px dashed var(--reserva-linea);
   margin: 4px 0;
 }
 
@@ -223,14 +230,14 @@
 
 .voucher-reserva__fila--agua,
 .voucher-reserva__fila--ahorro {
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
 }
 
 .voucher-reserva__fila--agua .voucher-reserva__etiqueta,
 .voucher-reserva__fila--agua .voucher-reserva__valor,
 .voucher-reserva__fila--ahorro .voucher-reserva__etiqueta,
 .voucher-reserva__fila--ahorro .voucher-reserva__valor {
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -251,7 +258,7 @@
 .voucher-reserva__fila--total {
   margin-top: 4px;
   padding-top: 8px;
-  border-top: 1px dashed var(--reserva-linea, #3a3a3a);
+  border-top: 1px dashed var(--reserva-linea);
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -261,14 +268,14 @@
 .voucher-reserva__etiqueta-total {
   font-size: 15px;
   font-weight: 600;
-  color: var(--reserva-texto-2, #d6d6d6);
+  color: var(--reserva-texto-2);
 }
 
 .voucher-reserva__valor-total {
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.5px;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   white-space: nowrap;
   line-height: 1.1;
   margin-left: 12px;
@@ -289,59 +296,24 @@
 
 .voucher-reserva__acciones .button.success {
   min-height: 50px;
-  border-radius: 12px;
-  border: 0 !important;
-  background: var(--accent, #5bd67d) !important;
-  color: var(--reserva-sobre-acento, #0d0d0d) !important;
-  font-weight: 700;
   font-size: 16px;
   cursor: pointer;
-  transition: opacity 0.15s ease, filter 0.15s ease;
-}
-
-.voucher-reserva__acciones .button.success:hover:not(:disabled) {
-  filter: brightness(1.08);
 }
 
 .voucher-reserva__acciones .button.success:disabled {
-  opacity: 0.35;
   cursor: not-allowed;
-  background: var(--accent, #5bd67d) !important;
-  color: var(--reserva-sobre-acento, #0d0d0d) !important;
-}
-
-.voucher-reserva__acciones .button.success:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
-  outline-offset: 2px;
 }
 
 .voucher-reserva__acciones .button.clear.secondary {
   min-height: 44px;
-  border-radius: 12px;
-  border: 1px solid var(--reserva-control-borde, #444444) !important;
-  background: transparent !important;
-  color: var(--reserva-texto, #f2f2f2) !important;
-  font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
-}
-
-.voucher-reserva__acciones .button.clear.secondary:hover {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border-color: #666666 !important;
-  color: #ffffff !important;
-}
-
-.voucher-reserva__acciones .button.clear.secondary:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
-  outline-offset: 2px;
 }
 
 .voucher-reserva__bloqueo {
   margin: 2px 0;
   font-size: 13px;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   text-align: center;
   line-height: 1.4;
 }

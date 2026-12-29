@@ -15,9 +15,9 @@
   min-height: 44px;
   box-sizing: border-box;
   border-radius: 12px;
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
-  color: var(--reserva-texto-2, #c4c4c4);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
+  color: var(--reserva-texto-2);
   font-size: 0.875rem;
   font-weight: 600;
   transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
@@ -47,30 +47,29 @@
 
 .indicador-pasos__boton:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .indicador-pasos__boton:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
 .indicador-pasos__paso--completo {
-  background: var(--reserva-seccion, #161616);
-  border-color: var(--reserva-seccion-borde, #2a2a2a);
-  color: var(--reserva-texto-2, #c4c4c4);
+  background: var(--reserva-seccion);
+  border-color: var(--reserva-seccion-borde);
+  color: var(--reserva-texto-2);
 }
 
 .indicador-pasos__paso--actual {
-  background: #1c1c1c;
-  border-color: var(--accent, #5bd67d);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-texto);
+  border-color: var(--reserva-texto);
+  color: var(--reserva-seccion);
   font-weight: 700;
 }
 
 .indicador-pasos__paso--incompleto {
-  border-color: var(--reserva-seccion-borde, #2a2a2a);
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  border-color: var(--reserva-seccion-borde);
+  color: var(--reserva-texto-tenue);
 }
 
 .indicador-pasos__icono {
@@ -86,19 +85,19 @@
 }
 
 .indicador-pasos__paso--completo .indicador-pasos__icono {
-  background: color-mix(in srgb, var(--accent, #5bd67d) 22%, transparent);
-  color: var(--accent, #5bd67d);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  color: var(--reserva-texto);
 }
 
 .indicador-pasos__paso--actual .indicador-pasos__icono {
-  background: var(--accent, #5bd67d);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
 }
 
 .indicador-pasos__paso--incompleto .indicador-pasos__icono {
-  border: 1px solid #555555;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  border: 1px solid var(--reserva-linea);
+  color: var(--reserva-texto-tenue);
 }
 
 .indicador-pasos__etiqueta {

@@ -1,11 +1,9 @@
-/* Página de reserva (`/reservar/<deporte>`).
-   Mismo lenguaje visual que el resto de la app: radio de 12px, sombra suave,
-   sin tipografías nuevas.
+/* Página de reserva (`/reservar/<deporte>`), con el lenguaje de la portada.
 
-   Tema por deporte: `--accent`, `--accent-soft` y `--accent-contrast` se
-   definen inline en `.vista-canchas` (VistaCanchas.jsx), calculadas a partir
-   de `colorAcento` de `src/data/deportes.js` — única fuente de verdad de
-   color. Registradas con @property para que los navegadores que lo soportan
+   Tema por deporte: `--accent`, `--accent-soft`, `--accent-contrast` y
+   `--accent-text` se definen inline en `.vista-canchas` (VistaCanchas.jsx),
+   calculadas a partir de `colorCampo` de `src/data/deportes.js` — única fuente
+   de verdad de color. Registradas con @property para que los navegadores que lo soportan
    animen la transición de color entre deportes; donde no, el cambio es
    instantáneo (degradación segura, sin romper nada). */
 
@@ -28,82 +26,59 @@
 }
 
 /* Sin overflow-x aquí: en un elemento que no es el scroller crea un
-   contenedor de scroll propio y rompe el position: sticky del voucher. */
+   contenedor de scroll propio y rompe el position: sticky del voucher. El
+   relleno de arriba es el alto del menú. */
 .vista-canchas {
   min-height: 100vh;
-  background: var(--reserva-fondo, #0d0d0d);
-  color: var(--reserva-texto, #f2f2f2);
-  padding-top: 5.75rem;
-  --accent-text: var(--accent) !important;
+  background: var(--reserva-fondo);
+  color: var(--reserva-texto);
+  font-family: var(--fuente-portada);
+  padding-top: 64px;
 }
 
-@media screen and (min-width: 40.0625em) {
+@media screen and (min-width: 64em) {
   .vista-canchas {
-    padding-top: 4.5rem;
+    padding-top: 84px;
   }
 }
 
-/* Encabezado con foto grande y velo con degradado a fondo oscuro */
+/* Foundation fija la letra de los títulos */
+:where(.vista-canchas) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
+}
+
+/* El contenido mide 1240 px, igual que el menú */
+.vista-canchas .grid-container {
+  max-width: 80rem;
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+
+/* Encabezado: campo del color del deporte y la foto, sin velo */
 .vista-canchas__encabezado {
   position: relative;
-  height: 320px;
-  overflow: hidden;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.vista-canchas__encabezado--torneo {
-  height: 260px;
-}
-
-.vista-canchas__encabezado--torneo .vista-canchas__encabezado-contenido {
-  padding: 14px 24px 18px;
-  gap: 8px;
-}
-
-.vista-canchas__encabezado--torneo .vista-canchas__titulo {
-  font-size: clamp(1.75rem, 3.8vw, 38px);
-  line-height: 1.1;
-}
-
-.vista-canchas__encabezado--torneo .vista-canchas__subtitulo {
-  font-size: 0.9375rem;
-  line-height: 1.35;
-  max-width: 620px;
-}
-
-.vista-canchas__encabezado--torneo .vista-canchas__modo {
-  margin: 0;
+.vista-canchas__encabezado picture {
+  display: block;
 }
 
 .vista-canchas__encabezado-img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: 190px;
   object-fit: cover;
   object-position: center 40%;
 }
 
-.vista-canchas__encabezado-velo {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(13, 13, 13, 0.55) 0%,
-    rgba(13, 13, 13, 0.78) 55%,
-    var(--reserva-fondo, #0d0d0d) 100%
-  );
-}
-
 .vista-canchas__encabezado-contenido {
-  position: relative;
-  height: 100%;
-  margin: 0 auto;
-  padding: 24px 24px 28px;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   gap: 12px;
+  padding-top: 26px;
+  padding-bottom: 44px;
 }
 
 .vista-canchas__volver {
@@ -113,16 +88,20 @@
   gap: 0.4rem;
   margin: 0;
   min-height: 44px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #d6d6d6;
-  text-decoration: none;
-  border-radius: 6px;
-  transition: color 0.18s ease;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  border-radius: var(--reserva-radio);
+}
+
+/* Gana al color de enlace de Foundation en reposo, hover y foco */
+.vista-canchas__volver,
+.vista-canchas__volver:hover,
+.vista-canchas__volver:focus {
+  color: var(--accent-contrast);
 }
 
 .vista-canchas__volver:hover {
-  color: #ffffff;
+  text-decoration: underline;
 }
 
 .vista-canchas__volver:focus:not(:focus-visible) {
@@ -130,17 +109,19 @@
 }
 
 .vista-canchas__volver:focus-visible {
-  outline: 2px solid #f2f2f2;
+  outline: 2px solid var(--accent-contrast);
   outline-offset: 2px;
 }
 
+/* El mínimo baja por debajo de 346 px para que "Cumpleaños" no se parta */
 .vista-canchas__titulo {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 52px);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  color: var(--reserva-texto, #f2f2f2);
+  max-width: 5.2em;
+  font: 900 clamp(min(4rem, 18.5vw), 8.6vw, 7.75rem) / 0.86 var(--fuente-cartel);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  color: var(--accent-contrast);
 }
 
 .vista-canchas__titulo:focus:not(:focus-visible) {
@@ -148,20 +129,45 @@
 }
 
 .vista-canchas__titulo:focus-visible {
-  outline: 2px solid var(--accent, #1779ba);
+  outline: 2px solid var(--accent-contrast);
   outline-offset: 4px;
 }
 
 .vista-canchas__subtitulo {
-  margin: 0;
-  max-width: 580px;
-  color: var(--reserva-texto-2, #c4c4c4);
-  font-size: 1.0625rem;
+  margin: 0 0 8px;
+  max-width: 22em;
+  color: var(--accent-contrast);
+  font-size: 1.25rem;
   line-height: 1.4;
 }
 
 .vista-canchas__modo {
-  margin: 0.25rem 0 0;
+  margin: 0;
+}
+
+/* En computador: campo a la izquierda y foto en la mitad derecha, de borde a
+   borde. El contenedor está centrado, así que la mitad de su ancho es la mitad
+   de la ventana. */
+@media screen and (min-width: 64em) {
+  .vista-canchas__encabezado-img {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+  }
+
+  .vista-canchas__encabezado-contenido > * {
+    max-width: calc(50% - 2rem);
+  }
+
+  .vista-canchas__titulo {
+    max-width: min(5.2em, 50% - 2rem);
+  }
+
+  .vista-canchas__subtitulo {
+    max-width: min(22em, 50% - 2rem);
+  }
 }
 
 .vista-canchas__marco {
@@ -180,14 +186,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 28px;
-  border-bottom: 1px solid #262626;
+  border-bottom: var(--reserva-separador);
   margin-bottom: 1.75rem;
 }
 
 .vista-canchas__tabs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 28px;
+  flex-wrap: nowrap;
+  gap: 0;
   margin: 0;
   padding: 0;
   border: none;
@@ -202,24 +208,26 @@
 }
 
 .vista-canchas__tabs .tabs-title > a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: 0 4px;
+  justify-content: center;
+  min-height: 60px;
+  margin: 0;
+  padding: 0 18px;
   background: none;
   border: none;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -1px;
-  color: #a8a8a8;
-  font-size: 1rem;
-  font-weight: 600;
+  color: var(--reserva-texto-tenue);
+  font: 900 2rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.18s ease, border-color 0.18s ease;
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .vista-canchas__tabs .tabs-title > a:hover {
-  color: #f2f2f2;
+  color: var(--reserva-texto);
+  box-shadow: inset 0 -4px 0 var(--acento);
 }
 
 .vista-canchas__tabs .tabs-title > a:focus:not(:focus-visible) {
@@ -227,16 +235,13 @@
 }
 
 .vista-canchas__tabs .tabs-title > a:focus-visible {
-  outline: 2px solid var(--acento, var(--accent, #1779ba));
-  outline-offset: 4px;
-  border-radius: 4px;
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
 }
 
 .vista-canchas__tabs .tabs-title.is-active > a {
-  border-bottom-color: var(--acento, var(--accent, #1779ba));
-  color: #f2f2f2;
-  font-weight: 700;
-  background: none;
+  background: var(--reserva-texto);
+  color: var(--reserva-seccion);
 }
 
 .vista-canchas__filtro {
@@ -247,15 +252,18 @@
   margin-left: auto;
 }
 
-.vista-canchas__filtro-texto {
+.vista-canchas__filtro .vista-canchas__filtro-texto {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   margin: 0;
-  font-size: 0.875rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  font-size: 1.0625rem;
+  line-height: 1.4;
   cursor: pointer;
-  line-height: 24px;
 }
 
 .vista-canchas__filtro .switch {
+  flex-shrink: 0;
   width: 44px;
   height: 24px;
   margin: 0;
@@ -264,59 +272,72 @@
 .vista-canchas__filtro .switch .switch-paddle {
   width: 100%;
   height: 100%;
+  margin: 0;
   border-radius: 999px;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-campo-borde, #444444);
-  transition: background-color 0.18s ease, border-color 0.18s ease;
+  background: var(--reserva-control);
+  border: 2px solid var(--reserva-control-borde);
+  transition: background-color 0.18s ease;
 }
 
 .vista-canchas__filtro .switch .switch-paddle::after {
   top: 2px;
   left: 2px;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: #f2f2f2;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  background: var(--reserva-texto);
   transition: left 0.18s ease, background-color 0.18s ease;
 }
 
 .vista-canchas__filtro .switch .switch-input:checked ~ .switch-paddle {
-  background: var(--accent, #1779ba);
-  border-color: var(--accent, #1779ba);
+  background: var(--accent);
+  border-color: var(--reserva-control-borde);
 }
 
 .vista-canchas__filtro .switch .switch-input:checked ~ .switch-paddle::after {
   left: 22px;
-  background: var(--reserva-sobre-acento, #0d0d0d);
+  background: var(--accent-contrast);
 }
 
 .vista-canchas__filtro .switch .switch-input:focus-visible ~ .switch-paddle {
-  outline: 2px solid var(--accent, #1779ba);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
-  .vista-canchas__encabezado,
-  .vista-canchas__encabezado--torneo {
-    height: auto;
-    min-height: 280px;
-  }
-
-  .vista-canchas__encabezado-contenido {
-    padding: 20px 16px 24px;
-    gap: 10px;
-  }
-
+/* Celular: la línea va bajo las pestañas, que caben en una fila, y el filtro
+   debajo */
+@media screen and (max-width: 63.99875em) {
   .vista-canchas__cabecera-deportes {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 8px;
+    border-bottom: 0;
+  }
+
+  .vista-canchas__tabs {
+    border-bottom: var(--reserva-separador);
+  }
+
+  .vista-canchas__tabs .tabs-title {
+    flex: 1 1 auto;
+  }
+
+  .vista-canchas__tabs .tabs-title > a {
+    min-height: 54px;
+    padding: 0 8px;
+    font-size: 1.75rem;
   }
 
   .vista-canchas__filtro {
     margin-left: 0;
     padding-bottom: 8px;
+  }
+}
+
+@media screen and (max-width: 23.4375em) {
+  .vista-canchas__tabs .tabs-title > a {
+    padding: 0 6px;
+    font-size: 1.375rem;
   }
 }
 
@@ -327,11 +348,9 @@
   container-type: size;
 }
 
-/* Desde tablet, el carrusel nunca mide más que lo que queda de la ventana
-   debajo de la cabecera de la página (navbar, "Volver al inicio", título,
-   modos, pestañas y filtro: unos 325 px; la tarjeta deja un 4 % libre arriba
-   y abajo): así la tarjeta activa, con su botón al pie, entra completa sin
-   desplazarse. Si cambia esa cabecera, ajustar los 300px. */
+/* Desde tablet, el carrusel nunca mide más que la ventana menos 300 px (la
+   tarjeta deja un 4 % libre arriba y abajo): así la tarjeta activa, con su
+   botón al pie, cabe completa en la ventana. */
 @media screen and (min-width: 40em) {
   .vista-canchas__cuerpo {
     height: clamp(480px, min(74vh, 100vh - 300px), 800px);
@@ -368,7 +387,7 @@
   }
 }
 
-/* Puntos del carrusel debajo de la tarjeta (no encima de la foto) en tema oscuro */
+/* Puntos del carrusel debajo de la tarjeta (no encima de la foto) */
 .vista-canchas__cuerpo .depth-carousel__dots {
   bottom: -40px; /* sobresale 40 px bajo la tarjeta; ligado al margin-bottom de .vista-canchas__cuerpo */
   background: #1c1c1c;
@@ -384,6 +403,16 @@
   background: #ffffff;
 }
 
+/* Foco del carrusel a 3:1: tinta sobre la página y blanco en la pastilla */
+.vista-canchas__cuerpo .depth-carousel:focus-visible,
+.vista-canchas__cuerpo .depth-carousel__arrow:focus-visible {
+  outline-color: var(--reserva-texto);
+}
+
+.vista-canchas__cuerpo .depth-carousel__dot:focus-visible {
+  outline-color: #ffffff;
+}
+
 .vista-canchas__vacio {
   display: flex;
   flex-direction: column;
@@ -393,7 +422,7 @@
   min-height: 380px;
   padding: 2rem 1rem;
   text-align: center;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
 }
 
 /* Estilo base de "card cancha-card": único consumidor desde que el catálogo
@@ -414,8 +443,8 @@
 
 @supports (box-shadow: 0 0 0 color-mix(in srgb, red 50%, transparent)) {
   .cancha-card {
-    box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--accent, #1779ba) 22%, transparent),
-      0 2px 4px -1px color-mix(in srgb, var(--accent, #1779ba) 14%, transparent);
+    box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--accent) 22%, transparent),
+      0 2px 4px -1px color-mix(in srgb, var(--accent) 14%, transparent);
   }
 }
 
@@ -425,8 +454,8 @@
   height: 4px;
   background: linear-gradient(
     90deg,
-    var(--accent, #1779ba),
-    color-mix(in srgb, var(--accent, #1779ba) 45%, white)
+    var(--accent),
+    color-mix(in srgb, var(--accent) 45%, white)
   );
 }
 
@@ -437,7 +466,7 @@
 
 @supports (box-shadow: 0 0 0 color-mix(in srgb, red 50%, transparent)) {
   .cancha-card:hover {
-    box-shadow: 0 16px 30px -4px color-mix(in srgb, var(--accent, #1779ba) 30%, transparent);
+    box-shadow: 0 16px 30px -4px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 }
 
@@ -450,16 +479,17 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 2px solid var(--reserva-seccion-borde, #2a2a2a);
-  background: var(--reserva-seccion, #161616);
-  color: var(--reserva-texto, #f2f2f2);
+  border: 2px solid var(--reserva-control-borde);
+  background: var(--reserva-seccion);
+  color: var(--reserva-texto);
   font: inherit;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .vista-canchas .cancha-card.vista-canchas__card-estatica--activa {
-  border-color: var(--accent, #1779ba);
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .vista-canchas__card-nombre {
@@ -495,17 +525,6 @@
   min-width: 0;
 }
 
-.vista-canchas__reserva .seccion-llaves,
-.seccion-llaves {
-  grid-area: llaves;
-  min-width: 0;
-}
-
-.vista-canchas__fila-reserva > .voucher-reserva,
-.voucher-reserva {
-  grid-area: comprobante;
-}
-
 .vista-canchas__reserva .asistente-torneo {
   grid-column: 1 / -1;
   width: 100%;
@@ -527,122 +546,12 @@
     align-items: start;
     width: 100%;
   }
-
-  .vista-canchas__fila-reserva > .voucher-reserva {
-    position: sticky;
-    top: 5.5rem;
-    grid-area: comprobante;
-  }
-
-  .vista-canchas__reserva .seccion-llaves,
-  .seccion-llaves {
-    width: 100%;
-  }
-}
-
-.vista-canchas__confirmacion {
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 1.5rem;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.35);
-  transition: max-width 0.25s ease;
-}
-
-.vista-canchas__confirmacion--torneo {
-  max-width: 880px;
-}
-
-.vista-canchas__descartada {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  padding: 2rem 1.5rem;
-  background: var(--reserva-elevada);
-  border: 1px solid var(--reserva-elevada-borde);
-  border-radius: 18px;
-  color: var(--reserva-texto);
-}
-
-.vista-canchas__descartada-icono {
-  color: var(--color-marca);
-  flex-shrink: 0;
-}
-
-.vista-canchas__descartada-titulo {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--reserva-texto);
-}
-
-.vista-canchas__descartada-titulo:focus:not(:focus-visible) {
-  outline: none;
-}
-
-.vista-canchas__descartada-titulo:focus-visible {
-  outline: 2px solid var(--reserva-texto);
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-.vista-canchas__descartada-texto {
-  margin: 0;
-  max-width: 28rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--reserva-texto-2);
-}
-
-.vista-canchas__descartada-acciones {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.75rem;
-  width: 100%;
-}
-
-.vista-canchas__descartada .vista-canchas__descartada-boton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  min-height: 44px;
-  padding: 0 1.5rem;
-  border: 0;
-  border-radius: 10px;
-  background: var(--accent);
-  color: var(--reserva-sobre-acento);
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: opacity 0.15s ease;
-}
-
-.vista-canchas__descartada .vista-canchas__descartada-boton:hover,
-.vista-canchas__descartada .vista-canchas__descartada-boton:focus {
-  background: var(--accent);
-  color: var(--reserva-sobre-acento);
-  opacity: 0.9;
-}
-
-.vista-canchas__descartada .vista-canchas__descartada-boton:focus-visible {
-  outline: 2px solid var(--reserva-texto);
-  outline-offset: 2px;
-  opacity: 1;
 }
 
 .vista-canchas__panel-unidad {
   font-size: 0.8rem;
   font-weight: 400;
-  color: #6f6f6f;
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .vista-canchas__badges {
@@ -659,8 +568,8 @@
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--accent-text, var(--accent, #1779ba));
-  background: color-mix(in srgb, var(--accent, #1779ba) 14%, transparent);
+  color: var(--accent-text);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
   transition: color 0.35s ease, background-color 0.35s ease;
 }
 
@@ -794,7 +703,7 @@
 }
 
 .vista-canchas__visor-cerrar:focus-visible {
-  outline: 2px solid var(--accent-text, var(--accent, #1779ba));
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -853,9 +762,9 @@
 }
 
 .vista-canchas__visor-info .vista-canchas__badge {
-  color: var(--accent-soft, #eef3f8);
-  background: color-mix(in srgb, var(--accent, #1779ba) 35%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-soft, #eef3f8) 45%, transparent);
+  color: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, transparent);
 }
 
 .vista-canchas__visor-descripcion {
@@ -867,21 +776,21 @@
 
 .vista-canchas__visor-cta {
   margin: 0;
-  background: var(--accent, #1779ba);
-  color: var(--accent-contrast, #fff);
+  background: var(--accent);
+  color: var(--accent-contrast);
   border: none;
   transition: background-color 0.2s ease, color 0.35s ease, transform 0.15s ease,
     box-shadow 0.2s ease;
 }
 
 .vista-canchas__visor-cta:hover {
-  background: color-mix(in srgb, var(--accent, #1779ba) 85%, black);
+  background: color-mix(in srgb, var(--accent) 85%, black);
   transform: translateY(-2px);
-  box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--accent, #1779ba) 45%, transparent);
+  box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 
 .vista-canchas__visor-cta:focus-visible {
-  outline: 2px solid var(--accent, #1779ba);
+  outline: 2px solid #ffffff;
   outline-offset: 2px;
 }
 
@@ -935,10 +844,6 @@
     transform: none;
   }
 
-  .vista-canchas__confirmacion {
-    transition: none;
-  }
-
   .vista-canchas__filtro .switch .switch-paddle::after {
     transition: background-color 0.18s ease;
   }
@@ -958,8 +863,8 @@
 }
 
 /* ==========================================================================
-   OVERRIDES DE FOUNDATION DENTRO DE .vista-canchas (E4)
-   Garantiza que nada quede blanco ni con texto azul por defecto de Foundation
+   CAMPOS Y BOTONES COMUNES, sobre los de Foundation
+   Solo usan tokens, así que sirven también dentro de `.tema-tiquete`
    ========================================================================== */
 
 /* Elementos sin clase */
@@ -971,53 +876,61 @@
 }
 
 .vista-canchas legend {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .vista-canchas label {
-  color: var(--reserva-texto-2, #c4c4c4);
-  font-size: 0.875rem;
-  font-weight: 500;
+  color: var(--reserva-texto);
+  font-size: 1.0625rem;
+  font-weight: 600;
 }
 
-.vista-canchas select,
-.vista-canchas input:not([type="checkbox"]):not([type="radio"]) {
-  background-color: var(--reserva-campo, #0f0f0f);
-  border: 1px solid var(--reserva-campo-borde, #444444);
-  color: var(--reserva-texto, #f2f2f2);
-  border-radius: 8px;
+.vista-canchas select:not([multiple]),
+.vista-canchas input:not([type='checkbox']):not([type='radio']) {
+  height: 54px;
+  min-height: 54px;
+  background-color: var(--reserva-campo);
+  border: 2px solid var(--reserva-campo-borde);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto);
+  font-family: var(--fuente-portada);
+  font-size: 1.125rem;
   box-shadow: none;
-  min-height: 44px;
 }
 
-.vista-canchas select:focus,
-.vista-canchas input:not([type="checkbox"]):not([type="radio"]):focus {
-  background-color: var(--reserva-campo, #0f0f0f);
-  border-color: var(--accent, #1779ba);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #1779ba) 30%, transparent);
+.vista-canchas select:not([multiple]):focus,
+.vista-canchas input:not([type='checkbox']):not([type='radio']):focus {
+  background-color: var(--reserva-campo);
+  border-color: var(--reserva-campo-borde);
+  box-shadow: none;
 }
 
-.vista-canchas select:focus:not(:focus-visible),
-.vista-canchas input:not([type="checkbox"]):not([type="radio"]):focus:not(:focus-visible) {
+.vista-canchas select:not([multiple]):focus:not(:focus-visible),
+.vista-canchas input:not([type='checkbox']):not([type='radio']):focus:not(:focus-visible) {
   outline: none;
 }
 
-.vista-canchas select:focus-visible,
-.vista-canchas input:not([type="checkbox"]):not([type="radio"]):focus-visible {
-  outline: 2px solid var(--accent, #1779ba);
+.vista-canchas select:not([multiple]):focus-visible,
+.vista-canchas input:not([type='checkbox']):not([type='radio']):focus-visible {
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
-  border-color: var(--accent, #1779ba);
 }
 
-.vista-canchas input::placeholder {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+.vista-canchas input.is-invalid-input:not([type='checkbox']):not([type='radio']) {
+  border-color: var(--reserva-error);
+  background-color: var(--reserva-campo);
+}
+
+.vista-canchas input::placeholder,
+.vista-canchas input.is-invalid-input::placeholder {
+  color: var(--reserva-texto-tenue);
 }
 
 .vista-canchas details,
 .vista-canchas summary {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   cursor: pointer;
 }
 
@@ -1025,31 +938,41 @@
   font-family: inherit;
 }
 
-/* Botones de Foundation */
-.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion) {
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+/* Botones con borde */
+.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion),
+.vista-canchas .button.clear.secondary {
+  border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto);
   background: transparent;
-  border-radius: 8px;
-  transition: all 0.15s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion) {
-    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-  }
+  font-weight: 700;
+  transition: background-color 0.15s ease;
 }
 
 .vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):hover,
-.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):focus {
-  border-color: var(--accent, #1779ba);
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):focus,
+.vista-canchas .button.clear.secondary:hover,
+.vista-canchas .button.clear.secondary:focus {
+  border-color: var(--reserva-control-borde);
+  color: var(--reserva-texto);
+  background: var(--reserva-suave);
 }
 
-.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):focus-visible {
-  outline: 2px solid var(--accent, #1779ba);
+.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):focus-visible,
+.vista-canchas .button.clear.secondary:focus-visible {
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
+}
+
+.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion):disabled,
+.vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion).disabled,
+.vista-canchas .button.clear.secondary:disabled,
+.vista-canchas .button.clear.secondary.disabled {
+  border-color: var(--reserva-linea);
+  color: var(--reserva-texto-tenue);
+  background: transparent;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 .vista-canchas .button.small {
@@ -1059,50 +982,62 @@
   justify-content: center;
 }
 
+/* Acción principal */
 .vista-canchas .button.success {
-  background-color: var(--accent, #1779ba);
-  color: var(--reserva-sobre-acento, #0d0d0d);
-  font-weight: 700;
-  border-radius: 8px;
+  background-color: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  border: 0;
+  border-radius: var(--reserva-radio);
+  font-weight: 800;
 }
 
 .vista-canchas .button.success:hover,
 .vista-canchas .button.success:focus {
-  filter: brightness(1.1);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  background-color: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
 }
 
-.vista-canchas .button.clear.secondary {
-  color: var(--reserva-texto-2, #c4c4c4);
-  background: transparent;
+.vista-canchas .button.success:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
 }
 
-.vista-canchas .button.clear.secondary:hover,
-.vista-canchas .button.clear.secondary:focus {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+.vista-canchas .button.success:disabled {
+  background-color: var(--reserva-suave);
+  color: var(--reserva-texto-tenue);
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 /* Callouts de Foundation */
 .vista-canchas .callout.alert {
-  background: rgba(239, 68, 68, 0.12);
-  border: 1px solid rgba(239, 68, 68, 0.35);
-  color: #fca5a5;
-  border-radius: 12px;
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-seccion));
+  border: 2px solid var(--reserva-error);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-error);
 }
 
 .vista-canchas .callout.warning {
-  background: rgba(246, 169, 75, 0.12);
-  border: 1px solid rgba(246, 169, 75, 0.35);
-  color: #fde68a;
-  border-radius: 12px;
+  background: color-mix(in srgb, var(--reserva-aviso) 8%, var(--reserva-seccion));
+  border: 2px solid var(--reserva-aviso);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto);
 }
 
 /* Mensajes de error */
 .vista-canchas .form-error,
 .vista-canchas .is-invalid-input + .form-error {
-  color: #f87171;
-  font-size: 0.8125rem;
+  color: var(--reserva-error);
+  font-size: 1rem;
   font-weight: 600;
   margin-top: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vista-canchas .button.hollow:not(.formulario-reserva__hora):not(.formulario-reserva__pill):not(.alerta-tiempo__accion),
+  .vista-canchas .button.clear.secondary,
+  .vista-canchas__tabs .tabs-title > a,
+  .vista-canchas__filtro .switch .switch-paddle {
+    transition: none;
+  }
 }

@@ -3,8 +3,8 @@
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 16px;
   padding: 1.5rem;
   display: flex;
@@ -22,14 +22,14 @@
   margin: 0;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   line-height: 1.3;
 }
 
 .seccion-llaves__subtitulo {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
 }
 
 /* En móvil (< 64em): evita que la sección de llaves supere el ancho del contenedor */

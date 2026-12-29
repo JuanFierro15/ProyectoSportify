@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Formulario de Reserva — Tema Oscuro (Etapa 9, Bloque r2)
+   Formulario de Reserva
    ========================================================================== */
 
 .formulario-reserva {
@@ -9,24 +9,21 @@
 
 .formulario-reserva .callout.alert {
   margin-bottom: 1.25rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, #ef4444 14%, var(--reserva-seccion, #161616));
-  border: 1px solid #ef4444;
-  color: #fca5a5;
+  border-radius: var(--reserva-radio);
   padding: 0.85rem 1.1rem;
 }
 
 /* --- Tarjetas de sección (Día, Horario, Formato, Fechas, Tus datos) --- */
 .formulario-reserva__campo,
 .vista-canchas .formulario-reserva__campo {
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 16px;
   padding: 1.5rem;
   margin: 0 0 1.5rem;
   min-width: 0;
   scroll-margin-top: 6rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   box-sizing: border-box;
 }
 
@@ -51,7 +48,7 @@
   width: 100%;
   font-weight: 700;
   font-size: 1.125rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   margin-bottom: 1rem;
   padding: 0;
 }
@@ -72,26 +69,26 @@
 .formulario-reserva__subtexto-horario {
   font-size: 0.85rem;
   font-weight: 400;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
 }
 
 .formulario-reserva__rango {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
 }
 
 .formulario-reserva__ayuda {
   margin: 0 0 0.85rem;
   font-size: 0.88rem;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
   line-height: 1.4;
 }
 
 .formulario-reserva__nota {
   margin: 0.4rem 0 0.85rem;
   font-size: 0.88rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   line-height: 1.4;
 }
 
@@ -103,9 +100,9 @@
   margin: 0 0 1rem;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--accent, #5bd67d) 12%, var(--reserva-seccion, #161616));
-  border: 1px solid color-mix(in srgb, var(--accent, #5bd67d) 25%, transparent);
-  color: var(--reserva-texto, #f2f2f2);
+  background: color-mix(in srgb, var(--accent) 12%, var(--reserva-seccion));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--reserva-texto);
   font-size: 0.88rem;
   line-height: 1.45;
 }
@@ -113,11 +110,11 @@
 .formulario-reserva__promo svg {
   flex-shrink: 0;
   margin-top: 0.15rem;
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
 }
 
 .formulario-reserva__promo strong {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   font-weight: 700;
 }
 
@@ -140,7 +137,7 @@
   flex-shrink: 0;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
 }
 
 .formulario-reserva__franja-horas {
@@ -166,9 +163,9 @@
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-control-borde);
+  color: var(--reserva-texto);
   transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
@@ -176,9 +173,9 @@
 .formulario-reserva__hora.button.hollow:hover:not(:disabled),
 .vista-canchas .formulario-reserva__hora.button:hover:not(:disabled),
 .vista-canchas .formulario-reserva__hora.button.hollow:hover:not(:disabled) {
-  border-color: var(--accent, #5bd67d);
-  background: color-mix(in srgb, var(--accent, #5bd67d) 15%, var(--reserva-control, #1f1f1f));
-  color: var(--reserva-texto, #f2f2f2);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--reserva-control));
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__hora:focus:not(:focus-visible) {
@@ -187,11 +184,11 @@
 
 .formulario-reserva__hora:focus-visible,
 .vista-canchas .formulario-reserva__hora:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
-/* Elegida: fondo del acento, texto var(--reserva-sobre-acento) en negrilla */
+/* Elegida: fondo del acento, texto var(--accent-contrast) en negrilla */
 .formulario-reserva__hora--sel.button,
 .formulario-reserva__hora--sel.button.hollow,
 .formulario-reserva__hora--sel.button:hover,
@@ -200,9 +197,9 @@
 .vista-canchas .formulario-reserva__hora--sel.button.hollow,
 .vista-canchas .formulario-reserva__hora--sel.button:hover,
 .vista-canchas .formulario-reserva__hora--sel.button:focus {
-  border: 1px solid var(--accent, #5bd67d);
-  background: var(--accent, #5bd67d);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
   box-shadow: none;
   transform: none;
@@ -213,24 +210,24 @@
 .formulario-reserva__hora.button.hollow:disabled:not(.formulario-reserva__hora--ocupado),
 .vista-canchas .formulario-reserva__hora.button:disabled:not(.formulario-reserva__hora--ocupado),
 .vista-canchas .formulario-reserva__hora.button.hollow:disabled:not(.formulario-reserva__hora--ocupado) {
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: #8c8c8c;
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-linea);
+  color: var(--reserva-texto-tenue);
   text-decoration: none;
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 1;
   transform: none;
   box-shadow: none;
 }
 
-/* Reservada / ocupada de verdad: borde punteado #3a3a3a, texto var(--reserva-reservada) (#808080) tachado, disabled */
+/* Reservada / ocupada de verdad: borde punteado var(--reserva-linea), texto var(--reserva-reservada) tachado, disabled */
 .formulario-reserva__hora--ocupado.button:disabled,
 .formulario-reserva__hora--ocupado.button.hollow:disabled,
 .vista-canchas .formulario-reserva__hora--ocupado.button:disabled,
 .vista-canchas .formulario-reserva__hora--ocupado.button.hollow:disabled {
   background: transparent !important;
-  border: 1px dashed var(--reserva-linea, #3a3a3a) !important;
-  color: var(--reserva-reservada, #808080) !important;
+  border: 1px dashed var(--reserva-linea) !important;
+  color: var(--reserva-reservada) !important;
   text-decoration: line-through !important;
   cursor: not-allowed !important;
   opacity: 1 !important;
@@ -245,7 +242,7 @@
   gap: 1.125rem;
   flex-wrap: wrap;
   font-size: 0.82rem;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
 }
 
 .formulario-reserva__leyenda-item {
@@ -263,16 +260,16 @@
 }
 
 .formulario-reserva__muestra--libre {
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  background: var(--reserva-control, #1f1f1f);
+  border: 1px solid var(--reserva-control-borde);
+  background: var(--reserva-control);
 }
 
 .formulario-reserva__muestra--elegida {
-  background: var(--accent, #5bd67d);
+  background: var(--accent);
 }
 
 .formulario-reserva__muestra--reservada {
-  border: 1px dashed var(--reserva-linea, #4a4a4a);
+  border: 1px dashed var(--reserva-linea);
   background: transparent;
 }
 
@@ -285,9 +282,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--reserva-texto-2, #d6d6d6);
   margin-bottom: 0.35rem;
 }
 
@@ -299,73 +293,29 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  height: 46px;
-  min-height: 46px;
   padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid var(--reserva-campo-borde, #444444);
-  background-color: var(--reserva-campo, #0f0f0f);
-  color: var(--reserva-texto, #f2f2f2);
-  font-size: 15px;
   font-weight: 400;
-  box-shadow: none;
   margin-bottom: 0.25rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.formulario-reserva input::placeholder {
-  color: var(--reserva-texto-tenue, #8f8f8f);
-}
-
-.formulario-reserva input:focus,
-.formulario-reserva select:focus,
-.formulario-reserva .formulario-reserva__input:focus {
-  border-color: var(--accent, #5bd67d);
-  background-color: var(--reserva-campo, #0f0f0f);
-  color: var(--reserva-texto, #f2f2f2);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #5bd67d) 30%, transparent);
-  outline: none;
-}
-
-.formulario-reserva input:focus-visible,
-.formulario-reserva select:focus-visible,
-.formulario-reserva .formulario-reserva__input:focus-visible,
-.vista-canchas input:focus-visible,
-.vista-canchas select:focus-visible,
-.vista-canchas .formulario-reserva input:focus-visible,
-.vista-canchas .formulario-reserva select:focus-visible,
-.vista-canchas .formulario-reserva .formulario-reserva__input:focus-visible,
-.vista-canchas select.asignacion-manual__select:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
-  outline-offset: 2px;
-  border-color: var(--accent, #5bd67d);
-}
-
-.formulario-reserva input.is-invalid-input {
-  border-color: #ef4444;
-  background-color: var(--reserva-campo, #0f0f0f);
+  transition: border-color 0.15s ease;
 }
 
 .formulario-reserva .form-error {
   display: none;
   margin-top: 0.35rem;
   margin-bottom: 0.5rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: #f87171;
 }
 
 .formulario-reserva .form-error.is-visible {
   display: block;
 }
 
-/* Aviso "Solo letras y espacios": el color de Foundation no se ve en fondo oscuro. */
+/* Aviso "Solo letras y espacios": con token, sirve sobre fondo claro u oscuro. */
 .formulario-reserva .help-text {
   display: block;
   margin-top: 0.35rem;
   font-size: 0.82rem;
   font-style: normal;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .formulario-reserva .help-text:empty {
@@ -375,7 +325,7 @@
 .formulario-reserva__nota-contacto {
   margin: 12px 0 0;
   font-size: 13px;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   line-height: 1.4;
 }
 
@@ -400,7 +350,7 @@
 .formulario-reserva__subtitulo {
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__pills {
@@ -419,9 +369,9 @@
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.88rem;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-control-borde);
+  color: var(--reserva-texto);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -432,9 +382,9 @@
 .formulario-reserva__pill.button.hollow:hover,
 .vista-canchas .formulario-reserva__pill.button:hover,
 .vista-canchas .formulario-reserva__pill.button.hollow:hover {
-  border-color: var(--accent, #5bd67d);
-  background: color-mix(in srgb, var(--accent, #5bd67d) 15%, var(--reserva-control, #1f1f1f));
-  color: var(--reserva-texto, #f2f2f2);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--reserva-control));
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__pill:focus:not(:focus-visible) {
@@ -443,7 +393,7 @@
 
 .formulario-reserva__pill:focus-visible,
 .vista-canchas .formulario-reserva__pill:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -453,9 +403,9 @@
 .vista-canchas .formulario-reserva__pill--activo.button,
 .vista-canchas .formulario-reserva__pill--activo.button:hover,
 .vista-canchas .formulario-reserva__pill--activo.button:focus {
-  border: 1px solid var(--accent, #5bd67d);
-  background: var(--accent, #5bd67d);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-weight: 700;
   transform: none;
 }
@@ -463,7 +413,7 @@
 .formulario-reserva__nota-torneo {
   margin: 0;
   font-size: 0.84rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   line-height: 1.45;
 }
 
@@ -473,9 +423,9 @@
   gap: 0.55rem;
   padding: 0.75rem 1rem;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--accent, #5bd67d) 10%, var(--reserva-seccion, #161616));
-  border: 1px solid color-mix(in srgb, var(--accent, #5bd67d) 25%, transparent);
-  color: var(--reserva-texto, #f2f2f2);
+  background: color-mix(in srgb, var(--accent) 10%, var(--reserva-seccion));
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--reserva-texto);
   font-size: 0.88rem;
   line-height: 1.45;
 }
@@ -483,7 +433,7 @@
 .formulario-reserva__desempate svg {
   flex-shrink: 0;
   margin-top: 0.15rem;
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
 }
 
 .formulario-reserva__emparejamiento-controles {
@@ -504,9 +454,9 @@
   align-items: center;
   gap: 0.45rem;
   border-radius: 10px;
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
+  border: 1px solid var(--reserva-control-borde);
   background: transparent;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -521,9 +471,9 @@
 .vista-canchas .formulario-reserva__sortear.button.hollow:hover,
 .vista-canchas .formulario-reserva__sortear.button:focus,
 .vista-canchas .formulario-reserva__sortear.button.hollow:focus {
-  border-color: var(--accent, #5bd67d);
-  background: color-mix(in srgb, var(--accent, #5bd67d) 15%, transparent);
-  color: var(--reserva-texto, #f2f2f2);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__sortear:focus:not(:focus-visible) {
@@ -532,7 +482,7 @@
 
 .formulario-reserva__sortear:focus-visible,
 .vista-canchas .formulario-reserva__sortear:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -550,9 +500,9 @@
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 600;
-  background: var(--reserva-control, #1f1f1f);
-  color: var(--reserva-texto-2, #c4c4c4);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
+  background: var(--reserva-control);
+  color: var(--reserva-texto-2);
+  border: 1px solid var(--reserva-control-borde);
 }
 
 .formulario-reserva__fases-detalle {
@@ -565,7 +515,7 @@
 .formulario-reserva__fases-titulo {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .formulario-reserva__fases-pills {
@@ -577,16 +527,16 @@
 /* Torneos guardados */
 .formulario-reserva__torneos-guardados {
   margin-top: 0.5rem;
-  border: 1px solid var(--reserva-elevada-borde, #333333);
+  border: 1px solid var(--reserva-elevada-borde);
   border-radius: 12px;
   padding: 0.85rem 1.1rem;
-  background: var(--reserva-elevada, #1a1a1a);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-seccion);
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__torneos-guardados summary {
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   cursor: pointer;
 }
 
@@ -595,7 +545,7 @@
 }
 
 .formulario-reserva__torneos-guardados summary:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -610,9 +560,9 @@
 }
 
 .formulario-reserva__torneo-guardado {
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
-  border-radius: 10px;
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-linea);
+  border-radius: var(--reserva-radio);
   padding: 1rem;
 }
 
@@ -626,11 +576,11 @@
 }
 
 .formulario-reserva__torneo-guardado-codigo {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .formulario-reserva__torneo-guardado-meta {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .formulario-reserva__torneo-guardado-jornadas {
@@ -639,9 +589,9 @@
   gap: 0.35rem;
   margin-bottom: 0.75rem;
   font-size: 0.82rem;
-  color: var(--reserva-texto-2, #c4c4c4);
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
+  color: var(--reserva-texto-2);
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-control-borde);
   padding: 0.6rem 0.85rem;
   border-radius: 8px;
 }
@@ -661,15 +611,16 @@
 }
 
 /* ==========================================================================
-   C10: AlertaTiempo en versión oscura
+   C10: AlertaTiempo
    ========================================================================== */
+/* Con esta especificidad gana a `.vista-canchas .callout.warning` */
 .alerta-tiempo.callout,
-.formulario-reserva .alerta-tiempo {
+.vista-canchas .formulario-reserva .alerta-tiempo.callout {
   margin-bottom: 1.25rem;
-  border-radius: 12px;
-  background-color: color-mix(in srgb, #f59e0b 10%, #161616) !important;
-  border: 1px solid #d97706 !important;
-  color: var(--reserva-texto, #f2f2f2) !important;
+  border-radius: var(--reserva-radio);
+  background-color: color-mix(in srgb, var(--reserva-aviso) 8%, var(--reserva-seccion));
+  border: 2px solid var(--reserva-aviso);
+  color: var(--reserva-texto);
   padding: 1rem 1.25rem;
 }
 
@@ -682,20 +633,20 @@
 
 .alerta-tiempo__icono {
   flex-shrink: 0;
-  color: #f59e0b;
+  color: var(--reserva-aviso);
 }
 
 .alerta-tiempo__titulo {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #fbbf24;
+  color: var(--reserva-aviso);
   line-height: 1.35;
 }
 
 .alerta-tiempo__detalle {
   margin: 0 0 0.5rem;
   font-size: 0.875rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
   line-height: 1.45;
 }
 
@@ -703,7 +654,7 @@
   margin: 0.5rem 0 0 1.25rem;
   padding: 0;
   font-size: 0.85rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
   list-style-type: disc;
 }
 
@@ -720,10 +671,10 @@
   padding: 0 1rem;
   display: inline-flex;
   align-items: center;
-  border-radius: 8px;
-  border: 1px solid #f59e0b;
+  border-radius: var(--reserva-radio);
+  border: 2px solid var(--reserva-control-borde);
   background: transparent;
-  color: #fbbf24;
+  color: var(--reserva-texto);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: pointer;
@@ -738,9 +689,9 @@
 .vista-canchas .alerta-tiempo__accion.button.hollow:hover,
 .vista-canchas .alerta-tiempo__accion.button:focus,
 .vista-canchas .alerta-tiempo__accion.button.hollow:focus {
-  background: color-mix(in srgb, #f59e0b 20%, transparent);
-  color: #fef3c7;
-  border-color: #fbbf24;
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
+  border-color: var(--reserva-control-borde);
 }
 
 .alerta-tiempo__accion.button:focus:not(:focus-visible),
@@ -750,12 +701,12 @@
 
 .alerta-tiempo__accion.button:focus-visible,
 .vista-canchas .alerta-tiempo__accion.button:focus-visible {
-  outline: 2px solid #fbbf24;
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
 /* ==========================================================================
-   C10: AsignacionManual en versión oscura
+   C10: AsignacionManual
    ========================================================================== */
 .asignacion-manual {
   margin-bottom: 1.25rem;
@@ -768,8 +719,8 @@
 }
 
 .asignacion-manual__tarjeta {
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
+  background: var(--reserva-control);
+  border: 1px solid var(--reserva-control-borde);
   border-radius: 12px;
   padding: 0.85rem 1rem;
   display: flex;
@@ -780,7 +731,7 @@
 .asignacion-manual__tarjeta-titulo {
   font-weight: 700;
   font-size: 0.75rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -796,39 +747,19 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  height: 46px;
-  min-height: 46px;
   padding: 0 0.75rem;
-  font-size: 0.85rem;
-  border-radius: 10px;
-  border: 1px solid var(--reserva-campo-borde, #444444);
-  background-color: var(--reserva-campo, #0f0f0f);
-  color: var(--reserva-texto, #f2f2f2);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .asignacion-manual__select option {
-  background-color: var(--reserva-campo, #0f0f0f);
-  color: var(--reserva-texto, #f2f2f2);
-}
-
-.asignacion-manual__select:focus {
-  border-color: var(--accent, #5bd67d);
-  background-color: var(--reserva-campo, #0f0f0f);
-  color: var(--reserva-texto, #f2f2f2);
-  outline: none;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #5bd67d) 30%, transparent);
-}
-
-.asignacion-manual__select:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
-  outline-offset: 2px;
+  background-color: var(--reserva-campo);
+  color: var(--reserva-texto);
 }
 
 .asignacion-manual__vs {
   font-weight: 800;
   font-size: 0.75rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   text-transform: uppercase;
   flex-shrink: 0;
 }
@@ -836,7 +767,7 @@
 .asignacion-manual__error {
   margin-top: 0.6rem;
   font-size: 0.85rem;
-  color: #f87171;
+  color: var(--reserva-error);
 }
 
 /* --- Accesibilidad --- */

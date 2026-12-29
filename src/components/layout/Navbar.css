@@ -41,8 +41,8 @@
 
 .site-header--reserva {
   border-bottom: 1px solid #262626;
-  background-color: #0d0d0d;
-  color: #f2f2f2;
+  background-color: var(--portada-tinta);
+  color: #ffffff;
 }
 
 /* Degradado propio sobre el video: hasta el borde inferior de la barra deja
@@ -189,6 +189,25 @@
 
   .site-header__texto-reservas {
     display: none;
+  }
+}
+
+/* En la página de reserva el menú deja los mismos 20 px que el contenido; en
+   las pantallas más angostas las acciones se juntan para que quepa el logo. */
+@media screen and (max-width: 63.99875em) {
+  .site-header--reserva .site-header__barra {
+    padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 22.4375em) {
+  .site-header--reserva .site-header__barra,
+  .site-header--reserva .site-header__acciones {
+    gap: 2px;
+  }
+
+  .site-header--reserva a.site-header__reservar {
+    padding: 0 8px;
   }
 }
 

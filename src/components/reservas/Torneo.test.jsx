@@ -1038,7 +1038,7 @@ describe('Modo Torneo - Pruebas de integración', { timeout: 15000 }, () => {
     expect(btnV1_14).toHaveAttribute('aria-pressed', 'true');
     expect(btnV1_16).toHaveAttribute('aria-pressed', 'true');
 
-    const btnCanchaV2 = screen.getByRole('button', { name: 'Cancha Voley Playa 2' });
+    const btnCanchaV2 = screen.getByRole('button', { name: 'Cancha Vóley playa 2' });
     fireEvent.click(btnCanchaV2);
 
     const btnV2_16 = screen.getByRole('button', {
@@ -1152,8 +1152,8 @@ describe('Modo Torneo - Pruebas de integración', { timeout: 15000 }, () => {
         dias={['2026-11-10']}
         horasBase={['14:00', '15:00']}
         canchas={[
-          { id: 'voley-1', nombre: 'Cancha Voley Playa 1' },
-          { id: 'voley-2', nombre: 'Cancha Voley Playa 2' },
+          { id: 'voley-1', nombre: 'Cancha Vóley playa 1' },
+          { id: 'voley-2', nombre: 'Cancha Vóley playa 2' },
         ]}
         canchaIds={['voley-1', 'voley-2']}
         duracionPartido={20}
