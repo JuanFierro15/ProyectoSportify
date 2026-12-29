@@ -5,7 +5,10 @@ import {
   calcularPrecioJornadas,
   finDeFranja,
   formatoPrecioCorto,
+  precioDesde,
+  textoPrecioDesde,
 } from './precios';
+import semilla from '../data/canchas.json';
 
 describe('formatoPrecioCorto', () => {
   test('formatea valores a pesos colombianos sin espacios', () => {
@@ -481,5 +484,38 @@ describe('finDeFranja', () => {
   test('suma una hora', () => {
     expect(finDeFranja('20:00')).toBe('21:00');
     expect(finDeFranja('08:00')).toBe('09:00');
+  });
+});
+
+describe('precio desde por deporte', () => {
+  const lista = [
+    { deporte: 'futbol', precioHora: 150000 },
+    { deporte: 'futbol', precioHora: 100000 },
+    { deporte: 'padel', precioHora: 65000 },
+    { deporte: 'padel', precioHora: 65000 },
+  ];
+
+  test.each([
+    ['voley-playa', '$45.000 la hora'],
+    ['padel', '$65.000 la hora'],
+    ['futbol', 'desde $100.000 la hora'],
+  ])('con la semilla real, %s muestra "%s"', (slug, texto) => {
+    expect(textoPrecioDesde(semilla.canchas, slug)).toBe(texto);
+  });
+
+  test('toma el precio más bajo del deporte e indica si varía', () => {
+    expect(precioDesde(lista, 'futbol')).toEqual({ precio: 100000, varia: true });
+    expect(precioDesde(lista, 'padel')).toEqual({ precio: 65000, varia: false });
+  });
+
+  test.each([
+    ['un deporte sin canchas', lista],
+    ['un arreglo vacío', []],
+    ['undefined', undefined],
+    ['null', null],
+    ['un objeto', {}],
+  ])('con %s no hay precio ni texto', (_caso, canchas) => {
+    expect(precioDesde(canchas, 'voley-playa')).toBeNull();
+    expect(textoPrecioDesde(canchas, 'voley-playa')).toBe('');
   });
 });

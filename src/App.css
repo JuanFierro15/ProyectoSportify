@@ -42,6 +42,15 @@
   --reserva-sobre-acento: #0d0d0d;
   --reserva-linea: #3a3a3a;
   --reserva-reservada: #808080;
+
+  /* Tokens de la portada */
+  --portada-tinta: #0e1216;
+  --portada-papel: #ffffff;
+  --portada-marca: #f16c13;
+  --portada-marca-activa: #ff8534;
+  --portada-sobre-marca: #1b0c02;
+  --fuente-cartel: 'Sofia Sans Extra Condensed', 'Arial Narrow', Arial, sans-serif;
+  --fuente-portada: 'Sofia Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 .App {
