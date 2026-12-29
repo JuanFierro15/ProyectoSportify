@@ -20,7 +20,7 @@ Estado: **en revisión** (28-12-2026). Issue #106, rama `feat/portada-nueva`. Fa
 
 ## Comprobado con todo junto
 
-- 672 pruebas en 46 archivos, lint sin avisos y build, antes de unir la limpieza; después, las pruebas de lo que esta tocó. La suite completa sobre el último commit se anota al cerrar.
+- 670 pruebas en 46 archivos, lint sin avisos y build, sobre la unión completa.
 - Recorrido en el navegador (`revision/recorrido.js`), sin errores de consola:
   - 320, 390, 768, 1024, 1440 y 1920 px y horizontal de 844×390: nada ensancha la página.
   - El video corre solo y en bucle; elegir un deporte salta a su escena y se queda; la pausa se respeta al salir y volver a la portada.
