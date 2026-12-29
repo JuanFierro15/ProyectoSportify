@@ -1,22 +1,14 @@
 /* Página de reserva (`/reservar/<deporte>`), con el lenguaje de la portada.
 
-   Tema por deporte: `--accent`, `--accent-soft`, `--accent-contrast` y
-   `--accent-text` se definen inline en `.vista-canchas` (VistaCanchas.jsx),
+   Tema por deporte: `--accent`, `--accent-contrast` y `--accent-text` se
+   definen inline en `.vista-canchas` (VistaCanchas.jsx),
    calculadas a partir de `colorCampo` de `src/data/deportes.js` — única fuente
-   de verdad de color. Registradas con @property para que los navegadores que lo soportan
-   animen la transición de color entre deportes; donde no, el cambio es
-   instantáneo (degradación segura, sin romper nada). */
+   de verdad de color. */
 
 @property --accent {
   syntax: '<color>';
   inherits: true;
   initial-value: #1779ba;
-}
-
-@property --accent-soft {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #eef3f8;
 }
 
 @property --accent-contrast {
@@ -54,7 +46,7 @@
   padding-left: 1.25rem;
 }
 
-/* Encabezado: campo del color del deporte y la foto, sin velo */
+/* Encabezado: campo del color del deporte y la foto */
 .vista-canchas__encabezado {
   position: relative;
   background: var(--accent);

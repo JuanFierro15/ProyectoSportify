@@ -23,12 +23,6 @@
   color: var(--reserva-texto);
 }
 
-.seccion-llaves__subtitulo {
-  margin: 0;
-  font-size: 1rem;
-  color: var(--reserva-texto-2);
-}
-
 /* En móvil (< 64em): evita que la sección de llaves supere el ancho del contenedor */
 @media screen and (max-width: 63.9375em) {
   .seccion-llaves {

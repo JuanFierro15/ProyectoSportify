@@ -1,100 +1,16 @@
 /* ==========================================================================
    Modo Torneo - Estilos de Componentes Visuales
-   AlertaTiempo, AsignacionManual y Bracket
+   AsignacionManual y Bracket (AlertaTiempo va en FormularioReserva.css)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. AlertaTiempo (FR-006)
+   1. AsignacionManual (FR-004)
    -------------------------------------------------------------------------- */
-.alerta-tiempo {
-  margin-bottom: 1.25rem;
-  border-radius: var(--reserva-radio);
-  border: 1px solid var(--reserva-aviso);
-  background-color: color-mix(in srgb, var(--reserva-aviso) 8%, var(--reserva-seccion));
-  color: var(--reserva-aviso);
-  padding: 1rem 1.25rem;
-}
-
-.alerta-tiempo__header {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.4rem;
-}
-
-.alerta-tiempo__icono {
-  flex-shrink: 0;
-  color: var(--reserva-aviso);
-}
-
-.alerta-tiempo__titulo {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--reserva-aviso);
-  line-height: 1.35;
-}
-
-.alerta-tiempo__detalle {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  color: var(--reserva-aviso);
-  line-height: 1.45;
-}
-
-.alerta-tiempo__sugerencias {
-  margin: 0.5rem 0 0 1.25rem;
-  padding: 0;
-  font-size: 1rem;
-  color: var(--reserva-aviso);
-  list-style-type: disc;
-}
-
-.alerta-tiempo__sugerencias li {
-  margin-bottom: 0.25rem;
-}
-
-/* --------------------------------------------------------------------------
-   2. AsignacionManual (FR-004)
-   -------------------------------------------------------------------------- */
-.asignacion-manual {
-  margin-bottom: 1.25rem;
-}
-
-.asignacion-manual__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.85rem;
-}
-
-.asignacion-manual__tarjeta {
-  background: var(--reserva-control);
-  border: 1px solid var(--reserva-linea);
-  border-radius: var(--reserva-radio);
-  padding: 0.75rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
 .asignacion-manual__tarjeta-titulo {
-  font-weight: 700;
-  font-size: 1rem;
-  color: var(--reserva-texto-tenue);
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.asignacion-manual__partido {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
 .asignacion-manual__select {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0.45rem 0.6rem;
   font-size: 0.85rem;
   height: auto;
   border-radius: var(--reserva-radio);
@@ -118,21 +34,8 @@
   outline-offset: 2px;
 }
 
-.asignacion-manual__vs {
-  font-weight: 800;
-  font-size: 1rem;
-  color: var(--reserva-texto-tenue);
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.asignacion-manual__error {
-  margin-top: 0.6rem;
-  font-size: 1rem;
-}
-
 /* --------------------------------------------------------------------------
-   3. Bracket y Cronograma (C11, FR-005, FR-007)
+   2. Bracket y Cronograma (C11, FR-005, FR-007)
    -------------------------------------------------------------------------- */
 .bracket-torneo {
   background: transparent;
@@ -406,7 +309,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Variante Compacta (Confirmación y Torneos reservados)
+   3. Variante Compacta (Confirmación y Torneos reservados)
    -------------------------------------------------------------------------- */
 .bracket-torneo--compacto {
   padding: 0.5rem 0;
@@ -425,7 +328,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Accesibilidad y Preferencias de Movimiento
+   4. Accesibilidad y Preferencias de Movimiento
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .bracket-torneo__partido,

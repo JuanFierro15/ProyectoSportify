@@ -1,12 +1,7 @@
-/* Bloque 1: estilos mínimos de estructura.
-   El detalle visual se trabaja en bloques posteriores. */
+/* Tokens globales y estilos comunes: enlace de salto, avisos de conflicto y
+   superficie de tiquete. */
 
 :root {
-  /* Color base de la marca (ámbar): asistente sin deporte activo, enlace de
-     salto y avisos */
-  --color-marca: #f6a94b;
-  --color-marca-soft: color-mix(in srgb, var(--color-marca) 25%, white);
-  --color-marca-contraste: #141414;
   /* Aviso global de conflicto entre reservas */
   --aviso-fondo: var(--portada-tinta);
   --aviso-texto: var(--portada-papel);
@@ -27,9 +22,6 @@
      lenguaje de la portada. Lo que va sobre tinta usa `.tema-tiquete` */
   --reserva-fondo: #ffffff;
   --reserva-seccion: #ffffff;
-  --reserva-seccion-borde: transparent;
-  --reserva-elevada: var(--portada-tinta);
-  --reserva-elevada-borde: var(--portada-tinta);
   --reserva-control: #ffffff;
   --reserva-control-borde: var(--portada-tinta);
   --reserva-campo: #ffffff;
@@ -64,7 +56,6 @@
   --reserva-seccion: var(--portada-tinta);
   --reserva-control: var(--portada-tinta);
   --reserva-campo: var(--portada-tinta);
-  --reserva-elevada: var(--portada-tinta);
   --reserva-texto: #ffffff;
   --reserva-texto-2: #d5dade;
   --reserva-texto-tenue: #b4bcc3;

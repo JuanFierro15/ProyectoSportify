@@ -1,11 +1,10 @@
 /* Asistente Sportify, con el estilo de la portada: tinta, naranja y los tokens
-   `--reserva-*` claros de App.css (vive en un portal en body). --accent /
-   --accent-soft / --accent-contrast los usan el comprobante y sus llaves:
+   `--reserva-*` claros de App.css (vive en un portal en body). --accent y
+   --accent-contrast los usan el comprobante y sus llaves:
    estiloAcento en línea cuando hay deporte activo; si no, la marca de la
    portada. Capa: --z-chatbot, por encima del navbar y de la vista de canchas. */
 .chatbot {
   --accent: var(--portada-marca);
-  --accent-soft: color-mix(in srgb, var(--portada-marca) 25%, var(--portada-papel));
   --accent-contrast: var(--portada-sobre-marca);
   font-family: var(--fuente-portada);
 }
