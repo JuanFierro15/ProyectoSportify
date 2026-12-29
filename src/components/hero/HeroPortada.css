@@ -1,0 +1,217 @@
+/* Portada de la página de inicio. Base: celular y tablet (hasta 63.99875em);
+   el escritorio va en la media query `large` de Foundation. */
+
+.hero-portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  /* Alto mínimo: si el contenido no cabe (ventanas bajas), la portada crece. */
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
+  font-family: var(--fuente-portada);
+  text-align: center;
+}
+
+.hero-portada__video {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado sobre el video. Su punto más claro (37 %) deja el texto blanco a
+   4,7:1 incluso sobre la arena clara del vóley. */
+.hero-portada::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    color-mix(in srgb, var(--portada-tinta) 60%, transparent),
+    color-mix(in srgb, var(--portada-tinta) 37%, transparent) 35%,
+    color-mix(in srgb, var(--portada-tinta) 48%, transparent)
+  );
+}
+
+/* El relleno de arriba libra el menú fijo (64 px en celular, 84 px en `large`);
+   el de abajo deja el botón de reservar por encima del botón del chat. */
+.hero-portada__gancho {
+  align-self: end;
+  min-width: 0;
+  padding: 5rem 1.25rem 1.5rem;
+}
+
+.hero-portada__titulo {
+  margin: 0;
+  color: inherit;
+  font-family: var(--fuente-cartel);
+  font-size: min(30vw, 31vh);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.hero-portada__texto {
+  max-width: 30em;
+  margin: 1.625rem auto 1.875rem;
+  font-size: clamp(1.1875rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Con dos clases para ganarle a los colores de `a:hover` y `a:focus`. */
+.hero-portada .hero-portada__reservar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 3.875rem;
+  padding: 0 2.375rem;
+  border-radius: 4px;
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-size: 1.3125rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.hero-portada .hero-portada__reservar:hover {
+  background: var(--portada-marca-activa);
+}
+
+.hero-portada__reservar:focus-visible,
+.hero-portada__pausa:focus-visible {
+  outline: 3px solid var(--portada-papel);
+  outline-offset: 3px;
+}
+
+.hero-portada__pie {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* En su propia fila, encima de la barra: nunca tapa el gancho. */
+.hero-portada__pausa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0 0 0.75rem 1.25rem;
+  border: 2px solid var(--portada-papel);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--portada-tinta) 70%, transparent);
+  color: var(--portada-papel);
+  cursor: pointer;
+}
+
+.hero-portada__barra {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: color-mix(in srgb, var(--portada-tinta) 70%, transparent);
+}
+
+.hero-portada__deporte {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.875rem 0.75rem 1rem;
+  color: var(--portada-papel);
+  font-family: inherit;
+  text-align: left;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+.hero-portada__deporte + .hero-portada__deporte {
+  border-left: 1px solid color-mix(in srgb, var(--portada-papel) 18%, transparent);
+}
+
+.hero-portada__deporte::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: color-mix(
+    in srgb,
+    var(--campo) var(--peso-campo, 60%),
+    var(--portada-tinta)
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* El amarillo del vóley al 60 % deja el texto blanco en 4,25:1; al 57 % llega a
+   4,58:1. */
+.hero-portada__deporte--voley-playa {
+  --peso-campo: 57%;
+}
+
+.hero-portada__deporte--activo::before {
+  transform: scaleX(var(--progreso, 0));
+}
+
+.hero-portada__deporte:focus-visible {
+  outline: 3px solid var(--portada-papel);
+  outline-offset: -5px;
+}
+
+.hero-portada__nombre {
+  font-family: var(--fuente-cartel);
+  font-size: 1.4375rem;
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-portada__precio {
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+@media screen and (min-width: 64em) {
+  .hero-portada__gancho {
+    align-self: center;
+    padding: 6.875rem 1.25rem 0.5rem;
+  }
+
+  .hero-portada__titulo {
+    font-size: clamp(4.75rem, 15.5vw, min(15rem, 31vh));
+  }
+
+  .hero-portada__deporte {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.875rem;
+    padding: 1.375rem 1.75rem 1.5rem;
+  }
+
+  .hero-portada__nombre {
+    font-size: 2.25rem;
+  }
+
+  .hero-portada__precio {
+    font-size: 1.0625rem;
+  }
+}
