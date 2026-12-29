@@ -14,6 +14,10 @@ export const DEPORTES = [
   {
     slug: 'voley-playa',
     nombre: 'Voley Playa',
+    nombrePortada: 'Vóley playa',
+    colorCampo: '#f2b84b',
+    resumen:
+      'Tres canchas de arena con red reglamentaria y postes con protección.',
     colorAcento: '#f6a94b',
     eyebrow: 'Arena de nivel profesional',
     descripcion:
@@ -25,6 +29,10 @@ export const DEPORTES = [
   {
     slug: 'padel',
     nombre: 'Pádel',
+    nombrePortada: 'Pádel',
+    colorCampo: '#1557c7',
+    resumen:
+      'Tres pistas de cristal templado y césped azul, con rebote uniforme e iluminación LED.',
     colorAcento: '#3fa9f5',
     eyebrow: 'Pistas panorámicas de cristal',
     descripcion:
@@ -36,6 +44,10 @@ export const DEPORTES = [
   {
     slug: 'futbol',
     nombre: 'Fútbol',
+    nombrePortada: 'Fútbol',
+    colorCampo: '#1f7a45',
+    resumen:
+      'Una cancha de fútbol 11 y dos de fútbol 7, con césped sintético e iluminación para jugar de noche.',
     colorAcento: '#5bd67d',
     eyebrow: 'Césped sintético de alto impacto',
     descripcion:

@@ -72,6 +72,16 @@ export function estiloAcento(acento) {
   };
 }
 
+// Variables CSS del campo de un deporte en la portada: su color y el texto
+// legible encima. Mismo color de respaldo que `estiloAcento`.
+export function estiloCampo(color) {
+  const campo = color || '#1779ba';
+  return {
+    '--campo': campo,
+    '--campo-contraste': colorContraste(campo),
+  };
+}
+
 // No hay fotografía real de cada cancha todavía: en vez de enlazar imágenes
 // de stock ajenas al proyecto, se genera una textura local (degradado con el
 // acento del deporte) para el fondo de cada card del carrusel. El nombre real
