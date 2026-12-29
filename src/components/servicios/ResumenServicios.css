@@ -1,7 +1,6 @@
 /* Resumen de servicios de la portada. Base: celular (bajo `large`). */
 
 .resumen-servicios {
-  scroll-margin-top: 80px;
   background: var(--portada-papel);
   color: var(--portada-tinta);
   font-family: var(--fuente-portada);

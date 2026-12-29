@@ -1,7 +1,6 @@
 /* Sección de eventos de la portada: campo naranja con el mensaje a la izquierda
    y los tipos de evento a la derecha. */
 .evento-cta {
-  scroll-margin-top: 80px;
   padding: 4.5rem 0;
   /* La lista entra desde la derecha (x: 40): sin esto, mientras espera su
      animación la página tendría scroll horizontal. */

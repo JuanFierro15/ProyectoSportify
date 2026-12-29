@@ -1,7 +1,6 @@
 /* Sección de ubicación: panel con los datos y mapa hasta el borde. */
 
 .ubicacion {
-  scroll-margin-top: 80px;
   /* El mapa entra desde la derecha (x: 40): sin esto, mientras espera su
      animación la página tendría scroll horizontal. */
   overflow: hidden;
