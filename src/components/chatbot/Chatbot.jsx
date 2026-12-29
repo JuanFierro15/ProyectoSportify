@@ -73,7 +73,7 @@ function Chatbot() {
   abiertoRef.current = abierto;
 
   const deporte = slug ? deportePorSlug(slug) : null;
-  const acento = deporte?.colorAcento;
+  const acento = deporte?.colorCampo;
 
   const abrir = useCallback(() => {
     setMontado(true);

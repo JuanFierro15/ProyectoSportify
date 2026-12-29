@@ -10,8 +10,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
-  background: var(--reserva-seccion, #161616);
-  border-top: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border-top: var(--reserva-separador);
 }
 
 /* Espacio al final de la página para que la barra no tape el pie */
@@ -35,19 +35,19 @@ body.con-barra-confirmar {
 
 .barra-confirmar__total {
   font-size: 1.25rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .barra-confirmar__horas {
   font-size: 0.85rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
 }
 
 .barra-confirmar__motivo {
   margin: 0.15rem 0 0;
   font-size: 0.75rem;
   line-height: 1.3;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .barra-confirmar .barra-confirmar__boton,
@@ -57,13 +57,13 @@ body.con-barra-confirmar {
   min-height: 44px;
   margin: 0;
   border-radius: 10px;
-  background: var(--accent, #5bd67d);
-  color: var(--reserva-sobre-acento, #0d0d0d);
+  background: var(--accent);
+  color: var(--accent-contrast);
   font-size: 1rem;
   font-weight: 700;
 }
 
 .barra-confirmar .barra-confirmar__boton:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
+  outline: 2px solid var(--reserva-texto);
   outline-offset: 2px;
 }

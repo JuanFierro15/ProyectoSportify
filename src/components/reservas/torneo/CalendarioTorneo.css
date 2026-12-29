@@ -1,4 +1,4 @@
-/* CalendarioTorneo — Programación por fases en pestañas (tema oscuro) */
+/* CalendarioTorneo — Programación por fases en pestañas */
 
 .calendario-torneo {
   display: flex;
@@ -14,8 +14,8 @@
 }
 
 .calendario-torneo__tarjeta {
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 16px;
   min-width: 0;
   max-width: 100%;
@@ -39,10 +39,10 @@
   scrollbar-width: none;
   background: color-mix(
     in srgb,
-    var(--reserva-control, #1f1f1f) 55%,
-    var(--reserva-seccion, #161616)
+    var(--reserva-control) 55%,
+    var(--reserva-seccion)
   );
-  border-bottom: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  border-bottom: 1px solid var(--reserva-linea);
 }
 
 .calendario-torneo__pestanas::-webkit-scrollbar {
@@ -60,7 +60,7 @@
   border: none;
   border-radius: 10px 10px 0 0;
   background: transparent;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
   font: inherit;
   text-align: left;
   display: flex;
@@ -73,8 +73,8 @@
 }
 
 .calendario-torneo__pestana:hover {
-  color: var(--reserva-texto, #f2f2f2);
-  background: color-mix(in srgb, var(--accent, #5bd67d) 8%, transparent);
+  color: var(--reserva-texto);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .calendario-torneo__pestana:focus:not(:focus-visible) {
@@ -82,14 +82,14 @@
 }
 
 .calendario-torneo__pestana:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: -2px;
 }
 
 .calendario-torneo__pestana--activa,
 .calendario-torneo__pestana[aria-selected='true'] {
-  color: var(--reserva-texto, #f2f2f2);
-  background: var(--reserva-seccion, #161616);
+  color: var(--reserva-texto);
+  background: var(--reserva-seccion);
 }
 
 .calendario-torneo__pestana--activa::after,
@@ -97,7 +97,7 @@
   content: '';
   position: absolute;
   inset: auto 0 0;
-  border-bottom: 3px solid var(--accent, #5bd67d);
+  border-bottom: 3px solid var(--reserva-texto);
 }
 
 .calendario-torneo__pestana-cabecera {
@@ -116,29 +116,29 @@
 .calendario-torneo__pestana-estado {
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   line-height: 1.25;
   white-space: nowrap;
 }
 
 .calendario-torneo__pestana--activa .calendario-torneo__pestana-estado {
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
 }
 
 .calendario-torneo__pestana-icono {
-  color: #fca5a5;
+  color: var(--reserva-error);
   flex-shrink: 0;
 }
 
 .calendario-torneo__pestana--alerta .calendario-torneo__pestana-estado,
 .calendario-torneo__pestana--activa.calendario-torneo__pestana--alerta .calendario-torneo__pestana-estado {
-  color: #fca5a5;
+  color: var(--reserva-error);
 }
 
 .calendario-torneo__pestana-aviso {
   font-size: 0.74rem;
   font-weight: 600;
-  color: #fca5a5;
+  color: var(--reserva-error);
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -172,13 +172,13 @@
   align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  border-bottom: 1px solid var(--reserva-seccion-borde);
 }
 
 .calendario-torneo__titulo {
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   margin: 0;
   display: flex;
   align-items: center;
@@ -199,9 +199,9 @@
   font-weight: 600;
   padding: 0.25rem 0.65rem;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--accent, #5bd67d) 14%, var(--reserva-control, #1f1f1f));
-  border: 1px solid color-mix(in srgb, var(--accent, #5bd67d) 30%, transparent);
-  color: var(--accent, #5bd67d);
+  background: color-mix(in srgb, var(--accent) 14%, var(--reserva-control));
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--accent-text);
   line-height: 1.3;
 }
 
@@ -217,7 +217,7 @@
   display: block;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   overflow-wrap: anywhere;
@@ -237,11 +237,11 @@
   gap: 0.5rem;
   padding: 0.85rem;
   border-radius: 12px;
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  border: 1px solid var(--reserva-linea);
   background: color-mix(
     in srgb,
-    var(--reserva-control, #1f1f1f) 45%,
-    var(--reserva-seccion, #161616)
+    var(--reserva-control) 45%,
+    var(--reserva-seccion)
   );
   min-width: 0;
   max-width: 100%;
@@ -259,13 +259,13 @@
 .calendario-torneo__cancha-nombre {
   font-size: 0.88rem;
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .calendario-torneo__cancha-resumen {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
   overflow-wrap: anywhere;
 }
 
@@ -284,9 +284,9 @@
   font-size: 0.88rem;
   padding: 0.75rem 1rem;
   font-weight: 500;
-  background: color-mix(in srgb, #ef4444 14%, var(--reserva-seccion, #161616));
-  border: 1px solid #ef4444;
-  color: #fca5a5;
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-seccion));
+  border: 1px solid var(--reserva-error);
+  color: var(--reserva-error);
 }
 
 .calendario-torneo__alerta-extra {
@@ -295,9 +295,9 @@
   border-radius: 10px;
   font-size: 0.88rem;
   padding: 0.85rem 1rem;
-  background: color-mix(in srgb, #eab308 14%, var(--reserva-seccion, #161616));
-  border: 1px solid #eab308;
-  color: #fde68a;
+  background: color-mix(in srgb, var(--reserva-aviso) 8%, var(--reserva-seccion));
+  border: 1px solid var(--reserva-aviso);
+  color: var(--reserva-aviso);
 }
 
 .calendario-torneo__alerta-extra-mensaje {
@@ -314,14 +314,14 @@
   gap: 0.35rem 1.25rem;
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .calendario-torneo__pie-panel {
   display: flex;
   justify-content: flex-end;
   padding-top: 0.85rem;
-  border-top: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  border-top: 1px solid var(--reserva-seccion-borde);
 }
 
 .calendario-torneo__siguiente-fase.button,
@@ -335,10 +335,10 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 10px;
-  border: 1px solid var(--accent, #5bd67d);
+  border-radius: var(--reserva-radio);
+  border: 2px solid var(--reserva-control-borde);
   background: transparent;
-  color: var(--accent, #5bd67d);
+  color: var(--reserva-texto);
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
@@ -349,9 +349,9 @@
 .calendario-torneo__siguiente-fase.button.hollow:hover,
 .vista-canchas .calendario-torneo__siguiente-fase.button:hover,
 .vista-canchas .calendario-torneo__siguiente-fase.button.hollow:hover {
-  background: color-mix(in srgb, var(--accent, #5bd67d) 15%, transparent);
-  color: var(--reserva-texto, #f2f2f2);
-  border-color: var(--accent, #5bd67d);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--reserva-texto);
+  border-color: var(--reserva-control-borde);
 }
 
 .calendario-torneo__siguiente-fase.button:focus:not(:focus-visible),
@@ -361,7 +361,7 @@
 
 .calendario-torneo__siguiente-fase.button:focus-visible,
 .vista-canchas .calendario-torneo__siguiente-fase.button:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 

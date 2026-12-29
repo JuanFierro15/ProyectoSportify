@@ -57,7 +57,7 @@ export function colorContraste(hex) {
 
 // Objeto de estilo en línea con las variables CSS del tema de acento
 // (--accent, --accent-soft, --accent-contrast, --accent-text) a partir del
-// colorAcento de un deporte. Única función que arma este objeto: tanto
+// colorCampo de un deporte. Única función que arma este objeto: tanto
 // `.vista-canchas` como el visor en grande la usan para que ambos calculen el
 // mismo tema sin duplicar la fórmula (el visor no depende de heredarlas de
 // `.vista-canchas`, ya que vive en el "top layer" del navegador al abrirse con

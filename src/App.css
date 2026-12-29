@@ -2,8 +2,6 @@
    El detalle visual se trabaja en bloques posteriores. */
 
 :root {
-  /* Fondo oscuro de la página de reserva (lo toma `--reserva-fondo`) */
-  --eventos-fondo: #0d0d0d;
   /* Color base de la marca (ámbar): asistente sin deporte activo, enlace de
      salto y avisos */
   --color-marca: #f6a94b;
@@ -25,22 +23,30 @@
   /* Barra inferior del asistente de torneo en móvil (debajo del navbar y del chat) */
   --z-barra-asistente: 900;
 
-  /* Tokens de la página de reserva y confirmación (etapa 9) */
-  --reserva-fondo: var(--eventos-fondo);
-  --reserva-seccion: #161616;
-  --reserva-seccion-borde: #2a2a2a;
-  --reserva-elevada: #1a1a1a;
-  --reserva-elevada-borde: #333333;
-  --reserva-control: #1f1f1f;
-  --reserva-control-borde: #4a4a4a;
-  --reserva-campo: #0f0f0f;
-  --reserva-campo-borde: #444444;
-  --reserva-texto: #f2f2f2;
-  --reserva-texto-2: #c4c4c4;
-  --reserva-texto-tenue: #a8a8a8;
-  --reserva-sobre-acento: #0d0d0d;
-  --reserva-linea: #3a3a3a;
-  --reserva-reservada: #808080;
+  /* Tokens de la página de reserva y confirmación: superficies claras con el
+     lenguaje de la portada. Lo que va sobre tinta usa `.tema-tiquete` */
+  --reserva-fondo: #ffffff;
+  --reserva-seccion: #ffffff;
+  --reserva-seccion-borde: transparent;
+  --reserva-elevada: var(--portada-tinta);
+  --reserva-elevada-borde: var(--portada-tinta);
+  --reserva-control: #ffffff;
+  --reserva-control-borde: var(--portada-tinta);
+  --reserva-campo: #ffffff;
+  --reserva-campo-borde: var(--portada-tinta);
+  --reserva-texto: var(--portada-tinta);
+  --reserva-texto-2: #3a434b;
+  --reserva-texto-tenue: #56606a;
+  --reserva-linea: #a9b1b8;
+  --reserva-reservada: #6b747c;
+  /* Fondos apagados */
+  --reserva-suave: #eef0f2;
+  --reserva-separador: 3px solid var(--portada-tinta);
+  --reserva-radio: 4px;
+  /* Para `font` en los títulos de sección, con mayúsculas por CSS */
+  --reserva-titulo: 900 clamp(2.125rem, 5vw, 2.625rem) / 1 var(--fuente-cartel);
+  --reserva-error: #b3261e;
+  --reserva-aviso: #7a4a00;
 
   /* Tokens de la portada */
   --portada-tinta: #0e1216;
@@ -50,6 +56,30 @@
   --portada-sobre-marca: #1b0c02;
   --fuente-cartel: 'Sofia Sans Extra Condensed', 'Arial Narrow', Arial, sans-serif;
   --fuente-portada: 'Sofia Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Superficie oscura de tiquete: los mismos tokens, para fondo tinta */
+.tema-tiquete {
+  --reserva-fondo: var(--portada-tinta);
+  --reserva-seccion: var(--portada-tinta);
+  --reserva-control: var(--portada-tinta);
+  --reserva-campo: var(--portada-tinta);
+  --reserva-elevada: var(--portada-tinta);
+  --reserva-texto: #ffffff;
+  --reserva-texto-2: #d5dade;
+  --reserva-texto-tenue: #b4bcc3;
+  --reserva-linea: #4d565e;
+  --reserva-control-borde: #ffffff;
+  --reserva-campo-borde: #ffffff;
+  --reserva-reservada: #8d969e;
+  --reserva-suave: #1c2329;
+  --reserva-separador: 3px solid #ffffff;
+  --reserva-error: #ff9d94;
+  --reserva-aviso: #ffd28a;
+  /* Agua y descuentos */
+  --tiquete-destacado: #ffb27d;
+  background: var(--portada-tinta);
+  color: var(--reserva-texto);
 }
 
 .App {

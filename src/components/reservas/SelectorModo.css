@@ -1,14 +1,8 @@
-/* Control segmentado para el selector de modo de reserva (Cancha, Torneo, Cumpleaños) */
+/* Selector de modo de reserva (Cancha, Torneo, Cumpleaños): tres segmentos
+   unidos sobre el campo del encabezado, en su color de contraste. */
 .selector-modo {
   display: inline-flex;
-  flex-wrap: wrap;
-  gap: 4px;
   align-self: flex-start;
-  padding: 4px;
-  background: rgba(20, 20, 20, 0.85);
-  border: 1px solid #333333;
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
 }
 
 .selector-modo__boton {
@@ -16,19 +10,29 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  height: 44px;
+  height: 52px;
   padding: 0 18px;
-  border: none;
-  border-radius: 9px;
+  border: 2px solid var(--accent-contrast);
   background: transparent;
-  color: #e6e6e6;
+  color: var(--accent-contrast);
   font-family: inherit;
-  font-size: 0.9375rem; /* 15px */
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   white-space: nowrap;
+}
+
+.selector-modo__boton + .selector-modo__boton {
+  margin-left: -2px;
+}
+
+.selector-modo__boton:first-child {
+  border-radius: var(--reserva-radio) 0 0 var(--reserva-radio);
+}
+
+.selector-modo__boton:last-child {
+  border-radius: 0 var(--reserva-radio) var(--reserva-radio) 0;
 }
 
 .selector-modo__icono {
@@ -36,24 +40,46 @@
 }
 
 .selector-modo__boton:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
+  text-decoration: underline;
 }
 
 .selector-modo__boton:focus:not(:focus-visible) {
   outline: none;
 }
 
+/* `relative` para que el contorno no quede bajo el segmento vecino */
 .selector-modo__boton:focus-visible {
-  outline: 2px solid #f2f2f2;
+  position: relative;
+  outline: 2px solid var(--accent-contrast);
   outline-offset: 2px;
 }
 
-.selector-modo__boton--activo,
-.selector-modo__boton--activo:hover {
-  background: #f2f2f2;
-  color: #0d0d0d;
-  font-weight: 700;
+/* El activo va invertido */
+.selector-modo__boton--activo {
+  background: var(--accent-contrast);
+  color: var(--accent);
+}
+
+/* Celular: todo el ancho en una fila */
+@media screen and (max-width: 63.99875em) {
+  .selector-modo {
+    display: flex;
+  }
+
+  .selector-modo__boton {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    padding: 0 6px;
+    font-size: 1rem;
+  }
+}
+
+/* Sin los iconos decorativos, "Cumpleaños" cabe desde 320 px */
+@media screen and (max-width: 22.4375em) {
+  .selector-modo__icono {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

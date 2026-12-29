@@ -9,6 +9,8 @@ import {
 import { VistaCanchasProvider } from '../../context/VistaCanchasContext';
 import AvisoConflictoReserva from '../shared/AvisoConflictoReserva';
 import VistaCanchas from './VistaCanchas';
+import Chatbot from '../chatbot/Chatbot';
+import { DEPORTES } from '../../data/deportes';
 
 vi.mock('../../data/canchas.json', async (importOriginal) => {
   const actual = await importOriginal();
@@ -1123,5 +1125,45 @@ describe('VistaCanchas — encabezados y subtítulo (#98)', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Elegir otro horario' }));
     expect(subtitulo()).toBeInTheDocument();
     vi.restoreAllMocks();
+  });
+});
+
+describe('VistaCanchas — un solo color por deporte (#108)', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  afterEach(() => {
+    window.history.pushState({}, '', '/');
+  });
+
+  const acentoDe = (elemento) => elemento.style.getPropertyValue('--accent');
+
+  it('la página, las pestañas, la tarjeta, las canchas elegidas, el visor y el chat usan colorCampo', () => {
+    window.history.pushState({}, '', '/reservar/futbol?modo=cumpleanos');
+    const { container } = render(
+      <ReservasProvider>
+        <VistaCanchasProvider>
+          <VistaCanchas />
+          <Chatbot />
+        </VistaCanchasProvider>
+      </ReservasProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Elegir todas de Fútbol' }));
+    const chips = container.querySelectorAll('.canchas-elegidas__chip');
+    expect(chips).toHaveLength(3);
+
+    [
+      container.querySelector('main'),
+      container.querySelector('dialog'),
+      container.querySelector('.tarjeta-cancha'),
+      ...chips,
+      document.querySelector('.chatbot'),
+    ].forEach((elemento) => expect(acentoDe(elemento)).toBe('#1f7a45'));
+
+    DEPORTES.forEach((d) => {
+      const pestana = screen.getByRole('tab', { name: d.nombre });
+      expect(pestana.parentElement.style.getPropertyValue('--acento')).toBe(d.colorCampo);
+    });
   });
 });

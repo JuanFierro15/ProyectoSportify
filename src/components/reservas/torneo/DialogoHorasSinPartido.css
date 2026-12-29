@@ -9,10 +9,10 @@
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   padding: 0;
-  border-radius: 16px;
-  border: 1px solid var(--reserva-elevada-borde, #333333);
-  background: var(--reserva-elevada, #181818);
-  color: var(--reserva-texto, #f2f2f2);
+  border-radius: var(--reserva-radio);
+  border: 1px solid var(--reserva-elevada-borde);
+  background: var(--reserva-seccion);
+  color: var(--reserva-texto);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
@@ -41,8 +41,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 999px;
-  background: color-mix(in srgb, #eab308 16%, var(--reserva-control, #1f1f1f));
-  color: #fde047;
+  background: color-mix(in srgb, var(--reserva-aviso) 12%, var(--reserva-control));
+  color: var(--reserva-aviso);
   flex-shrink: 0;
 }
 
@@ -51,7 +51,7 @@
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .dialogo-horas-sin-partido__detalle,
@@ -59,7 +59,7 @@
   margin: 0;
   font-size: 0.94rem;
   line-height: 1.5;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .dialogo-horas-sin-partido__lista {
@@ -70,11 +70,11 @@
   gap: 0.45rem;
   font-size: 0.92rem;
   line-height: 1.45;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 .dialogo-horas-sin-partido__pregunta {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   font-weight: 600;
 }
 
@@ -91,15 +91,16 @@
   border-radius: 999px;
   padding: 0.65rem 1.25rem;
   font-weight: 700;
-  background: var(--accent, #5bd67d);
-  color: var(--accent-contrast, #111111);
-  border: 1px solid var(--accent, #5bd67d);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent);
 }
 
 .dialogo-horas-sin-partido__btn-revisar.button:hover,
 .dialogo-horas-sin-partido__btn-revisar.button:focus-visible {
-  background: color-mix(in srgb, var(--accent, #5bd67d) 88%, #ffffff);
-  color: var(--accent-contrast, #111111);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  text-decoration: underline;
 }
 
 .dialogo-horas-sin-partido__btn-reservar.button.hollow {
@@ -107,16 +108,16 @@
   border-radius: 999px;
   padding: 0.65rem 1.25rem;
   font-weight: 600;
-  background: var(--reserva-control, #1f1f1f);
-  color: var(--reserva-texto, #f2f2f2);
-  border: 1px solid var(--reserva-elevada-borde, #333333);
+  background: var(--reserva-control);
+  color: var(--reserva-texto);
+  border: 1px solid var(--reserva-elevada-borde);
 }
 
 .dialogo-horas-sin-partido__btn-reservar.button.hollow:hover,
 .dialogo-horas-sin-partido__btn-reservar.button.hollow:focus-visible {
-  border-color: var(--accent, #5bd67d);
-  color: var(--reserva-texto, #f2f2f2);
-  background: var(--reserva-elevada, #181818);
+  border-color: var(--reserva-control-borde);
+  color: var(--reserva-texto);
+  background: var(--reserva-suave);
 }
 
 @media screen and (max-width: 39.9375em) {

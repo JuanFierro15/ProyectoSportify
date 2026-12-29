@@ -19,7 +19,7 @@ describe('lógica de cancelación de reservas', () => {
     codigo: 'SPF-ABCDEF',
     tipo: 'individual',
     canchaId: 'voley-1',
-    canchaNombre: 'Cancha Voley Playa 1',
+    canchaNombre: 'Cancha Vóley playa 1',
     fecha: '2026-10-13',
     hora: '09:00',
     horas: ['09:00', '10:00'],

@@ -7,11 +7,93 @@
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  background: var(--reserva-elevada, #1a1a1a) !important;
-  border: 1px solid var(--reserva-elevada-borde, #333333) !important;
-  border-radius: 18px !important;
-  color: var(--reserva-texto, #f2f2f2) !important;
-  box-shadow: 0 18px 48px -20px rgba(0, 0, 0, 0.75) !important;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-elevada-borde);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto);
+}
+
+.vista-canchas__confirmacion--torneo {
+  max-width: 880px;
+}
+
+/* La reserva no pudo completarse */
+.vista-canchas__confirmacion.vista-canchas__descartada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 2rem 1.5rem;
+}
+
+.vista-canchas__descartada-icono {
+  color: var(--color-marca);
+  flex-shrink: 0;
+}
+
+.vista-canchas__descartada-titulo {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--reserva-texto);
+}
+
+.vista-canchas__descartada-titulo:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.vista-canchas__descartada-titulo:focus-visible {
+  outline: 2px solid var(--reserva-texto);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.vista-canchas__descartada-texto {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--reserva-texto-2);
+}
+
+.vista-canchas__descartada-acciones {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+.vista-canchas__descartada .vista-canchas__descartada-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: var(--reserva-radio);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.vista-canchas__descartada .vista-canchas__descartada-boton:hover,
+.vista-canchas__descartada .vista-canchas__descartada-boton:focus {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  text-decoration: underline;
+}
+
+.vista-canchas__descartada .vista-canchas__descartada-boton:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
 }
 
 .confirmacion-reserva {
@@ -22,12 +104,12 @@
   align-items: center;
   text-align: center;
   padding: 0.5rem 0.25rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   box-sizing: border-box;
 }
 
 .confirmacion-reserva__icono {
-  color: var(--accent, #5bd67d);
+  color: var(--reserva-texto);
   margin-bottom: 0.5rem;
   flex-shrink: 0;
 }
@@ -36,7 +118,7 @@
   margin: 0 0 0.75rem;
   font-size: 1.65rem;
   font-weight: 800;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   letter-spacing: -0.02em;
 }
 
@@ -45,7 +127,7 @@
 }
 
 .confirmacion-reserva__titulo:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
+  outline: 2px solid var(--reserva-texto);
   outline-offset: 4px;
   border-radius: 6px;
 }
@@ -63,7 +145,7 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   font-weight: 700;
 }
 
@@ -81,41 +163,41 @@
   font-size: 1.85rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
-.confirmacion-reserva__boton-copiar {
-  margin: 0 !important;
+/* Dos clases y `.button` para ganar a Foundation también dentro del chat */
+.confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar {
+  margin: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  padding: 0 1rem !important;
-  border-radius: 10px;
-  border: 1px solid var(--reserva-control-borde, #4a4a4a) !important;
-  background: var(--reserva-control, #1f1f1f) !important;
-  color: var(--reserva-texto, #f2f2f2) !important;
-  font-size: 0.85rem;
+  padding: 0 1rem;
+  border-radius: var(--reserva-radio);
+  border: 2px solid var(--reserva-control-borde);
+  background: var(--reserva-control);
+  color: var(--reserva-texto);
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease;
 }
 
-.confirmacion-reserva__boton-copiar:hover {
-  background: #2a2a2a !important;
-  border-color: #666666 !important;
-  color: #ffffff !important;
+.confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar:hover,
+.confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar:focus {
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__boton-copiar:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
+  outline: 2px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
 .confirmacion-reserva__boton-copiar--copiado {
-  border-color: var(--accent, #5bd67d) !important;
-  color: var(--accent, #5bd67d) !important;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 /* El QR se queda sobre fondo blanco con margen blanco alrededor */
@@ -137,7 +219,7 @@
 .confirmacion-reserva__aviso {
   margin: 0.25rem 0 1.25rem;
   font-size: 0.88rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   max-width: 22rem;
   line-height: 1.45;
 }
@@ -149,13 +231,13 @@
   gap: 0.5rem;
   margin-bottom: 1.25rem;
   padding: 1rem 1.25rem;
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 14px;
   width: 100%;
   max-width: 26rem;
   font-size: 0.9rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
   box-sizing: border-box;
   text-align: left;
 }
@@ -165,22 +247,22 @@
 }
 
 .confirmacion-reserva__meta {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   font-size: 0.85rem;
 }
 
 .confirmacion-reserva__canchas {
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__invitados {
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
 }
 
 .confirmacion-reserva__invitados strong {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 /* Modo Torneo en confirmación */
@@ -190,22 +272,22 @@
   gap: 0.35rem;
   padding: 0.6rem 0;
   margin: 0.3rem 0;
-  border-top: 1px dashed var(--reserva-linea, #3a3a3a);
-  border-bottom: 1px dashed var(--reserva-linea, #3a3a3a);
+  border-top: 1px dashed var(--reserva-linea);
+  border-bottom: 1px dashed var(--reserva-linea);
   font-size: 0.88rem;
 }
 
 .confirmacion-reserva__torneo-equipos {
   font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__torneo-tiempo {
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
 }
 
 .confirmacion-reserva__torneo-desempate {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   font-size: 0.82rem;
 }
 
@@ -220,7 +302,7 @@
 .confirmacion-reserva__torneo-jornadas-titulo {
   font-weight: 700;
   font-size: 0.85rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__torneo-jornadas-lista {
@@ -234,15 +316,15 @@
 
 .confirmacion-reserva__torneo-jornada-item {
   font-size: 0.82rem;
-  color: var(--reserva-texto-2, #c4c4c4);
-  background: var(--reserva-campo, #0f0f0f);
+  color: var(--reserva-texto-2);
+  background: var(--reserva-campo);
   padding: 0.45rem 0.75rem;
   border-radius: 8px;
-  border: 1px solid var(--reserva-control-borde, #333333);
+  border: 1px solid var(--reserva-control-borde);
 }
 
 .confirmacion-reserva__torneo-jornada-item strong {
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__bracket {
@@ -253,8 +335,8 @@
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   border-radius: 14px;
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
-  background: var(--reserva-seccion, #161616);
+  border: 1px solid var(--reserva-seccion-borde);
+  background: var(--reserva-seccion);
   padding: 0.85rem;
   box-sizing: border-box;
 }
@@ -262,25 +344,25 @@
 .confirmacion-reserva__total {
   margin-top: 0.25rem !important;
   padding-top: 0.5rem;
-  border-top: 1px dashed var(--reserva-linea, #3a3a3a);
+  border-top: 1px dashed var(--reserva-linea);
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   font-size: 0.95rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__total strong {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__agua {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--accent, #5bd67d);
+  color: var(--reserva-texto);
   font-weight: 600;
   font-size: 0.85rem;
 }
@@ -288,8 +370,8 @@
 .confirmacion-reserva__condiciones {
   width: 100%;
   max-width: 26rem;
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 14px;
   padding: 1rem 1.25rem;
   margin-bottom: 1.5rem;
@@ -301,7 +383,7 @@
   margin: 0 0 0.5rem;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -310,7 +392,7 @@
   margin: 0;
   padding-left: 1.2rem;
   font-size: 0.85rem;
-  color: var(--reserva-texto-2, #c4c4c4);
+  color: var(--reserva-texto-2);
   line-height: 1.5;
 }
 
@@ -339,38 +421,43 @@
   justify-content: center;
   gap: 0.45rem;
   min-height: 44px;
-  border-radius: 10px;
-  font-size: 0.95rem;
+  border-radius: var(--reserva-radio);
+  font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .confirmacion-reserva__acciones .button:focus-visible {
-  outline: 2px solid var(--reserva-texto, #f2f2f2);
+  outline: 2px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
-.confirmacion-reserva__boton-descargar {
-  padding: 0 1.25rem !important;
-  border: 1px solid var(--reserva-control-borde, #4a4a4a) !important;
-  background: transparent !important;
-  color: var(--reserva-texto, #f2f2f2) !important;
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-descargar {
+  padding: 0 1.25rem;
+  border: 2px solid var(--reserva-control-borde);
+  background: transparent;
+  color: var(--reserva-texto);
 }
 
-.confirmacion-reserva__boton-descargar:hover {
-  background: var(--reserva-control, #1f1f1f) !important;
-  border-color: #666666 !important;
-  color: #ffffff !important;
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-descargar:hover,
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-descargar:focus {
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
 }
 
-.confirmacion-reserva__boton-listo {
-  padding: 0 1.75rem !important;
-  border: 0 !important;
-  background: var(--accent, #5bd67d) !important;
-  color: var(--reserva-sobre-acento, #0d0d0d) !important;
+/* En la página de reserva manda la acción principal común (`.button.success`);
+   esto la viste dentro del chat */
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo {
+  padding: 0 1.75rem;
+  border: 0;
+  background: var(--accent);
+  color: var(--accent-contrast);
 }
 
-.confirmacion-reserva__boton-listo:hover {
-  opacity: 0.9;
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo:hover,
+.confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo:focus {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  text-decoration: underline;
 }

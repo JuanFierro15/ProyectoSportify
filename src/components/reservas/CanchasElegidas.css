@@ -1,6 +1,6 @@
 .canchas-elegidas {
-  background: var(--reserva-seccion, #161616);
-  border: 1px solid var(--reserva-seccion-borde, #2a2a2a);
+  background: var(--reserva-seccion);
+  border: 1px solid var(--reserva-seccion-borde);
   border-radius: 16px;
   padding: 1.25rem 1.5rem;
   margin-top: 0.75rem;
@@ -21,7 +21,7 @@
 .canchas-elegidas__titulo {
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   margin: 0;
 }
 
@@ -39,9 +39,9 @@
   min-height: 44px;
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--accent, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-control);
+  border: 1px solid var(--accent);
+  color: var(--reserva-texto);
   font-size: 0.88rem;
   font-weight: 600;
   box-sizing: border-box;
@@ -58,8 +58,8 @@
   margin-left: 0.15rem;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--reserva-texto, #f2f2f2);
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
   font-size: 1.05rem;
   line-height: 1;
   cursor: pointer;
@@ -73,7 +73,7 @@
 }
 
 .canchas-elegidas__quitar:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--reserva-linea);
 }
 
 .canchas-elegidas__quitar:focus:not(:focus-visible),
@@ -83,7 +83,7 @@
 
 .canchas-elegidas__quitar:focus-visible,
 .canchas-elegidas__todas:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -96,26 +96,25 @@
   background: none;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent, #5bd67d);
+  color: var(--accent-text);
   cursor: pointer;
   text-decoration: underline;
 }
 
 .canchas-elegidas__todas:hover:not(:disabled) {
-  color: color-mix(in srgb, var(--accent, #5bd67d) 80%, white);
+  color: color-mix(in srgb, var(--accent-text) 80%, var(--reserva-texto));
 }
 
 .canchas-elegidas__todas:disabled {
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
   text-decoration: none;
   cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .canchas-elegidas__nota {
   margin: 0;
   font-size: 0.88rem;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
 @media (prefers-reduced-motion: reduce) {

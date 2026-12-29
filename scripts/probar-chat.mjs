@@ -47,7 +47,7 @@ const amPm = (h) => {
 };
 const historialOferta = [
   { rol: 'usuario', texto: '¿Qué horarios tiene libres la cancha 1 de voley hoy?' },
-  { rol: 'bot', texto: 'La Cancha Voley Playa 1 tiene libre hoy de 9:00 a. m. a 10:00 a. m.' },
+  { rol: 'bot', texto: 'La Cancha Vóley playa 1 tiene libre hoy de 9:00 a. m. a 10:00 a. m.' },
 ];
 
 const casos = [
@@ -74,7 +74,7 @@ const casos = [
     id: 'reservalo-varias',
     historial: [
       historialOferta[0],
-      { rol: 'bot', texto: `La Cancha Voley Playa 1 tiene libres hoy estas franjas: ${libresVoley1Hoy.slice(0, 3).map(amPm).join(', ')}.` },
+      { rol: 'bot', texto: `La Cancha Vóley playa 1 tiene libres hoy estas franjas: ${libresVoley1Hoy.slice(0, 3).map(amPm).join(', ')}.` },
     ],
     mensaje: 'resérvalo',
     revisar: (r) =>
