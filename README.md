@@ -18,9 +18,9 @@ conversacional** que también reserva y cancela.
 ![Foundation](https://img.shields.io/badge/Foundation-6.8-1779BA)
 ![GSAP](https://img.shields.io/badge/GSAP-3.13-88CE02)
 ![Gemini](https://img.shields.io/badge/Gemini-function%20calling-8E75B2?logo=googlegemini&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-561%20en%20verde-2EA44F)
+![Tests](https://img.shields.io/badge/tests-Vitest-2EA44F)
 
-![Hero de voley playa con el video de fondo y el botón del asistente](docs/capturas/inicio.webp)
+![Portada con el video de fondo, el botón para reservar y la barra de deportes](docs/capturas/inicio.webp)
 
 **Demo en vivo:** <https://proyecto-sportify.vercel.app>
 
@@ -61,30 +61,32 @@ Surcolombiana, sexto semestre). El enunciado fija estas restricciones:
 
 ## Funcionalidades
 
-### Un hero por deporte
+### Portada y servicios
 
-Cada deporte tiene su sección a pantalla completa con un video de fondo: el
-primer hero muestra su texto desde que carga la página; un gesto hacia abajo
-reproduce el video y pasa solo al siguiente, y hacia arriba el video sigue al
-scroll. En celular, en cambio, el video avanza y retrocede con el dedo, sin
-reproducirse solo, y si sueltas entre dos deportes la página termina de pasar
-hacia donde ibas. En pantallas grandes cada deporte ubica su texto según la
-escena (en voley playa va arriba a la izquierda para no tapar a la jugadora, en
-pádel a la izquierda y en fútbol abajo a la derecha). Cada sección tiene su
-color de
-acento, que después usan la página de reserva y el asistente, y la barra de
-navegación adapta el color del logo de Sportify sobre el video, sobre fondo
-claro o en la página de reserva.
+La página de inicio abre con un video a pantalla completa que pasa en bucle por
+los tres deportes, el título **Arma el partido**, el botón **Reservar cancha** y
+una barra con cada deporte y su precio por hora. El deporte resaltado sigue al
+video; al elegir uno, el video salta a su escena y se queda en ella, y el botón
+reserva ese deporte. El video se puede pausar y la página se desplaza
+libremente.
 
-| Voley playa | Pádel | Fútbol |
+Debajo, el resumen de servicios muestra cuántos deportes y canchas hay, una
+franja por deporte con su foto, su color, su precio y el enlace a sus canchas, y
+lo que viene resuelto (asistente, cancelación y servicios del local). El menú
+lleva a **Canchas**, **Eventos** y **Ubicación**, abre **Mis reservas** y tiene
+siempre a mano el botón **Reservar**; en el celular los enlaces van en un panel
+desplegable.
+
+| Portada | Resumen de servicios | En el celular |
 |:---:|:---:|:---:|
-| <img src="docs/capturas/inicio.webp" alt="Hero de voley playa" width="300"> | <img src="docs/capturas/hero-padel.webp" alt="Hero de pádel" width="300"> | <img src="docs/capturas/hero-futbol.webp" alt="Hero de fútbol" width="300"> |
+| <img src="docs/capturas/inicio.webp" alt="Portada con el video y la barra de deportes" width="300"> | <img src="docs/capturas/servicios.webp" alt="Resumen de servicios con una franja por deporte" width="300"> | <img src="docs/capturas/movil-inicio.webp" alt="Portada en el celular" width="140"> |
 
 ### Página de reserva
 
 Todo se reserva desde una página propia del sitio (`/reservar/<deporte>`),
-diseñada en **tema oscuro** igual que el inicio. Se abre desde "Ver canchas
-de…" en cada hero o desde "Canchas" en el menú. Cuenta con:
+diseñada en **tema oscuro**. Se abre desde "Reservar cancha" en la portada,
+"Reservar" en el menú, "Ver canchas de…" en el resumen de servicios o "Canchas"
+en el pie de página. Cuenta con:
 
 - **Encabezado con foto:** franja superior con la foto de la cancha activa
   difuminada hacia el fondo oscuro y botón para volver al inicio.
@@ -196,9 +198,8 @@ cada tipo de reserva:
 |:---:|:---:|
 | <img src="docs/capturas/modo-torneo.webp" alt="Programación por fases del torneo en pestañas con tema oscuro, selector de día, horario por franjas y comprobante con forma de tiquete" width="440"> | <img src="docs/capturas/torneo-bracket.webp" alt="Llaves simétricas del torneo a ancho completo con la final al centro, trofeo y partidos numerados en orden de juego" width="440"> |
 
-La sección **Eventos y torneos** de la página muestra cifras reales del local
-(deportes, canchas, días y horario, con un conteo animado) y una galería por
-tipo de evento.
+La sección **¿Torneo o cumpleaños?** de la página de inicio explica cada tipo
+de evento y lleva al modo torneo con **Reserva un evento**.
 
 ![Sección de eventos y torneos](docs/capturas/eventos.webp)
 
@@ -241,7 +242,8 @@ el usuario confirma y el código valida y ejecuta*.
   <img src="docs/capturas/chat-reserva.gif" alt="Reserva completa desde el asistente: consulta, tarjeta, confirmación y comprobante con QR" width="380">
 </p>
 
-El asistente toma el color del deporte que se está viendo. La conversación se
+El asistente toma el color del deporte que se está viendo (en la portada, el
+color de la marca). La conversación se
 conserva al cambiar de página o recargar la pestaña, y "Nueva conversación" la
 borra.
 
@@ -253,7 +255,7 @@ modo torneo muestra un paso a la vez y las llaves se desplazan dentro de su
 propio recuadro, sin mover la página.
 
 <p align="center">
-  <img src="docs/capturas/movil-inicio.webp" alt="Hero de voley playa en el celular" width="260">
+  <img src="docs/capturas/movil-inicio.webp" alt="Portada en el celular" width="260">
   &nbsp;&nbsp;
   <img src="docs/capturas/movil-torneo.webp" alt="Paso Llaves del asistente de torneo en el celular, con el bracket y la barra inferior Paso 4 de 6" width="260">
   &nbsp;&nbsp;
@@ -395,7 +397,7 @@ sequenceDiagram
 | Interfaz | React 19.2 · Vite 8 (`@vitejs/plugin-react`) |
 | Maquetación | Foundation 6.8 (`foundation-sites`, solo CSS) |
 | Animación | GSAP 3.13 + ScrollTrigger |
-| Componentes de terceros | DepthCarousel y AccordionGallery de [React Bits](https://reactbits.dev), adaptados |
+| Componentes de terceros | DepthCarousel de [React Bits](https://reactbits.dev), adaptado |
 | Íconos y QR | `lucide-react` · `qrcode.react` |
 | Asistente | `@google/genai` 2.28 (modelo `gemini-3.5-flash-lite` por defecto) en una Vercel Function de Node |
 | Pruebas | Vitest 5 + Testing Library (jsdom) |
@@ -422,15 +424,16 @@ scripts/
 src/
 ├── components/
 │   ├── layout/          Navbar, Footer, PaginaInicio y MisReservas (consulta por código o teléfono, QR y cancelación)
-│   ├── hero/            DeporteHero: heros por deporte con video y pinning
+│   ├── hero/            HeroPortada: video en bucle, botón para reservar y barra de deportes
+│   ├── servicios/       ResumenServicios: una franja por deporte y los demás servicios
 │   ├── canchas/         VistaCanchas: la página de reserva (/reservar/<deporte>)
 │   ├── reservas/        useReserva, formulario, comprobante (voucher), selector de modo, confirmación con QR
 │   │   └── torneo/      Bracket, SeccionLlaves, IndicadorPasos, CalendarioTorneo, AlertaTiempo, asistente móvil y bloques Paso*
-│   ├── eventos/         EventoCTA: sección de eventos y torneos
+│   ├── eventos/         EventoCTA: sección de torneos, cumpleaños y eventos
 │   ├── ubicacion/       Ubicacion: dirección, teléfono, horario y mapa
 │   ├── shared/          SelectorDia (tira de 7 días), LogoSportify (SVG con currentColor según el navbar)
 │   │                    y AvisoConflictoReserva (alertas globales de choque)
-│   ├── reactbits/       DepthCarousel y AccordionGallery (React Bits)
+│   ├── reactbits/       DepthCarousel (React Bits)
 │   └── chatbot/         Widget del asistente: panel, mensajes, tarjetas de reserva y
 │                        cancelación, y los hooks useChatbot, useAccionesReserva,
 │                        useAccionesChat y useDeporteActivo
@@ -440,7 +443,7 @@ src/
 ├── data/
 │   ├── canchas.json     Semilla: horas, ocupación por día y catálogo de cada cancha
 │   ├── negocio.json     Datos del local: contacto, mapa, pagos, cancelación, servicios
-│   ├── deportes.js      Nombre, posición del texto en el hero y color de acento de cada deporte
+│   ├── deportes.js      Nombres, colores y resumen de cada deporte
 │   └── logoSportify.js  Trazos y colores del logo de Sportify (generado)
 ├── lib/                 Lógica pura, con sus tests al lado (*.test.js)
 │   ├── precios.js       Reglas de precio y descuento
@@ -454,9 +457,11 @@ src/
 │   ├── codigoReserva.js Código de reserva y texto del QR
 │   ├── fechas.js        Etiquetas de fecha, horas a. m./p. m. y horas pasadas
 │   ├── canchas.js       Agrupación por deporte, imágenes y estilo de acento
-│   ├── modoHero.js      Constantes y cálculos puros del comportamiento y video del hero
+│   ├── tramosVideo.js   Tramos del video de la portada y deporte de cada instante
 │   ├── rutas.js         Construcción y lectura de las rutas del sitio (/ y /reservar/<deporte>)
 │   └── negocio.js       Teléfono del local y horario a partir de las franjas
+├── assets/fuentes/      Letras de la portada (Sofia Sans) y su licencia
+├── fuentes.css          Declaración de esas letras
 ├── App.jsx              Providers + Navbar + AvisoConflictoReserva + página activa + Footer + asistente
 └── main.jsx             Punto de entrada: CSS de Foundation, estilos globales y montaje de <App />
 index.html               Página base; carga src/main.jsx como módulo y el favicon SVG con respaldo .ico
@@ -510,7 +515,7 @@ probarlo en local:
 ## Pruebas
 
 ```bash
-npm test                          # 561 tests en 40 archivos (Vitest)
+npm test                          # suite completa (Vitest)
 npm run lint                      # ESLint sobre src, api y scripts
 npm run build                     # build de producción en /dist
 ```
@@ -518,20 +523,20 @@ npm run build                     # build de producción en /dist
 El lint se corre aparte: ya no forma parte del build ni del servidor de
 desarrollo. `npm run test:watch` deja Vitest observando los cambios.
 
-Las pruebas unitarias y de componentes (561 pruebas en 40 archivos) cubren:
+Las pruebas unitarias y de componentes cubren:
 
 - **Lógica pura y datos (`src/lib/` y `src/data/`):** precios y descuentos, fases
   y bracket de torneos, pasos del torneo, selección de horas, validación de
   nombre, teléfono y reservas propuestas, fechas, código y texto del QR,
   agrupación de canchas, datos del negocio, rutas del sitio, plazo y búsqueda
-  de cancelaciones, reglas del hero (`modoHero.js`), posición y metadatos por
+  de cancelaciones, tramos del video de la portada, metadatos por
   deporte, contexto e historial del chat y respaldo de modelo.
 - **Estado y sincronización (`ReservasContext`):** reservas, cancelaciones,
   renovación de ventana, sincronización entre pestañas y detección o resolución
   de conflictos.
 - **Interfaz y componentes:** barra de navegación (`Navbar` y logo), página de
-  inicio (`PaginaInicio`), heros por deporte y su controlador por gestos
-  (`DeporteHero` y `controladorSnapHero`), página de reserva (`VistaCanchas` y
+  inicio (`PaginaInicio`), portada (`HeroPortada`), resumen de servicios,
+  eventos, ubicación y pie de página, página de reserva (`VistaCanchas` y
   recuperación tras choque), carrusel `DepthCarousel`, selector de día
   (`SelectorDia`), aviso global de conflicto (`AvisoConflictoReserva`),
   formulario de reserva, torneos y cumpleaños (`Torneo.test.jsx` con llaves
@@ -582,11 +587,13 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   `#f6a94b`), incluyendo las horas reservadas deshabilitadas (4,58:1), textos
   secundarios y comprobante.
 - **Navegación por teclado y foco visible:** contorno `:focus-visible` de alto
-  contraste en todos los controles interactivos (incluido el enlace del logo de
-  Sportify en la barra de navegación, ajustado a cada estado), supresión del
+  contraste en todos los controles interactivos (blanco en la barra de
+  navegación), supresión del
   anillo programático en el `<h1>` al abrir la página de reserva y soporte de
   flechas (`ArrowLeft`, `ArrowRight`, `Home`, `End` con `tabIndex` móvil) en las
   pestañas de deporte, con áreas táctiles mínimas de 44 px.
+- **Portada:** un solo `h1`, video decorativo con botón para pausarlo y texto
+  legible sobre cualquier cuadro gracias a un degradado.
 - **Inicio accesible desde la carga:** las animaciones de scroll del inicio
   ocultan el contenido solo con la opacidad, así que el teclado y los lectores
   de pantalla lo encuentran todo, y lo que recibe el foco se muestra de
@@ -595,7 +602,7 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   desactiva las animaciones GSAP de entrada, las transiciones de la
   confirmación, el zoom lento de las fotos del carrusel y el panel del
   asistente, mostrando los estados de inmediato sin transiciones innecesarias;
-  los heros no se fijan ni se animan con el scroll.
+  el video de la portada no arranca solo.
 - Todo indicador visual de disponibilidad va con texto ("10 de 13 horarios
   libres", "ocupado", "completo").
 - El color de acento de cada deporte se aplica con un color de texto que
@@ -607,17 +614,15 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
   sola región viva (`role="alert"`).
 - Al reservar y cancelar, el foco pasa al resultado, y en **Mis reservas** cada
   error queda asociado a su campo.
-- Los videos de los heros son *all-intra* (un keyframe por cuadro), 30 fps,
-  sin audio y cuentan con imagen `poster` de respaldo, servidos en tres
-  versiones según la pantalla (`1080p` desde `large`, un recorte vertical de
-  480×720 en pantallas verticales y `720p` en las demás), para que avanzar y
-  retroceder con el scroll sea inmediato y fluido. La versión se elige con
-  `<source media>` al cargar la página y solo se vuelve a elegir cuando la
-  ventana cruza la proporción 2:3, como al girar el celular; con cualquier
-  otro cambio de tamaño el video sigue en la versión con la que cargó.
+- El video de la portada es H.264 sin audio, de 9 s, con imagen `poster` de
+  respaldo y dos versiones: 1280×720 y un recorte vertical de 480×720 para
+  pantallas verticales. La versión se elige con `<source media>` y solo se
+  vuelve a elegir cuando la ventana cruza la proporción 2:3, como al girar el
+  celular. Se pausa cuando sale de la pantalla.
 - Las fotos de las canchas son WebP en dos tamaños (720 y 1440 px) con
   `srcSet` y `<picture>`; en celular la grande solo se pide al abrir el visor.
-  El mapa y la galería de eventos cargan en diferido (`loading="lazy"`).
+  Las fotos del resumen de servicios y el mapa cargan en diferido
+  (`loading="lazy"`).
 
 ---
 
@@ -626,7 +631,7 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 | Bloque | Estado |
 |---|---|
 | 1. Estructura base con Foundation (navbar, footer, grid) | ✅ |
-| 2. Heros por deporte con GSAP y ScrollTrigger | ✅ |
+| 2. Portada con video y animaciones con GSAP y ScrollTrigger | ✅ |
 | 3. Catálogo de canchas: página de reserva con carrusel 3D | ✅ |
 | 4. Sistema de reservas: 1 a 3 horas, descuento, validación de choques | ✅ |
 | 5. Modo evento: torneos por fases multi-día, bracket interactivo y cumpleaños | ✅ |
@@ -637,11 +642,13 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 
 ## Créditos
 
-- **Material visual:** creado con Gemini. Las fotos de las canchas se hicieron
-  con **Nano Banana** y los videos de fondo de los heros con **Omni**.
-- **Componentes:** `DepthCarousel` y `AccordionGallery` vienen de
-  [React Bits](https://reactbits.dev) (David Haz, licencia MIT + Commons
-  Clause) y se adaptaron para el proyecto.
+- **Material visual:** las fotos de las canchas se crearon con Gemini
+  (**Nano Banana**) y los clips del video de la portada con **Omni**, salvo el
+  de fútbol, que es de [Mixkit](https://mixkit.co) y se usa con su
+  [licencia gratuita](https://mixkit.co/license/).
+- **Componentes:** `DepthCarousel` viene de [React Bits](https://reactbits.dev)
+  (David Haz, licencia MIT + Commons Clause) y se adaptó para el proyecto.
+- **Letras:** Sofia Sans y Sofia Sans Extra Condensed (licencia OFL).
 - **Librerías:** [React](https://react.dev),
   [Foundation](https://get.foundation),
   [GSAP](https://gsap.com), [Lucide](https://lucide.dev),
