@@ -1,0 +1,229 @@
+.vista-canchas{--reserva-fondo:#fff;--reserva-seccion:#fff;--reserva-seccion-borde:transparent;--reserva-elevada:#0e1216;--reserva-elevada-borde:#0e1216;--reserva-control:#fff;--reserva-control-borde:#0e1216;--reserva-campo:#fff;--reserva-campo-borde:#0e1216;--reserva-texto:#0e1216;--reserva-texto-2:#3a434b;--reserva-texto-tenue:#56606a;--reserva-linea:#a9b1b8;--reserva-sobre-acento:var(--campo-c);--reserva-reservada:#6b747c;
+ --accent:var(--campo)!important;--accent-text:var(--campo-t)!important;font-family:'Sofia Sans',sans-serif;padding-top:84px!important}
+.vista-canchas[data-sport=padel]{--campo:#1557c7;--campo-c:#fff;--campo-t:#1557c7}
+.vista-canchas[data-sport=futbol]{--campo:#1f7a45;--campo-c:#fff;--campo-t:#1f7a45}
+.vista-canchas[data-sport=voley-playa]{--campo:#f1b94b;--campo-c:#0e1216;--campo-t:#7a5200}
+.vista-canchas .grid-container{max-width:80rem;padding-left:20px;padding-right:20px}
+/* encabezado: campo del deporte + foto */
+.vista-canchas__encabezado,.vista-canchas__encabezado--torneo{height:auto!important;min-height:0!important;background:var(--campo)}
+.vista-canchas__encabezado-velo{display:none}
+.vista-canchas__encabezado-img{left:50%!important;width:50%!important;filter:none!important;opacity:1!important}
+.vista-canchas__encabezado-contenido{height:auto!important;padding-top:26px!important;padding-bottom:44px!important;gap:12px!important;color:var(--campo-c)}
+.vista-canchas__titulo,.vista-canchas__encabezado--torneo .vista-canchas__titulo{font:900 clamp(4rem,8.6vw,7.75rem)/.86 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase;letter-spacing:-.01em;color:var(--campo-c);max-width:5.2em;outline:0!important}
+.vista-canchas__subtitulo{color:var(--campo-c)!important;font-size:1.25rem!important;max-width:22em!important;margin-bottom:8px}
+.vista-canchas__volver{color:var(--campo-c)!important;font-size:1.0625rem;font-weight:700}
+.selector-modo{background:none;border:0;padding:0;gap:0;border-radius:4px;backdrop-filter:none}
+.selector-modo__boton{height:52px;border-radius:0;color:var(--campo-c);border:2px solid var(--campo-c);margin-right:-2px;font-size:1.0625rem;font-weight:700}
+.selector-modo__boton:first-child{border-radius:4px 0 0 4px}.selector-modo__boton:last-child{border-radius:0 4px 4px 0}
+.selector-modo__boton--activo,.selector-modo__boton--activo:hover{background:#fff;color:#0e1216;border-color:#fff}
+.vista-canchas[data-sport=voley-playa] .selector-modo__boton--activo{background:#0e1216;color:#fff;border-color:#0e1216}
+/* pestañas */
+.vista-canchas__cabecera-deportes{border-bottom:3px solid #0e1216!important}
+.vista-canchas__tabs .tabs-title>a{font:900 2rem/1 'Sofia Sans Extra Condensed',sans-serif;text-transform:uppercase;color:#56606a;min-height:60px;border-bottom:0;padding:0 18px;margin:0}
+.vista-canchas__tabs{gap:0!important}
+.vista-canchas__tabs .tabs-title>a:hover{color:#0e1216}
+.vista-canchas__tabs .tabs-title.is-active>a{background:#0e1216;color:#fff;font-weight:900}
+.vista-canchas__filtro-texto{font-size:1.0625rem!important}
+.vista-canchas__filtro .switch .switch-paddle::after{background:#0e1216}
+.vista-canchas__filtro .switch .switch-input:checked~.switch-paddle::after{background:var(--campo-c)}
+/* carrusel */
+.depth-carousel__card,.depth-carousel__card *{border-radius:0!important}
+.depth-carousel__card .button,.tarjeta-cancha__boton,.tarjeta-cancha__elegida{border-radius:4px!important}
+.depth-carousel__arrow{background:#0e1216!important;border:0!important;border-radius:4px!important;color:#fff!important;width:52px!important;height:52px!important}
+.depth-carousel__dots{background:none!important;border:0!important;box-shadow:none!important}
+.depth-carousel__dot,.depth-carousel__dot::before,.depth-carousel__dot::after{--x:0}
+.depth-carousel__stage,.depth-carousel__card{box-shadow:none!important}
+.tarjeta-cancha__nombre{font:900 3.4rem/.9 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase;letter-spacing:0!important}
+.tarjeta-cancha__deporte{background:var(--campo)!important;color:var(--campo-c)!important;border-radius:0!important;font-size:.95rem!important;padding:6px 12px!important}
+.tarjeta-cancha__badge{border-radius:0!important;font-size:.85rem!important}
+.tarjeta-cancha__descripcion{font-size:1.0625rem!important}
+/* secciones */
+.vista-canchas .grid-padding-x{margin-inline:-10px}.vista-canchas .grid-padding-x>.cell{padding-inline:10px}
+.formulario-reserva__rango{font:800 1.125rem 'Sofia Sans',sans-serif!important;text-transform:none!important;letter-spacing:0;color:var(--campo-t)!important}
+.vista-canchas .formulario-reserva__campo:not(.formulario-reserva__campo--fases),.vista-canchas .canchas-elegidas{border:0!important;border-top:3px solid #0e1216!important;border-radius:0!important;padding:22px 0 26px!important;background:none!important}
+.formulario-reserva__campo legend,.canchas-elegidas h2,.formulario-reserva__campo--fases>*:is(h2,h3,legend){font:900 2.6rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.formulario-reserva__subtexto-horario{font:500 1.0625rem 'Sofia Sans',sans-serif!important;text-transform:none}
+.formulario-reserva__ayuda,.formulario-reserva__nota,.formulario-reserva__promo,.formulario-reserva__leyenda-item,.formulario-reserva__nota-contacto{font-size:1.0625rem!important}
+.formulario-reserva__promo{border-radius:0;border:0;background:#0e1216;color:#fff;padding:14px 18px}
+.formulario-reserva__promo strong,.formulario-reserva__promo svg{color:#fff}
+.selector-dia__opcion,.formulario-reserva__hora{border-radius:4px!important}
+.selector-dia__opcion{border-width:2px}
+.selector-dia__sem{color:inherit!important;font-size:1rem}
+.selector-dia__num{font:900 2.5rem/.95 'Sofia Sans Extra Condensed',sans-serif;color:inherit!important}
+.selector-dia__libres{color:inherit!important;font-size:.9rem}
+.selector-dia__opcion--sel,.selector-dia__opcion--sel:hover{background:var(--campo)!important;border-color:var(--campo)!important;color:var(--campo-c)!important}
+.selector-dia__opcion:disabled{background:#eef0f2!important;border:2px solid #eef0f2!important;color:#6b747c!important}
+.formulario-reserva__hora{border-width:2px!important;font-size:1.125rem!important;font-weight:700;min-height:50px!important}
+.formulario-reserva__hora--sel,.formulario-reserva__hora--sel:hover{background:var(--campo)!important;border-color:var(--campo)!important;color:var(--campo-c)!important}
+.formulario-reserva__hora--ocupado,.formulario-reserva__hora:disabled{background:#eef0f2!important;border-color:#eef0f2!important;color:#6b747c!important;border-style:solid!important}
+.formulario-reserva__franja-etiqueta{font-weight:800;font-size:1.0625rem!important;color:#0e1216!important}
+.formulario-reserva__pill{border-radius:4px!important;border:2px solid #0e1216!important;font-size:1.0625rem!important}
+.formulario-reserva__pill--activo{background:var(--campo)!important;border-color:var(--campo)!important;color:var(--campo-c)!important}
+.vista-canchas input[type=text],.vista-canchas input[type=tel],.vista-canchas input[type=number]{border:2px solid #0e1216!important;border-radius:4px!important;height:54px!important;font-size:1.125rem!important;background:#fff!important}
+.vista-canchas label{font-size:1.0625rem!important;color:#0e1216!important}
+/* tiquete */
+.voucher-reserva{--reserva-texto:#fff;--reserva-texto-2:#d5dade;--reserva-texto-tenue:#b4bcc3;--reserva-linea:#4d565e;--reserva-campo:transparent;--reserva-control-borde:#fff;border-radius:0!important;box-shadow:none!important;color:#fff}
+.voucher-reserva__titulo{font:900 3rem/.9 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.voucher-reserva__tipo{border:0!important;background:var(--campo)!important;color:var(--campo-c)!important;border-radius:0!important;font-size:.95rem!important;padding:6px 10px!important}
+.voucher-reserva__fila,.voucher-reserva__linea,.voucher-reserva__vacio,.voucher-reserva__bloqueo{font-size:1.0625rem!important}
+.voucher-reserva__muesca{background:#fff!important;border:0!important}
+.voucher-reserva__valor-total{font:900 3.6rem/.9 'Sofia Sans Extra Condensed',sans-serif!important}
+.voucher-reserva__fila--agua *,.voucher-reserva__fila--ahorro *{color:#ffb27d!important}
+.voucher-reserva__vacio{border-radius:0!important}
+.voucher-reserva__acciones .button.success,.voucher-reserva__acciones .button.success:disabled{background:#f16c13!important;color:#1b0c02!important;border-radius:4px!important;font:800 1.25rem 'Sofia Sans',sans-serif!important;min-height:58px!important;opacity:1!important}
+.voucher-reserva__acciones .button.success:disabled{background:#4d565e!important;color:#fff!important}
+.voucher-reserva__acciones .button.clear.secondary{border:2px solid #fff!important;border-radius:4px!important;font:700 1.0625rem 'Sofia Sans',sans-serif!important;min-height:50px}
+@media(max-width:63.99em){.vista-canchas{padding-top:64px!important}.vista-canchas__encabezado-img{left:0!important;width:100%!important;position:relative!important;height:190px!important;inset:auto!important;display:block}
+ .vista-canchas__titulo{font-size:4.6rem!important}.selector-modo{width:100%;flex-wrap:nowrap}.selector-modo__boton{flex:1;padding:0 6px;gap:6px;font-size:1rem}
+ .vista-canchas__tabs{width:100%}.vista-canchas__tabs .tabs-title{flex:1 1 auto}.vista-canchas__tabs .tabs-title>a{padding:0 10px;justify-content:center;width:100%;font-size:1.75rem;min-height:54px}
+ .tarjeta-cancha__nombre{font-size:2.6rem!important}.selector-dia__num{font-size:1.75rem}.selector-dia__sem{font-size:12px}.selector-dia__libres{font-size:11px}.selector-dia{margin-inline:0!important}
+ .vista-canchas__cabecera-deportes{border-bottom:0!important}.vista-canchas__tabs{border-bottom:3px solid #0e1216!important}}
+
+/* menú igual en las dos páginas */
+.site-header{background-color:#0e1216!important}.site-header--sobre-video{background-color:transparent!important}
+/* puntos y flechas */
+.vista-canchas__cuerpo .depth-carousel__dot::after{background:#a9b1b8!important;border-radius:0!important;width:22px!important;height:5px!important}
+.vista-canchas__cuerpo .depth-carousel__dot.is-active::after{background:#0e1216!important;width:34px!important}
+.vista-canchas__cuerpo .depth-carousel__dots{gap:0!important}
+.tarjeta-cancha__precio{font-size:1.25rem!important}.tarjeta-cancha__disp,.tarjeta-cancha__unidad{font-size:1.0625rem!important}
+.tarjeta-cancha__boton,.tarjeta-cancha__elegida{font:700 1.0625rem 'Sofia Sans',sans-serif!important;min-height:48px!important;padding:0 16px!important}
+.tarjeta-cancha__elegida{background:#fff!important;color:#0e1216!important;border:0!important;text-shadow:none!important}
+.tarjeta-cancha__boton{background:#f16c13!important;color:#1b0c02!important;border:0!important}
+.tarjeta-cancha__boton--marcada{background:#fff!important;color:#0e1216!important}
+.voucher-reserva__cabecera{flex-direction:column-reverse;align-items:flex-start!important;gap:14px!important}
+/* botones */
+.vista-canchas .button:not(.success):not(.tarjeta-cancha__boton):not(.secondary),.formulario-reserva__sortear{border-radius:4px!important;font-weight:700!important}
+/* canchas elegidas */
+.canchas-elegidas,.canchas-elegidas *{border-radius:4px!important}
+.canchas-elegidas__titulo{font:900 2.6rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.canchas-elegidas a,.canchas-elegidas button{color:var(--campo-t)}
+/* confirmación */
+.vista-canchas__confirmacion{--reserva-texto:#fff;--reserva-texto-2:#d5dade;--reserva-texto-tenue:#b4bcc3;--reserva-linea:#4d565e;--reserva-seccion:#0e1216;--reserva-control:#0e1216;--reserva-campo:#0e1216;--reserva-control-borde:#fff;border-radius:0!important;box-shadow:none!important;background:#0e1216!important;color:#fff!important}
+.confirmacion-reserva__titulo{font:900 clamp(3.4rem,7vw,5rem)/.88 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.confirmacion-reserva__icono{color:#fff!important}
+.confirmacion-reserva__codigo-caja{background:var(--campo)!important;border:0!important;border-radius:0!important}
+.confirmacion-reserva__codigo-caja *{color:var(--campo-c)!important}
+.confirmacion-reserva__codigo{font:900 3.4rem/1 'Sofia Sans Extra Condensed',sans-serif!important;letter-spacing:.02em!important}
+.confirmacion-reserva__boton-copiar{background:transparent!important;border:2px solid var(--campo-c)!important;border-radius:4px!important}
+.confirmacion-reserva__qr{border-radius:0!important}
+.confirmacion-reserva__resumen{background:none!important;border:0!important;border-top:3px solid #fff!important;border-radius:0!important}
+.confirmacion-reserva__total,.confirmacion-reserva__total *{font:900 3rem/1 'Sofia Sans Extra Condensed',sans-serif!important}
+.confirmacion-reserva__agua,.confirmacion-reserva__agua *{color:#ffb27d!important}
+.confirmacion-reserva__condiciones{background:none!important;border:0!important;border-top:3px solid #fff!important;border-radius:0!important}
+.confirmacion-reserva__condiciones-titulo{font:900 2rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.confirmacion-reserva p,.confirmacion-reserva li{font-size:1.125rem}
+.confirmacion-reserva__acciones .button{border-radius:4px!important;font:800 1.125rem 'Sofia Sans',sans-serif!important;min-height:56px!important}
+.confirmacion-reserva__boton-listo{background:#f16c13!important;color:#1b0c02!important;border:0!important}
+.confirmacion-reserva__boton-descargar{border:2px solid #fff!important;color:#fff!important}
+/* torneo */
+.indicador-pasos button,.indicador-pasos__paso,.asistente-torneo button{border-radius:4px!important}
+.calendario-torneo,.calendario-torneo__fase,.seccion-llaves,.vista-canchas [class*=calendario-torneo]{border-radius:0!important}
+.vista-canchas [class*=bracket-torneo]{border-radius:0!important}
+.seccion-llaves__titulo,.calendario-torneo__titulo{font:900 2.6rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.vista-canchas [class*=__desempate],.vista-canchas [class*=__metrica]{border-radius:0!important}
+.vista-canchas .selector-dia__opcion,.vista-canchas [class*=calendario-torneo__hora]{border-radius:4px!important}
+/* barra del celular */
+.barra-confirmar{background:#0e1216!important;color:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;font-family:'Sofia Sans',sans-serif}
+.barra-confirmar *{color:#fff!important}
+.barra-confirmar__total{font:900 2.2rem/1 'Sofia Sans Extra Condensed',sans-serif!important}
+.barra-confirmar__boton{background:#f16c13!important;color:#1b0c02!important;border-radius:4px!important;font:800 1.125rem 'Sofia Sans',sans-serif!important}
+/* mis reservas */
+.mis-reservas{border-radius:0!important;font-family:'Sofia Sans',sans-serif;border:0!important}
+.mis-reservas::backdrop{background:rgba(14,18,22,.82)!important;backdrop-filter:none!important}
+.mis-reservas__contenido{border-radius:0!important}
+.mis-reservas__titulo{font:900 3.4rem/.9 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase;color:#0e1216!important}
+.mis-reservas__icono-titulo{display:none}
+.mis-reservas__pestanas{background:none!important;padding:0!important;border:0!important;border-bottom:3px solid #0e1216!important;border-radius:0!important;gap:0!important}
+.mis-reservas__pestana{border-radius:0!important;font:700 1.0625rem 'Sofia Sans',sans-serif!important;color:#56606a!important;box-shadow:none!important;min-height:52px}
+.mis-reservas__pestana[aria-selected=true]{background:#0e1216!important;color:#fff!important}
+.mis-reservas__etiqueta{font-size:1.0625rem!important;color:#0e1216!important}
+.mis-reservas__input{border:2px solid #0e1216!important;border-radius:4px!important;height:54px!important;font-size:1.125rem!important;box-shadow:none!important}
+.mis-reservas__btn-buscar,.mis-reservas__btn-buscar-datos{background:#f16c13!important;color:#1b0c02!important;border-radius:4px!important;min-height:54px!important;font:800 1.125rem 'Sofia Sans',sans-serif!important}
+.mis-reservas__tarjeta{border:0!important;border-top:3px solid #0e1216!important;border-radius:0!important;background:none!important;padding:18px 0!important;box-shadow:none!important}
+.mis-reservas__tarjeta-codigo,.mis-reservas__tarjeta-precio{font:900 2rem/1 'Sofia Sans Extra Condensed',sans-serif!important;color:#0e1216!important;letter-spacing:.01em!important}
+.mis-reservas__tarjeta p,.mis-reservas__tarjeta li{font-size:1.0625rem!important}
+.mis-reservas__qr-caja{border-radius:0!important;border:2px solid #0e1216!important;background:#fff!important}
+.mis-reservas__acciones .button{border-radius:4px!important;border-width:2px!important;font:700 1.0625rem 'Sofia Sans',sans-serif!important;min-height:48px}
+.mis-reservas__btn-qr{border-color:#0e1216!important;color:#0e1216!important}
+/* chat */
+.chatbot{font-family:'Sofia Sans',sans-serif}
+.chatbot__boton{background:#0e1216!important;color:#fff!important;border:2px solid #fff!important;box-shadow:none!important}
+.chatbot__panel{border-radius:0!important;border:0!important;background:#fff!important}
+.chatbot__cabecera{background:#0e1216!important;color:#fff!important}
+.chatbot__cabecera *{color:#fff!important}
+.chatbot__titulo{font:900 2rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.chatbot__mensajes>*{border-radius:4px!important;box-shadow:none!important;font-size:1.0625rem!important}
+.chatbot__chip{border-radius:4px!important;border:2px solid #0e1216!important;color:#0e1216!important;background:#fff!important;font:700 1rem 'Sofia Sans',sans-serif!important}
+.chatbot__input{border:2px solid #0e1216!important;border-radius:4px!important;font-size:1.0625rem!important}
+.chatbot__enviar{background:#f16c13!important;color:#1b0c02!important;border-radius:4px!important}
+@media(max-width:63.99em){.depth-carousel__arrow{top:auto!important;bottom:-42px!important;transform:none!important}.vista-canchas__cuerpo{margin-bottom:4.75rem!important}.depth-carousel__arrow--prev{left:0!important}.depth-carousel__arrow--next{right:0!important}
+ .vista-canchas__cuerpo{height:clamp(420px,122vw,600px)!important}}
+/* ajustes 2 */
+.vista-canchas .tarjeta-cancha,.vista-canchas .canchas-elegidas__chip{--accent:var(--campo)!important}
+.tarjeta-cancha__check{background:var(--campo)!important;color:var(--campo-c)!important;width:36px!important;height:36px!important}
+.canchas-elegidas__chip{border:2px solid var(--campo)!important;background:var(--campo)!important;color:var(--campo-c)!important;font-weight:700;font-size:1.0625rem!important}
+.canchas-elegidas__quitar{color:var(--campo-c)!important}.canchas-elegidas__todas{font-size:1.0625rem!important;padding-inline:0!important;font-weight:700}
+.canchas-elegidas__nota{font-size:1.0625rem!important}
+/* confirmación en dos columnas */
+.confirmacion-reserva__codigo-caja{padding:18px 22px!important;max-width:none!important}
+.confirmacion-reserva__codigo-etiqueta{font-size:1rem!important;letter-spacing:0!important;text-transform:none!important}
+.confirmacion-reserva__boton-copiar{font-size:1rem!important}
+.confirmacion-reserva__condiciones-titulo{color:#fff!important;letter-spacing:-.01em!important}
+.confirmacion-reserva__resumen,.confirmacion-reserva__condiciones{padding-inline:0!important}
+.confirmacion-reserva__total>*:first-child{font:700 1.25rem 'Sofia Sans',sans-serif!important}
+@media(min-width:64em){.vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo){max-width:none!important;width:100%!important;padding:48px!important}
+ .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva{max-width:none!important;display:grid!important;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px;row-gap:22px;align-items:start;justify-items:stretch;text-align:left;grid-template-rows:auto auto auto auto 1fr}
+ .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>*{grid-column:1;margin:0!important;width:auto!important}
+ .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>.confirmacion-reserva__resumen{grid-column:2;grid-row:1/span 3}
+ .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>.confirmacion-reserva__condiciones{grid-column:2;grid-row:4}
+ .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>.confirmacion-reserva__acciones{grid-column:2;grid-row:5;justify-content:flex-start!important}
+ .confirmacion-reserva__icono{width:52px!important;justify-self:start}.confirmacion-reserva__qr{justify-self:start}}
+/* torneo */
+.indicador-pasos__paso,.indicador-pasos__boton{border-radius:4px!important}
+.indicador-pasos__paso{border-width:2px!important;font-size:1.0625rem!important}
+.indicador-pasos__paso--actual{background:#0e1216!important;border-color:#0e1216!important;color:#fff!important}
+.indicador-pasos__paso--actual .indicador-pasos__etiqueta{color:#fff!important}
+.indicador-pasos__paso--actual .indicador-pasos__icono{background:#fff!important;color:#0e1216!important}
+.indicador-pasos__paso--completo .indicador-pasos__icono{background:var(--campo)!important;color:var(--campo-c)!important}
+.asistente-torneo__barra-inferior,.asistente-torneo__cabecera{background:#0e1216!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.asistente-torneo__cabecera *,.asistente-torneo__info-barra *,.asistente-torneo__boton-anterior{color:#fff!important}
+.asistente-torneo__cabecera{border-radius:0!important}
+.asistente-torneo__titulo-paso{font:900 2rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.asistente-torneo__badge-paso{background:none!important;border:0!important;padding:0!important}
+.asistente-torneo__boton-anterior{background:transparent!important;border:2px solid #fff!important}
+.asistente-torneo__boton-siguiente{background:#f16c13!important;color:#1b0c02!important;border:0!important;font-weight:800!important}
+.formulario-reserva__subtitulo,.formulario-reserva__fases-titulo,.formulario-reserva__metrica,.formulario-reserva__desempate,.formulario-reserva__sortear,.formulario-reserva__fases-pills *{font-size:1.0625rem!important}
+.formulario-reserva__desempate{background:#eef0f2!important;border:0!important;margin-bottom:22px!important}.formulario-reserva__desempate *{color:#0e1216!important}
+.formulario-reserva__metrica,.formulario-reserva__fases-pills *{border:0!important;background:#eef0f2!important}
+.formulario-reserva__sortear{border:2px solid #0e1216!important}
+.vista-canchas .calendario-torneo__tarjeta,.vista-canchas .calendario-torneo__fase,.seccion-llaves{padding-inline:0!important}
+.calendario-torneo__pestanas{border-bottom:3px solid #0e1216!important;background:none!important;padding:0!important}
+.calendario-torneo__pestana{padding:12px 18px!important;flex:1}.calendario-torneo__pestana::after{display:none!important}
+.calendario-torneo__pestana-nombre{font:900 1.75rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.calendario-torneo__pestana-estado{font-size:1rem!important}
+.calendario-torneo__pestana--activa,.calendario-torneo__pestana[aria-selected=true]{background:#0e1216!important}
+.calendario-torneo__pestana--activa *,.calendario-torneo__pestana[aria-selected=true] *{color:#fff!important}
+.calendario-torneo__badge{background:#eef0f2!important;border:0!important;color:#0e1216!important;font-size:1rem!important}
+.calendario-torneo__etiqueta{font:800 1.125rem 'Sofia Sans',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:#0e1216!important}
+.calendario-torneo__cancha-fila{background:none!important;border:0!important;padding-inline:0!important}
+.calendario-torneo__cancha-nombre,.calendario-torneo__cancha-resumen{font-size:1.0625rem!important}
+.seccion-llaves{border:0!important;border-top:3px solid #0e1216!important;background:none!important}
+.vista-canchas .calendario-torneo__siguiente-fase.button{border:2px solid #0e1216!important;color:#0e1216!important;font-size:1.0625rem!important;background:#fff!important}
+.bracket-torneo__caja{border:2px solid #0e1216!important}
+.bracket-torneo__caja--final{background:var(--campo)!important;border-color:var(--campo)!important}
+.bracket-torneo__caja--final .bracket-torneo__equipo-nombre{color:var(--campo-c)!important;font-weight:700}
+.bracket-torneo__ronda-heading{font:900 1.6rem/1 'Sofia Sans Extra Condensed',sans-serif!important;text-transform:uppercase}
+.bracket-torneo__ronda-fecha,.bracket-torneo__equipo-nombre{font-size:1rem!important}
+/* chat */
+.chatbot__mensajes{background:#fff!important}.chatbot__mensajes>*{border-color:#eef0f2!important;background:#eef0f2;color:#0e1216}
+.chatbot__enviar:disabled{opacity:1!important;background:#eef0f2!important;color:#56606a!important}
+.chatbot__input:focus{box-shadow:none!important}
+@media(max-width:63.99em){
+ .tarjeta-cancha__descripcion,.tarjeta-cancha__badges{display:none!important}
+ .formulario-reserva__franja-horas{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px!important;width:100%}
+ .formulario-reserva__franja-horas .formulario-reserva__hora{width:auto!important;min-width:0!important;padding:0!important}
+ .indicador-pasos{gap:8px!important}.formulario-reserva__franja-etiqueta{width:100%!important}
+ .confirmacion-reserva__codigo-fila{flex-wrap:wrap;justify-content:center}}
+/* ajustes 3 */
+@media(min-width:64em){.confirmacion-reserva__resumen,.confirmacion-reserva__condiciones{max-width:none!important}.confirmacion-reserva__codigo-caja{align-items:flex-start!important;text-align:left}.vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>.confirmacion-reserva__resumen{grid-row:1/span 2}.vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva>.confirmacion-reserva__condiciones{grid-row:3/span 2}}
+@media(max-width:39.99em){.vista-canchas__cuerpo{height:108vw!important}.vista-canchas__cuerpo .depth-carousel__card{height:min(98cqh,112cqw)!important}}
