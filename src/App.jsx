@@ -18,9 +18,10 @@ import './App.css';
 // (<VistaCanchas key={apertura} />).
 //
 // Ids de anclaje de la página de inicio:
-//  - #hero-placeholder -> enlace "Inicio" del navbar/footer
-//  - #eventos          -> enlace "Eventos especiales" del navbar/footer (EventoCTA)
-//  - #ubicacion        -> enlace "Ubicación" del navbar/footer (Ubicacion)
+//  - #hero-placeholder -> portada (HeroPortada): logo del menú e "Inicio" del pie
+//  - #servicios        -> enlace "Canchas" del menú (ResumenServicios)
+//  - #eventos          -> "Eventos" del menú y "Eventos especiales" del pie (EventoCTA)
+//  - #ubicacion        -> enlace "Ubicación" del menú y del pie (Ubicacion)
 function App() {
   return (
     <ReservasProvider>

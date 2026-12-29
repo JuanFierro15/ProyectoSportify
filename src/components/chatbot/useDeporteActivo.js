@@ -2,11 +2,12 @@ import { useState, useEffect } from 'react';
 import { useVistaCanchas } from '../../context/VistaCanchasContext';
 
 // Deporte activo para el acento del chat: el de la página de reserva si se
-// está en ella; si no, el de la sección [data-sport] (heros del inicio) que
-// cruza el centro de la pantalla, con IntersectionObserver (sin listener de
-// scroll). Solo cuenta lo que está dentro de #root (el propio widget del chat
-// vive en un portal en document.body). Depende de `deporteAbierto` para volver
-// a observar los heros cuando se regresa a la página de inicio.
+// está en ella; si no, el de la sección [data-sport] (las franjas del resumen
+// de servicios) que cruza el centro de la pantalla, con IntersectionObserver
+// (sin listener de scroll). En la portada no hay ninguna y el chat usa el color
+// de la marca. Solo cuenta lo que está dentro de #root (el propio widget del
+// chat vive en un portal en document.body). Depende de `deporteAbierto` para
+// volver a observar las franjas cuando se regresa a la página de inicio.
 export default function useDeporteActivo() {
   const { deporteAbierto } = useVistaCanchas();
   const [deporteScroll, setDeporteScroll] = useState(null);

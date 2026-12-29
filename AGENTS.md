@@ -53,15 +53,18 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 - Tests: Vitest (jsdom, `globals: true`) + Testing Library. Los de lógica pura
   viven junto a su módulo en `src/lib/*.test.js` (precios, validación, fechas,
   horarios, código de reserva, datos del negocio, chat, cancelación, torneos,
-  pasos del torneo en `pasosTorneo.test.js`, rutas, canchas, `modoHero` y
+  pasos del torneo en `pasosTorneo.test.js`, rutas, canchas, `tramosVideo` y
   respaldo de modelo). De interfaz: `src/components/reservas/Torneo.test.jsx`
   (torneo y cumpleaños), `src/components/reservas/FormularioReserva.test.jsx`
   (prop `seccion`), los del asistente en `src/components/reservas/torneo/`
   (`AsistenteTorneo.test.jsx` y `useAsistenteTorneo.test.jsx`), la limpieza
   de GSAP en `Bracket.test.jsx` y `CalendarioTorneo.test.jsx`, el diálogo de
-  horas sin partido en `DialogoHorasSinPartido.test.jsx`, la pausa del
-  video en `src/components/hero/DeporteHero.test.jsx`, el avance por gestos del
-  hero en `src/components/hero/controladorSnapHero.test.js`,
+  horas sin partido en `DialogoHorasSinPartido.test.jsx`, la portada y su
+  video en `src/components/hero/HeroPortada.test.jsx`,
+  `src/components/servicios/ResumenServicios.test.jsx`,
+  `src/components/eventos/EventoCTA.test.jsx`, los `Ubicacion*.test.jsx` de
+  `src/components/ubicacion/`, los de `Navbar`, `Footer` y `PaginaInicio` en
+  `src/components/layout/`,
   `src/components/layout/MisReservas.test.jsx`,
   `src/components/shared/SelectorDia.test.jsx` y
   `src/components/chatbot/Chatbot.test.jsx` (widget: portal, Escape,
@@ -90,7 +93,7 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 |---|---|
 | `docs/agentes/reservas.md` | `ReservasContext.jsx`, `canchas.json` y los módulos compartidos de `src/lib/` (`precios.js`, `horarios.js`, `codigoReserva.js`, `validacion.js`, `fechas.js`, `canchas.js`, `cancelacion.js`, `negocio.js`) |
 | `docs/agentes/torneo.md` | Torneos por fases, `src/lib/torneo.js`, `src/lib/pasosTorneo.js`, `src/components/reservas/torneo/` y el asistente móvil |
-| `docs/agentes/pagina-reserva.md` | `App.jsx`, `PaginaInicio.jsx`, `VistaCanchas`, `VistaCanchasContext`, `DeporteHero`, `controladorSnapHero.js`, `modoHero.js`, `EventoCTA`, `Ubicacion`, `MisReservas`, `negocio.json`, `deportes.js`, `rutas.js` y `App.css` |
+| `docs/agentes/pagina-reserva.md` | `App.jsx`, `PaginaInicio.jsx`, `VistaCanchas`, `VistaCanchasContext`, `HeroPortada`, `tramosVideo.js`, `ResumenServicios`, `EventoCTA`, `Ubicacion`, `Navbar`, `Footer`, `MisReservas`, `negocio.json`, `deportes.js`, `rutas.js` y `App.css` |
 | `docs/agentes/chatbot.md` | `api/chat.js`, `api/_lib/`, `src/components/chatbot/`, `src/lib/chat.js`, `src/lib/modelosChat.js` y `scripts/probar-chat.mjs` |
 | `docs/agentes/despliegue.md` | `vercel.json`, `.vercelignore`, variables de entorno en Vercel y pruebas sobre producción o preview |
 | `docs/agentes/capturas.md` | `README.md`, `docs/capturas/` y `planificacion/herramientas/capturas/capturas.mjs` |
@@ -106,7 +109,7 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 - `src/lib/horarios.js`, `src/lib/codigoReserva.js` y `src/lib/fechas.js`: selección de horas (`alternarHoraIndividual`, `seleccionarRango`), códigos y texto QR (`generarCodigo`, `textoQr`), y fechas/horas pasadas (`fechaCompleta`, `esHoraPasada`, `horaAmPm`).
 - `src/lib/validacion.js`: única fuente de validación de nombre, teléfono y propuestas de reserva del chat (JS puro compartido entre formulario, widget y `/api/chat`).
 - `src/lib/cancelacion.js`: lógica pura de plazo de cancelación, estado tras cancelar y búsqueda de reservas (`MisReservas` y chat).
-- `src/lib/canchas.js`, `src/lib/negocio.js` y `src/lib/rutas.js`: agrupación por deporte y `estiloAcento`, formato de teléfono y horario (`textoHorario`), y rutas sin router (`/` y `/reservar/<slug>`).
+- `src/lib/canchas.js`, `src/lib/negocio.js` y `src/lib/rutas.js`: agrupación por deporte, `estiloAcento` y `estiloCampo`, formato de teléfono y horario (`textoHorario`), y rutas sin router (`/` y `/reservar/<slug>`).
 - `src/lib/chat.js` y `src/lib/modelosChat.js`: contexto, historial, `detectarSiNo` y `MENSAJES_CHAT` del widget, más la lógica pura de respaldo de modelos de `/api/chat`.
 - `App.jsx` y `VistaCanchas`: dos páginas sin router (`PaginaInicio` o `VistaCanchas` con `useReserva`) envueltas por `ReservasProvider` y `VistaCanchasProvider`, más `Chatbot` en portal único.
 - `src/components/chatbot/` y `api/chat.js`: widget conversacional y Vercel Function sin estado con Gemini (function calling en modo `ANY` y helpers en `api/_lib/`).
@@ -119,7 +122,7 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 - El handler de `api/chat.js` es `export default { fetch }` (forma estándar de Vercel): no cambiarla.
 - Las variables `VITE_*` quedan incrustadas en el bundle del cliente: nunca poner ahí una API key. `GEMINI_API_KEY` y `GEMINI_MODEL` solo las lee `/api/chat`. **Nunca imprimir el valor de la key ni de ningún secreto** (ni en código, logs o reportes): de la key solo se dice si existe, si está vacía y cuántos caracteres tiene.
 - El bracket tiene ancho fijo (616-646 px): bajo `large`, `contain: inline-size` en `.bracket-torneo__movil` y `.bracket-torneo__canvas-scroll` evita que ensanche la página y lo deja desplazarse dentro de su caja. No quitarlo.
-- **IDs de anclaje** de `PaginaInicio.jsx` (`#hero-placeholder`, `#eventos`, `#ubicacion`): no renombrar sin actualizar a quien los usa.
+- **IDs de anclaje** de `PaginaInicio.jsx` (`#hero-placeholder`, `#servicios`, `#eventos`, `#ubicacion`): no renombrar sin actualizar a quien los usa.
 - No redefinir `formatoPrecio` en otros archivos. No hardcodear colores de deporte fuera de `src/data/deportes.js`; `estiloAcento(acento)` es la única función que arma el estilo en línea. Tokens globales de `z-index` en `src/App.css` (`--z-skip-link` 1200, `--z-chatbot` 1100, `--z-aviso-conflicto` 1050, `--z-barra-asistente` 900): nada de z-index sueltos.
 - Gemini nunca escribe reservas. Regla: el modelo propone, el usuario confirma y el código valida y ejecuta. Nada se escribe sin esa confirmación.
 - Todo modelo de la cadena de `/api/chat` debe aceptar `thinkingLevel: MINIMAL`; si no, el chat responde 400 (ver "Respaldo de modelo" en `docs/agentes/chatbot.md`).
@@ -172,7 +175,7 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 
 - Componentes funcionales con Hooks, un componente por archivo, agrupados por
   dominio en `src/components/` (`layout/`, `hero/`, `canchas/`, `reservas/`,
-  `eventos/`, `ubicacion/`, `shared/`, `reactbits/`, `chatbot/`).
+  `servicios/`, `eventos/`, `ubicacion/`, `shared/`, `reactbits/`, `chatbot/`).
 - Datos semilla en `src/data/*.json`.
 - Props y estados en español, de forma consistente.
 
