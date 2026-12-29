@@ -57,7 +57,7 @@
   padding: 0;
   border: none;
   border-radius: var(--reserva-radio);
-  background: color-mix(in srgb, var(--accent-contrast) 16%, transparent);
+  background: color-mix(in srgb, var(--accent-contrast) 8%, transparent);
   color: var(--accent-contrast);
   font-size: 1.25rem;
   line-height: 1;

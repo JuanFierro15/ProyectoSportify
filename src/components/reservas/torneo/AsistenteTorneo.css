@@ -5,6 +5,11 @@
   padding-bottom: calc(var(--alto-barra-inferior, calc(5.5rem + env(safe-area-inset-bottom, 0px))) + 1rem);
 }
 
+/* Y para que tampoco tape la última línea del pie de página */
+body:has(.asistente-torneo) {
+  padding-bottom: var(--alto-barra-inferior, 5.5rem);
+}
+
 /* Cabecera y barra inferior llevan `.tema-tiquete`: fondo y tokens vienen de ahí */
 .asistente-torneo__cabecera {
   display: flex;

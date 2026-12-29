@@ -153,6 +153,15 @@
   }
 }
 
+/* Tableta: las casillas ya son anchas */
+@media screen and (min-width: 40em) {
+  .selector-dia__sem,
+  .selector-dia__libres,
+  .selector-dia__libres--cuenta {
+    font-size: 0.875rem;
+  }
+}
+
 @media screen and (min-width: 64em) {
   .selector-dia__opcion {
     min-height: 84px;
