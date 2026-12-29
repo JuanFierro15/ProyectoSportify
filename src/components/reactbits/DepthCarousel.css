@@ -119,8 +119,7 @@
 }
 
 /* Adición manual: contenedor del contenido propio pasado vía `renderOverlay`.
-   Anclado arriba (no abajo): con fotos reales, el título necesita protegerse
-   del cielo/techo claro que suele quedar en la parte superior de la toma. */
+   Cubre toda la tarjeta: el contenido decide qué va arriba y qué abajo. */
 .depth-carousel__overlay {
   position: absolute;
   inset: 0;
