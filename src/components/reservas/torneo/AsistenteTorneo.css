@@ -1,20 +1,24 @@
 .asistente-torneo {
   position: relative;
   width: 100%;
-  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+  /* El alto real de la barra (crece con el motivo) para que no tape el final */
+  padding-bottom: calc(var(--alto-barra-inferior, calc(5.5rem + env(safe-area-inset-bottom, 0px))) + 1rem);
 }
 
+/* Cabecera y barra inferior llevan `.tema-tiquete`: fondo y tokens vienen de ahí */
 .asistente-torneo__cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
 }
 
 .asistente-torneo__titulo-paso {
-  font-size: 1.35rem;
-  font-weight: 700;
+  min-width: 0;
+  font: 900 2rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
   margin: 0;
   color: var(--reserva-texto);
 }
@@ -26,16 +30,11 @@
 .asistente-torneo__titulo-paso:focus-visible {
   outline: 3px solid var(--reserva-texto);
   outline-offset: 4px;
-  border-radius: 4px;
 }
 
 .asistente-torneo__badge-paso {
-  font-size: 0.8125rem;
+  font-size: 1rem;
   font-weight: 600;
-  padding: 0.25rem 0.65rem;
-  border-radius: 9999px;
-  background: var(--reserva-seccion);
-  border: 1px solid var(--reserva-seccion-borde);
   color: var(--reserva-texto-2);
   white-space: nowrap;
 }
@@ -51,8 +50,6 @@
   left: 0;
   right: 0;
   z-index: var(--z-barra-asistente);
-  background: var(--reserva-seccion);
-  border-top: var(--reserva-separador);
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 
@@ -82,50 +79,68 @@
 }
 
 .asistente-torneo__motivo-bloqueo {
-  font-size: 0.75rem;
-  color: var(--reserva-error);
+  font-size: 0.8125rem;
+  color: var(--reserva-texto);
   margin-top: 0.15rem;
-  line-height: 1.2;
+  line-height: 1.25;
   white-space: normal;
 }
 
-.asistente-torneo__boton-nav {
-  min-height: 44px;
+.asistente-torneo__boton-nav.button {
+  min-height: 48px;
   min-width: 90px;
   margin: 0;
-  font-weight: 600;
-  border-radius: 10px;
+  font-size: 1.0625rem;
+  border-radius: var(--reserva-radio);
   display: inline-flex;
   align-items: center;
   justify-content: center;
 }
 
-.asistente-torneo__boton-anterior {
-  color: var(--reserva-texto-2);
-  border-color: var(--reserva-control-borde);
-}
-
-.asistente-torneo__boton-anterior:hover:not(:disabled),
-.asistente-torneo__boton-anterior:focus-visible {
-  color: var(--reserva-texto);
-  border-color: var(--reserva-control-borde);
-}
-
-.asistente-torneo__boton-siguiente {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-contrast);
+.asistente-torneo__boton-anterior.button {
   font-weight: 700;
+  color: var(--reserva-texto);
+  border: 2px solid var(--reserva-control-borde);
 }
 
-.asistente-torneo__boton-siguiente:hover:not(:disabled),
-.asistente-torneo__boton-siguiente:focus-visible {
-  filter: brightness(1.1);
-  background: var(--accent);
+.asistente-torneo__boton-siguiente.button {
+  background: var(--portada-marca);
+  border: 0;
+  color: var(--portada-sobre-marca);
+  font-weight: 800;
 }
 
-.asistente-torneo__boton-nav:disabled {
-  opacity: 0.45;
+.asistente-torneo__boton-siguiente.button:hover,
+.asistente-torneo__boton-siguiente.button:focus {
+  background: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
+}
+
+.asistente-torneo__boton-nav.button:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
+}
+
+.asistente-torneo__boton-nav.button:disabled {
+  opacity: 1;
   cursor: not-allowed;
   pointer-events: none;
+}
+
+.asistente-torneo__boton-siguiente.button:disabled {
+  background: var(--reserva-linea);
+  color: var(--reserva-texto-2);
+}
+
+/* En pantallas angostas el motivo pasa a su propia fila, sobre los botones */
+@media screen and (max-width: 23.4375em) {
+  .asistente-torneo__barra-contenido {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .asistente-torneo__info-barra {
+    order: -1;
+    flex: 1 0 100%;
+  }
 }

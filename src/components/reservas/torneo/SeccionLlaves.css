@@ -3,10 +3,8 @@
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
-  background: var(--reserva-seccion);
-  border: 1px solid var(--reserva-seccion-borde);
-  border-radius: 16px;
-  padding: 1.5rem;
+  border-top: var(--reserva-separador);
+  padding: 1.375rem 0 1.625rem;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -20,15 +18,14 @@
 
 .seccion-llaves__titulo {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font: var(--reserva-titulo);
+  text-transform: uppercase;
   color: var(--reserva-texto);
-  line-height: 1.3;
 }
 
 .seccion-llaves__subtitulo {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--reserva-texto-2);
 }
 
