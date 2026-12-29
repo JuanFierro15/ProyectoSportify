@@ -1,27 +1,16 @@
-/* Pie de página. Tono más oscuro que la banda de evento que lo precede
-   (.evento-cta), con una costura sutil arriba para que ambas secciones se
-   lean como zonas distintas en vez de fundirse en un solo bloque negro. */
+/* Pie de página: campo tinta con el logo y las columnas. */
 
 .footer {
-  position: relative;
-  background: #141414;
-  color: #d8d8d8;
   padding-top: 3.5rem;
+  background: var(--portada-tinta);
+  color: #c9d0d6;
+  font-family: var(--fuente-portada);
 }
 
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.14) 50%,
-    transparent
-  );
+/* Mismos márgenes que el menú y los servicios: 1240 px y 20 px a los lados. */
+.footer > .grid-container {
+  max-width: 80rem;
+  padding: 0 1.25rem;
 }
 
 .footer__cuerpo {
@@ -33,67 +22,73 @@
 }
 
 .footer__marca {
-  margin: 0 0 0.75rem;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #fefefe;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
-  letter-spacing: -0.01em;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--portada-papel);
+}
+
+.footer__logo {
+  display: block;
+  width: auto;
+  height: 2.125rem;
 }
 
 .footer__marca-sub {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: #94a3b8;
-  letter-spacing: 0.02em;
+  font-weight: 700;
 }
 
 .footer__bajada {
-  margin: 0;
   max-width: 26rem;
-  color: #a8a8a8;
+  margin: 0;
   line-height: 1.6;
 }
 
 .footer__col-titulo {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 0 1rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  margin: 0 0 0.5rem;
+  color: var(--portada-papel);
+  font-family: var(--fuente-cartel);
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
   text-transform: uppercase;
-  color: #f6a94b;
 }
 
 .footer__nav {
   margin: 0;
-  padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
 }
 
-.footer__nav a {
-  color: #d8d8d8;
-  transition: color 0.15s ease, transform 0.15s ease;
-  display: inline-block;
+.footer__nav a,
+.footer__contacto a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: #c9d0d6;
 }
 
 .footer__nav a:hover,
-.footer__nav a:focus {
-  color: #f6a94b;
-  transform: translateX(2px);
+.footer__nav a:focus,
+.footer__contacto a:hover,
+.footer__contacto a:focus {
+  color: var(--portada-marca);
+}
+
+.footer__contacto a {
+  text-decoration: underline;
+}
+
+.footer a:focus-visible {
+  outline: 3px solid var(--portada-papel);
+  outline-offset: 2px;
 }
 
 .footer__horario p,
 .footer__contacto p {
   margin: 0 0 0.3rem;
-  color: #d8d8d8;
 }
 
 .footer__horario p:last-child,
@@ -102,23 +97,13 @@
 }
 
 .footer__horario-dias {
-  font-weight: 600;
-  color: #fefefe;
-}
-
-.footer__contacto a {
-  color: #d8d8d8;
-  transition: color 0.15s ease;
-}
-
-.footer__contacto a:hover,
-.footer__contacto a:focus {
-  color: #f6a94b;
+  color: var(--portada-papel);
+  font-weight: 700;
 }
 
 .footer__inferior {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 1.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .footer__inferior-fila {
@@ -131,8 +116,7 @@
 
 .footer__copy {
   margin: 0;
-  font-size: 0.82rem;
-  color: #8a8a8a;
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -141,13 +125,6 @@
 @media screen and (min-width: 64em) {
   .footer__col--separado {
     padding-left: 1.5rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .footer__nav a,
-  .footer__contacto a {
-    transition: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
   }
 }

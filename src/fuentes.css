@@ -1,0 +1,14 @@
+/* Letras de la portada (licencia en assets/fuentes/LICENCIA-OFL.txt). */
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  font-weight: 900;
+  font-display: swap;
+  src: url('./assets/fuentes/sofia-sans-extra-condensed-900.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Sofia Sans';
+  font-weight: 1 1000;
+  font-display: swap;
+  src: url('./assets/fuentes/sofia-sans-variable.woff2') format('woff2');
+}

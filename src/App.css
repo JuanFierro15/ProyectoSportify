@@ -2,11 +2,10 @@
    El detalle visual se trabaja en bloques posteriores. */
 
 :root {
-  /* Color de fondo con el que arranca la sección de eventos; el hero
-     anterior a ella usa la misma variable para que su degradado de salida
-     termine exactamente en ese color y no quede una línea de corte. */
+  /* Fondo oscuro de la página de reserva (lo toma `--reserva-fondo`) */
   --eventos-fondo: #0d0d0d;
-  /* Color base de la marca: el ámbar de eventos, footer y ubicación */
+  /* Color base de la marca (ámbar): asistente sin deporte activo, enlace de
+     salto y avisos */
   --color-marca: #f6a94b;
   --color-marca-soft: color-mix(in srgb, var(--color-marca) 25%, white);
   --color-marca-contraste: #141414;
@@ -42,6 +41,15 @@
   --reserva-sobre-acento: #0d0d0d;
   --reserva-linea: #3a3a3a;
   --reserva-reservada: #808080;
+
+  /* Tokens de la portada */
+  --portada-tinta: #0e1216;
+  --portada-papel: #ffffff;
+  --portada-marca: #f16c13;
+  --portada-marca-activa: #ff8534;
+  --portada-sobre-marca: #1b0c02;
+  --fuente-cartel: 'Sofia Sans Extra Condensed', 'Arial Narrow', Arial, sans-serif;
+  --fuente-portada: 'Sofia Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 }
 
 .App {

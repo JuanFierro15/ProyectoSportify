@@ -1,194 +1,107 @@
-/* Sección de llamada a la acción para eventos y torneos */
+/* Sección de eventos de la portada: campo naranja con el mensaje a la izquierda
+   y los tipos de evento a la derecha. */
 .evento-cta {
-  --evento-acento: #f6a94b;
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  width: 100%;
-  box-sizing: border-box;
-  scroll-margin-top: 80px;
-  padding: clamp(4rem, 9vh, 7rem) 0;
-  color: #fefefe;
+  padding: 4.5rem 0;
+  /* La lista entra desde la derecha (x: 40): sin esto, mientras espera su
+     animación la página tendría scroll horizontal. */
   overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 30%, rgba(246, 169, 75, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
-    var(--eventos-fondo, #0d0d0d);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-family: var(--fuente-portada);
 }
 
-.evento-cta .grid-container {
-  width: 100%;
-}
-
-/* Columna de mensaje y detalles */
-.evento-cta__eyebrow {
-  margin: 0 0 0.75rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--evento-acento);
+/* Mismos márgenes que el menú y los servicios: 1240 px y 20 px a los lados. */
+.evento-cta > .grid-container {
+  max-width: 80rem;
+  padding: 0 1.25rem;
 }
 
 .evento-cta__titulo {
-  margin: 0 0 1rem;
-  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
-  color: #fefefe;
+  margin: 0;
+  font-family: var(--fuente-cartel);
+  font-size: clamp(3.375rem, 7vw, 6.25rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 .evento-cta__bajada {
+  max-width: 27em;
+  margin: 1.5rem 0 1.875rem;
+  font-size: 1.3125rem;
+  line-height: 1.4;
+}
+
+.evento-cta__boton.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
   margin: 0;
-  max-width: 34rem;
-  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
-  color: #d0d0d0;
-  line-height: 1.6;
-}
-
-/* Grilla de cifras destacadas */
-.evento-cta__stats {
-  list-style: none;
-  margin: 2rem 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
-  max-width: 30rem;
-}
-
-.evento-cta__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 1rem 1.15rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  transition:
-    border-color 0.25s ease,
-    background-color 0.25s ease,
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.evento-cta__stat:hover {
-  transform: translateY(-3px);
-  border-color: rgba(246, 169, 75, 0.45);
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.evento-cta__stat-numero {
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  padding: 0 1.625rem;
+  border-radius: 4px;
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
+  font-family: inherit;
+  font-size: 1.125rem;
   font-weight: 800;
-  line-height: 1.1;
-  color: var(--evento-acento);
-  font-variant-numeric: tabular-nums;
 }
 
-.evento-cta__stat-etiqueta {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #d6d6d6;
+.evento-cta__boton.button:hover,
+.evento-cta__boton.button:focus {
+  background: #262e36;
+  color: var(--portada-papel);
 }
 
-/* Botón principal de acción */
-.evento-cta__accion {
-  margin-top: 2.25rem;
+.evento-cta__boton.button:focus-visible {
+  outline: 3px solid var(--portada-sobre-marca);
+  outline-offset: 3px;
 }
 
-.evento-cta__boton.button.large {
+.evento-cta__lista {
+  margin: 1.5rem 0 0;
+  border-top: 2px solid var(--portada-sobre-marca);
+}
+
+.evento-cta__tipo {
+  padding: 1.25rem 0;
+  border-bottom: 2px solid var(--portada-sobre-marca);
+}
+
+.evento-cta__lista .evento-cta__nombre {
   margin: 0;
-  background: var(--evento-acento);
-  color: #141414;
-  font-weight: 700;
-  font-size: 1.1rem;
-  padding: 1rem 2.5rem;
-  border-radius: 999px;
-  box-shadow: 0 10px 25px rgba(246, 169, 75, 0.3);
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s ease,
-    background-color 0.25s ease;
-}
-
-.evento-cta__boton.button.large:hover,
-.evento-cta__boton.button.large:focus {
-  background: #f7b464;
-  color: #141414;
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 14px 32px rgba(246, 169, 75, 0.45);
-}
-
-/* Columna de la galería interactiva */
-.evento-cta__galeria {
-  position: relative;
-}
-
-.evento-cta__hint {
-  margin: 0.9rem 0 0;
-  font-size: 0.8rem;
-  color: #929292;
-  letter-spacing: 0.08em;
+  font-family: var(--fuente-cartel);
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
   text-transform: uppercase;
-  font-weight: 600;
-  text-align: center;
+  overflow-wrap: break-word;
 }
 
-/* Ajustes responsivos */
-@media screen and (min-width: 521px) {
-  .evento-cta__galeria .accordion-gallery {
-    height: clamp(380px, 62vh, 520px) !important;
-  }
+.evento-cta__detalle {
+  margin: 0.375rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
-@media screen and (max-width: 63.9375em) {
-  .evento-cta__texto {
-    text-align: center;
-    margin-bottom: 2.5rem;
+@media screen and (min-width: 64em) {
+  .evento-cta {
+    padding: 6.25rem 0;
   }
 
-  .evento-cta__bajada,
-  .evento-cta__stats {
-    margin-left: auto;
-    margin-right: auto;
-  }
-}
-
-@media (max-width: 520px) {
-  .evento-cta__galeria .ag-panel--active {
-    min-height: 240px;
+  .evento-cta__grid > .evento-cta__texto {
+    padding-right: 2.8125rem;
   }
 
-  .evento-cta__galeria .accordion-gallery .ag-panel__media {
-    height: 100%;
-  }
-}
-
-@media screen and (max-width: 39.9375em) {
-  .evento-cta__stat {
-    padding: 0.85rem 0.9rem;
-  }
-
-  .evento-cta__stat-etiqueta {
-    font-size: 0.82rem;
-  }
-
-  .evento-cta__boton.button.large {
-    font-size: 1rem;
-    padding: 0.85rem 2rem;
+  .evento-cta__lista {
+    margin-top: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .evento-cta__stat,
-  .evento-cta__boton.button.large {
+  .evento-cta__boton.button {
     transition: none;
-  }
-
-  .evento-cta__boton.button.large:hover,
-  .evento-cta__boton.button.large:focus {
-    transform: none;
   }
 }

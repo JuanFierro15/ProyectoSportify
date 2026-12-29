@@ -1,11 +1,11 @@
 import React from 'react';
-import { Clock, Compass, Phone } from 'lucide-react';
 import { useVistaCanchas } from '../../context/VistaCanchasContext';
 import { DEPORTES } from '../../data/deportes';
 import negocio from '../../data/negocio.json';
 import canchasData from '../../data/canchas.json';
 import { enlaceTelefono, formatoTelefono, textoHorario } from '../../lib/negocio';
 import { esClicNormal, rutaReserva } from '../../lib/rutas';
+import LogoSportify from '../shared/LogoSportify';
 import useIrACanchas from './useIrACanchas';
 import './Footer.css';
 
@@ -34,7 +34,8 @@ function Footer() {
         <div className="grid-x grid-padding-x footer__cuerpo">
           <div className="cell small-12 large-4 footer__col">
             <p className="footer__marca">
-              Sportify
+              <LogoSportify className="footer__logo" />
+              <span className="show-for-sr">Sportify</span>
               <span className="footer__marca-sub">Reservas deportivas</span>
             </p>
             <p className="footer__bajada">
@@ -44,10 +45,7 @@ function Footer() {
           </div>
 
           <div className="cell small-12 medium-4 large-2 footer__col footer__col--separado">
-            <p className="footer__col-titulo">
-              <Compass size={15} aria-hidden="true" />
-              Navegación
-            </p>
+            <p className="footer__col-titulo">Navegación</p>
             <ul className="footer__nav">
               <li>
                 <a href="#hero-placeholder" onClick={manejarSeccion('hero-placeholder')}>
@@ -77,10 +75,7 @@ function Footer() {
           </div>
 
           <div className="cell small-12 medium-4 large-3 footer__col footer__col--separado">
-            <p className="footer__col-titulo">
-              <Clock size={15} aria-hidden="true" />
-              Horario
-            </p>
+            <p className="footer__col-titulo">Horario</p>
             <div className="footer__horario">
               <p className="footer__horario-dias">{negocio.dias}</p>
               <p>{textoHorario(canchasData.horas)}</p>
@@ -88,10 +83,7 @@ function Footer() {
           </div>
 
           <div className="cell small-12 medium-4 large-3 footer__col footer__col--separado">
-            <p className="footer__col-titulo">
-              <Phone size={15} aria-hidden="true" />
-              Contacto
-            </p>
+            <p className="footer__col-titulo">Contacto</p>
             <div className="footer__contacto">
               <p>{direccion}</p>
               <p>{zona}, {ciudad}</p>
@@ -105,7 +97,7 @@ function Footer() {
         <div className="footer__inferior">
           <div className="footer__inferior-fila">
             <p className="footer__copy">
-              &copy; {year} Sportify &middot; Proyecto universitario
+              &copy; {year} Sportify
             </p>
           </div>
         </div>

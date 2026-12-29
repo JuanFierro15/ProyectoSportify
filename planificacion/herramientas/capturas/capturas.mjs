@@ -279,21 +279,28 @@ async function main() {
       await sleep(2200);
     };
 
-    const scrollToHero = async (slug) => {
-      const slugJson = JSON.stringify(slug);
-      await evaluate(`(() => {
-        const sec = document.querySelector('#hero-placeholder [data-sport=' + ${slugJson} + ']');
-        if (!sec) throw new Error('Hero no encontrado: ' + ${slugJson});
-        const wrapper = sec.parentElement && sec.parentElement.classList.contains('pin-spacer')
-          ? sec.parentElement
-          : sec;
-        const top = window.scrollY + wrapper.getBoundingClientRect().top;
-        const recorrido = Math.max(400, wrapper.offsetHeight - window.innerHeight);
-        window.scrollTo(0, top + Math.round(recorrido * 0.35) + 12);
-      })()`);
-      await sleep(100);
-      await evaluate(`window.scrollBy(0, -12)`);
-      await sleep(1400);
+    // Espera a que el video de la portada esté pintado y lo lleva al segundo 1
+    // (tramo de pádel). El video sigue corriendo, así que el cuadro puede variar
+    // un poco entre corridas.
+    const waitForPortada = async (timeoutMs = 15000) => {
+      const start = Date.now();
+      while (Date.now() - start < timeoutMs) {
+        const listo = await evaluate(`(() => {
+          const v = document.querySelector('.hero-portada__video');
+          return Boolean(v && v.readyState >= 2 && v.currentTime > 0 && document.fonts.status === 'loaded');
+        })()`);
+        if (listo) {
+          await evaluate(`new Promise((resolve) => {
+            const v = document.querySelector('.hero-portada__video');
+            v.addEventListener('seeked', () => resolve(), { once: true });
+            v.currentTime = 1;
+          })`);
+          await sleep(300);
+          return;
+        }
+        await sleep(80);
+      }
+      throw new Error('Timeout esperando el video de la portada');
     };
 
     const openScene = async (ruta, isMobile = false) => {
@@ -375,21 +382,21 @@ async function main() {
     // --- 1) Página de inicio (escritorio y móvil) ---
     if (shouldRun('inicio')) {
       await openHome(false);
-      await scrollToHero('voley-playa');
+      await waitForPortada();
       await captureToFile(path.join(DOCS_OUT_DIR, 'inicio.webp'));
 
-      await scrollToHero('padel');
-      await captureToFile(path.join(DOCS_OUT_DIR, 'hero-padel.webp'));
-
-      await scrollToHero('futbol');
-      await captureToFile(path.join(DOCS_OUT_DIR, 'hero-futbol.webp'));
+      await evaluate(`(async () => {
+        const sec = document.getElementById('servicios');
+        const imgs = Array.from(sec.querySelectorAll('img'));
+        for (const img of imgs) img.loading = 'eager';
+        await Promise.all(imgs.map((img) => img.decode()));
+        window.scrollTo(0, window.scrollY + sec.getBoundingClientRect().top);
+      })()`);
+      await sleep(1800);
+      await captureToFile(path.join(DOCS_OUT_DIR, 'servicios.webp'));
 
       await evaluate(`(() => {
         const ev = document.getElementById('eventos');
-        const imgs = Array.from(ev.querySelectorAll('img'));
-        for (const img of imgs) {
-          if (img.loading === 'lazy') img.loading = 'eager';
-        }
         window.scrollTo(0, window.scrollY + ev.getBoundingClientRect().top);
       })()`);
       await sleep(1800);
@@ -403,7 +410,7 @@ async function main() {
       await captureToFile(path.join(DOCS_OUT_DIR, 'ubicacion.webp'));
 
       await openHome(true);
-      await scrollToHero('voley-playa');
+      await waitForPortada();
       await captureToFile(path.join(DOCS_OUT_DIR, 'movil-inicio.webp'));
     }
 

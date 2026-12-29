@@ -27,6 +27,21 @@ export function formatoPrecioCorto(valor) {
   return formatoPrecio.format(valor).replace(/\s/g, '');
 }
 
+// Precio por hora más bajo de las canchas de un deporte, y si hay más de uno.
+export function precioDesde(canchas, slug) {
+  if (!Array.isArray(canchas)) return null;
+  const precios = canchas.filter((c) => c.deporte === slug).map((c) => c.precioHora);
+  if (precios.length === 0) return null;
+  return { precio: Math.min(...precios), varia: new Set(precios).size > 1 };
+}
+
+export function textoPrecioDesde(canchas, slug) {
+  const desde = precioDesde(canchas, slug);
+  if (!desde) return '';
+  const precio = formatoPrecioCorto(desde.precio);
+  return desde.varia ? `desde ${precio} la hora` : `${precio} la hora`;
+}
+
 export function calcularPrecio(precioHora, nHoras) {
   const conBeneficio = nHoras >= MIN_HORAS_BENEFICIO;
   const descuentoHora = conBeneficio ? DESCUENTO_POR_HORA : 0;

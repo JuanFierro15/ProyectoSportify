@@ -1,26 +1,27 @@
 /* ==========================================================================
-   Navbar / Site Header
+   Menú principal (.site-header)
+   Bajo `large`: una fila (logo y acciones) y los enlaces en un panel bajo la
+   barra; 64 px de alto. Desde `large`: enlaces, logo centrado y acciones;
+   84 px de alto. Fondos: sobre el video, sólido (tinta) y página de reserva.
    ========================================================================== */
 
-/* El contenedor header fijo cubre todo el ancho con transición suave */
 .site-header {
   position: fixed;
   top: 0;
-  left: 0;
   right: 0;
-  width: 100%;
+  left: 0;
   z-index: 1000;
+  height: 64px;
+  color: #ffffff;
+  font-family: var(--fuente-portada);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.25s ease;
   will-change: transform;
 }
 
-/* Estado oculto: se desliza hacia arriba */
 .site-header--hidden {
   transform: translateY(-100%);
-  box-shadow: none !important;
 }
 
 /* Al recibir foco mediante navegación por teclado, se muestra inmediatamente */
@@ -28,316 +29,249 @@
   transform: none;
 }
 
-/* Estado visible: posicionado en el tope */
-.site-header--visible {
-  transform: translateY(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .site-header {
-    transition: background-color 0.25s ease,
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
   }
 }
 
-/* ==========================================================================
-   MODO 1: Transparente (sobre los videos hero / estado inicial)
-   Fondo completamente invisible, solo las letras flotando sobre el video
-   ========================================================================== */
-.site-header--transparent,
-.site-header--transparent #main-navbar,
-.site-header--transparent .top-bar,
-.site-header--transparent .top-bar-left,
-.site-header--transparent .top-bar-right,
-.site-header--transparent .top-bar ul,
-.site-header--transparent .menu {
-  background-color: transparent !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
+.site-header--solida {
+  background-color: var(--portada-tinta);
 }
 
-.site-header--transparent .site-header__logo {
-  color: #ffffff;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
-}
-
-.site-header--transparent .menu a,
-.site-header--transparent .site-header__btn-mis-reservas {
-  color: #ffffff !important;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
-  font-size: 1.08rem !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.01em;
-  padding: 0.55rem 1.05rem !important;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-.site-header--transparent .menu a:hover,
-.site-header--transparent .menu a:focus-visible,
-.site-header--transparent .site-header__btn-mis-reservas:hover,
-.site-header--transparent .site-header__btn-mis-reservas:focus-visible {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.2) !important;
-  backdrop-filter: blur(6px);
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 2px;
-}
-
-/* ==========================================================================
-   MODO 2: Con fondo claro (fuera de los videos, sobre el catálogo)
-   Fondo blanco con desenfoque suave para máxima legibilidad
-   ========================================================================== */
-.site-header--scrolled {
-  background-color: rgba(255, 255, 255, 0.96) !important;
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e2e8f0 !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
-}
-
-.site-header--scrolled #main-navbar,
-.site-header--scrolled .top-bar,
-.site-header--scrolled .top-bar-left,
-.site-header--scrolled .top-bar-right,
-.site-header--scrolled .top-bar ul,
-.site-header--scrolled .menu {
-  background-color: transparent !important;
-  background: transparent !important;
-}
-
-.site-header--scrolled .site-header__logo {
-  color: #0f172a;
-  filter: none;
-}
-
-.site-header--scrolled .menu a,
-.site-header--scrolled .site-header__btn-mis-reservas {
-  color: #0c5484 !important; /* Ratio > 7:1 contra blanco */
-  font-size: 1.05rem !important;
-  font-weight: 700 !important;
-  padding: 0.55rem 1rem !important;
-  border-radius: 8px;
-  text-shadow: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-.site-header--scrolled .menu a:hover,
-.site-header--scrolled .menu a:focus-visible,
-.site-header--scrolled .site-header__btn-mis-reservas:hover,
-.site-header--scrolled .site-header__btn-mis-reservas:focus-visible {
-  color: #083b5d !important;
-  background-color: #f1f5f9 !important;
-  outline: 2px solid #0c5484;
-  outline-offset: 2px;
-}
-
-/* ==========================================================================
-   MODO 3: Página de reserva (fondo oscuro, tema unificado con inicio)
-   ========================================================================== */
-.site-header.site-header--reserva {
-  background-color: #0d0d0d !important;
-  backdrop-filter: none !important;
-  border-bottom: 1px solid #262626 !important;
-  box-shadow: none !important;
-}
-
-.site-header.site-header--reserva #main-navbar,
-.site-header.site-header--reserva .top-bar,
-.site-header.site-header--reserva .top-bar-left,
-.site-header.site-header--reserva .top-bar-right,
-.site-header.site-header--reserva .top-bar ul,
-.site-header.site-header--reserva .menu {
-  background-color: transparent !important;
-  background: transparent !important;
-}
-
-.site-header.site-header--reserva .site-header__logo {
+.site-header--reserva {
+  border-bottom: 1px solid #262626;
+  background-color: #0d0d0d;
   color: #f2f2f2;
-  filter: none;
 }
 
-.site-header.site-header--reserva .menu a {
-  color: #f2f2f2 !important;
-  font-size: 1.05rem !important;
-  font-weight: 600 !important;
-  padding: 0.55rem 1rem !important;
-  border-radius: 8px;
-  text-shadow: none !important;
-  transition: color 0.15s ease, background-color 0.15s ease;
+/* Degradado propio sobre el video: hasta el borde inferior de la barra deja
+   pasar como mucho un 36 % del cuadro, así el texto blanco supera 4,5:1 aun
+   sobre un cuadro completamente blanco. Luego se desvanece. */
+.site-header--sobre-video::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 125%;
+  background: linear-gradient(
+    rgba(14, 18, 22, 0.76),
+    rgba(14, 18, 22, 0.64) 80%,
+    rgba(14, 18, 22, 0)
+  );
+  pointer-events: none;
 }
 
-.site-header.site-header--reserva .menu a:hover,
-.site-header.site-header--reserva .menu a:focus-visible {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  outline: 2px solid #f2f2f2;
-  outline-offset: 2px;
-}
-
-.site-header.site-header--reserva .site-header__btn-mis-reservas {
-  color: #f2f2f2 !important;
-  font-size: 1.05rem !important;
-  font-weight: 600 !important;
-  padding: 0.5rem 0.9rem !important;
-  border: 1px solid #4a4a4a !important;
-  border-radius: 8px !important;
-  background-color: transparent !important;
-  text-shadow: none !important;
-  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.site-header.site-header--reserva .site-header__btn-mis-reservas:hover,
-.site-header.site-header--reserva .site-header__btn-mis-reservas:focus-visible {
-  color: #ffffff !important;
-  border-color: #8f8f8f !important;
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  outline: 2px solid #f2f2f2;
-  outline-offset: 2px;
-}
-
-/* Layout general de la barra */
-.site-header .top-bar {
-  padding: 0.65rem 1.75rem;
-  max-width: 1200px;
-  margin: 0 auto;
+.site-header__barra {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
+  gap: 8px;
+  height: 100%;
+  padding: 0 10px;
 }
 
-.site-header__brand {
+.site-header__enlaces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ganan al color de enlace de Foundation en reposo, hover y foco. */
+.site-header a,
+.site-header a:hover,
+.site-header a:focus {
+  color: inherit;
+}
+
+/* La barra siempre es oscura: contorno blanco en todos los controles. */
+.site-header :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.site-header__marca {
   display: flex;
-  /* Del ancho del logo: el contorno de foco y la zona de clic no se estiran
-     por toda la columna. */
-  width: fit-content;
   align-items: center;
-  text-decoration: none;
-  padding: 0.35rem 0;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 .site-header__logo {
   display: block;
-  height: 2.25rem;
   width: auto;
+  max-width: 100%;
+  height: 24px;
 }
 
-/* Foco del logo con el mismo contorno que los enlaces del menú en cada estado
-   (el nativo del navegador casi no se ve sobre el video). */
-.site-header__brand:focus-visible {
-  outline-offset: 4px;
-  border-radius: 6px;
-}
-
-.site-header--transparent .site-header__brand:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.8);
-}
-
-.site-header--scrolled .site-header__brand:focus-visible {
-  outline: 2px solid #0c5484;
-}
-
-.site-header.site-header--reserva .site-header__brand:focus-visible {
-  outline: 2px solid #f2f2f2;
-}
-
-.site-header .menu {
+.site-header__acciones {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0;
+  gap: 4px;
 }
 
-.site-header .menu li {
-  list-style: none;
-}
-
-.site-header__btn-mis-reservas {
+.site-header__btn-mis-reservas,
+.site-header__menu {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  line-height: inherit;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   margin: 0;
+  border-radius: 4px;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
 }
 
-/* Espacio de anclaje para no tapar títulos con la barra fija */
-#hero-placeholder,
-#eventos {
-  scroll-margin-top: 80px;
+.site-header__btn-mis-reservas:hover,
+.site-header__menu:hover {
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
-/* Bajo `large` (celular y tablet): una sola fila, con áreas táctiles de 44 px.
-   El `#main-navbar` gana a los rellenos y letras de las tres variantes. */
+.site-header a.site-header__reservar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 4px;
+  background-color: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.site-header a.site-header__reservar:hover {
+  background-color: var(--portada-marca-activa);
+}
+
+/* Celular y tablet: los enlaces van en el panel. Cerrado, `visibility` los saca
+   del orden del foco y de los lectores de pantalla. */
 @media screen and (max-width: 63.99875em) {
-  .site-header .top-bar {
-    flex-wrap: nowrap;
-    padding: 0.375rem 0.75rem;
+  .site-header__nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 20px 20px;
+    background-color: var(--portada-tinta);
+    visibility: hidden;
   }
 
-  .site-header__brand {
-    min-height: 2.75rem;
+  .site-header__nav--abierta {
+    visibility: visible;
   }
 
-  .site-header__logo {
-    height: 1.75rem;
-  }
-
-  .site-header .menu {
-    flex-wrap: nowrap;
-    gap: 0.25rem;
-  }
-
-  #main-navbar .menu a,
-  #main-navbar .site-header__btn-mis-reservas {
+  .site-header a.site-header__enlace {
     display: flex;
     align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: 0 0.375rem !important;
-    font-size: 0.875rem !important;
-    white-space: nowrap;
+    min-height: 56px;
+    font-family: var(--fuente-cartel);
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  /* Hacia adentro, para que el desplazamiento del panel no lo recorte. */
+  .site-header a.site-header__enlace:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .site-header__texto-reservas {
+    display: none;
   }
 }
 
-/* Celular: logo y "Mis reservas" en la primera fila y los enlaces en la
-   segunda (4 + 44 + 4 + 44 + 4 = 100 px, más el borde). */
-@media screen and (max-width: 640px) {
-  .site-header .top-bar {
-    position: relative;
-    flex-wrap: wrap;
-    row-gap: 0.25rem;
-    padding-block: 0.25rem;
+/* Las columnas laterales miden lo mismo: el logo queda en el centro real. */
+@media screen and (min-width: 64em) {
+  .site-header {
+    height: 84px;
   }
 
-  .site-header .top-bar-left,
-  .site-header .top-bar-right {
-    flex: 0 0 100%;
-    max-width: 100%;
-    margin: 0;
+  .site-header__barra {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    width: min(1240px, 100% - 40px);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .site-header__nav {
+    justify-self: start;
+  }
+
+  .site-header__enlaces {
+    display: flex;
+    gap: 30px;
+  }
+
+  .site-header a.site-header__enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .site-header a.site-header__enlace:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
   }
 
   .site-header__logo {
-    height: 2rem;
+    max-width: none;
+    height: 34px;
   }
 
-  /* Sin posición propia, para que "Mis reservas" se ubique contra la barra. */
-  .site-header .menu {
-    position: static;
-    width: 100%;
-    justify-content: space-between;
-    gap: 0;
+  .site-header__acciones {
+    justify-self: end;
+    gap: 20px;
   }
 
-  /* "Mis reservas" sube a la fila del logo sin cambiar el orden del foco. */
-  .site-header .menu li:last-child {
-    position: absolute;
-    top: 0.25rem;
-    right: 0.75rem;
+  .site-header__btn-mis-reservas {
+    padding: 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .site-header a.site-header__reservar {
+    padding: 0 20px;
+    font-size: 18px;
+  }
+
+  .site-header__icono-reservas,
+  .site-header__menu {
+    display: none;
+  }
+}
+
+/* Espacio de anclaje: el alto del menú, para que no tape el inicio de cada
+   sección. El hero queda debajo de la barra transparente. */
+#hero-placeholder {
+  scroll-margin-top: 0;
+}
+
+#servicios,
+#eventos,
+#ubicacion {
+  scroll-margin-top: 64px;
+}
+
+@media screen and (min-width: 64em) {
+  #servicios,
+  #eventos,
+  #ubicacion {
+    scroll-margin-top: 84px;
   }
 }
