@@ -15,6 +15,8 @@ describe('Navbar y useIrACanchas (S9)', () => {
   });
 
   test('el header no tiene aria-hidden ni enlaces fuera del orden de tabulacion cuando esta oculto', () => {
+    // Al bajar solo se oculta en la página de reserva
+    window.history.pushState(null, '', '/reservar/voley-playa');
     render(
       <ReservasProvider>
         <VistaCanchasProvider>
@@ -32,7 +34,7 @@ describe('Navbar y useIrACanchas (S9)', () => {
       window.dispatchEvent(new Event('scroll'));
     });
 
-    expect(header).not.toHaveClass('site-header--hidden');
+    expect(header).toHaveClass('site-header--hidden');
     expect(header).not.toHaveAttribute('aria-hidden');
 
     // Todos los controles interactivos dentro del header conservan tabIndex accesible
@@ -45,7 +47,7 @@ describe('Navbar y useIrACanchas (S9)', () => {
     expect(botonMisReservas.getAttribute('tabindex')).not.toBe('-1');
   });
 
-  test('el clic en "Canchas" del navbar navega a la pagina de reserva (/reservar/voley-playa)', () => {
+  test('el clic en "Reservar" del navbar navega a la pagina de reserva (/reservar/voley-playa)', () => {
     render(
       <ReservasProvider>
         <VistaCanchasProvider>
@@ -75,7 +77,7 @@ describe('Navbar y useIrACanchas (S9)', () => {
     expect(window.location.pathname).toBe('/reservar/voley-playa');
   });
 
-  test('al estar en la pagina de reserva, el clic en "Canchas" hace scroll al tope', () => {
+  test('al estar en la pagina de reserva, el clic en "Reservar" hace scroll al tope', () => {
     window.history.pushState(null, '', '/reservar/voley-playa');
     const spyScroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
@@ -165,7 +167,7 @@ describe('Navbar y useIrACanchas (S9)', () => {
     }
   );
 
-  test('en inicio, el clic en "Inicio" del navbar desplaza al tope suavemente', () => {
+  test('en inicio, el clic en el logo del navbar desplaza al tope suavemente', () => {
     const spyScroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 
     try {
@@ -184,7 +186,7 @@ describe('Navbar y useIrACanchas (S9)', () => {
     }
   });
 
-  test('en inicio, el clic en "Inicio" del navbar usa behavior auto con prefers-reduced-motion: reduce', () => {
+  test('en inicio, el clic en el logo del navbar usa behavior auto con prefers-reduced-motion: reduce', () => {
     const matchMediaOriginal = window.matchMedia;
     const spyScroll = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     window.matchMedia = vi.fn().mockImplementation((query) => ({
