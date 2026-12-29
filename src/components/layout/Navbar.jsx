@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Ticket } from 'lucide-react';
+import { Menu, Ticket, X } from 'lucide-react';
 import { useVistaCanchas } from '../../context/VistaCanchasContext';
 import { DEPORTES } from '../../data/deportes';
 import { esClicNormal, rutaReserva } from '../../lib/rutas';
@@ -9,30 +9,41 @@ import MisReservas from './MisReservas';
 import useIrACanchas from './useIrACanchas';
 import './Navbar.css';
 
+const SECCIONES = [
+  { id: 'servicios', texto: 'Canchas' },
+  { id: 'eventos', texto: 'Eventos' },
+  { id: 'ubicacion', texto: 'Ubicación' },
+];
+const ID_PANEL = 'menu-principal';
+// `large` de Foundation: desde aquí los enlaces van en la barra.
+const PANTALLA_GRANDE = '(min-width: 64em)';
+// Alto del menú desde `large` (ver Navbar.css).
+const ALTO_MENU = 84;
+
 /**
- * Barra de navegación superior interactiva.
+ * Menú principal: enlaces a las secciones, la marca al centro y las acciones
+ * ("Mis reservas" y "Reservar"). Bajo `large`, los enlaces van en un panel que
+ * se despliega bajo la barra.
  *
- * Características:
- * - Al cargar la página de inicio o presionar "Inicio", la barra se visualiza en su
- *   estado inicial transparente (fondo invisible, solo letras legibles y destacadas
- *   sobre el video), permitiendo ir directamente a Canchas o Eventos sin necesidad de
- *   ver todos los videos.
- * - Al hacer scroll hacia abajo, la barra se oculta inmediatamente.
- * - Al hacer scroll hacia arriba o mover el cursor hacia el borde superior, la barra
- *   se vuelve a desplegar suavemente.
- * - Adapta automáticamente su contraste: transparente con letras blancas flotantes sobre
- *   el hero video, y superficie clara con letras oscuras al desplazarse más allá de los
- *   heros o en la página de reserva (que no tiene heros).
- * - Desde la página de reserva, "Inicio", "Eventos" y "Ubicación" vuelven al inicio
- *   y bajan a esa sección (`irASeccion`); "Canchas" sube al tope de la misma página.
+ * - En el inicio está siempre a la vista: transparente sobre `#hero-placeholder`
+ *   y sólido después o con el panel abierto.
+ * - En la página de reserva se oculta al bajar y vuelve al subir, al acercar el
+ *   cursor al borde superior o al recibir el foco.
+ * - Desde la página de reserva, las secciones y el logo vuelven al inicio
+ *   (`irASeccion`); "Reservar" sube al tope de la misma página.
+ * - El panel se cierra al elegir un enlace, con Escape, al tocar fuera, cuando
+ *   el foco sale de él y de su botón, al cambiar de página y al pasar a `large`.
  */
 function Navbar() {
   const { deporteAbierto, irASeccion } = useVistaCanchas();
   const irACanchas = useIrACanchas();
   const [visible, setVisible] = useState(true);
   const [sobreHero, setSobreHero] = useState(() => !deporteAbierto);
+  const [menuAbierto, setMenuAbierto] = useState(false);
   const [misReservasAbierto, setMisReservasAbierto] = useState(false);
   const botonMisReservasRef = useRef(null);
+  const panelRef = useRef(null);
+  const botonMenuRef = useRef(null);
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -41,20 +52,20 @@ function Navbar() {
       const heros = document.getElementById('hero-placeholder');
       if (!heros) return false;
       const rect = heros.getBoundingClientRect();
-      return rect.bottom > 80;
+      // El píxel de más cubre el redondeo al anclar la sección siguiente.
+      return rect.bottom > ALTO_MENU + 1;
     };
 
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      const enHero = checkHero();
-      setSobreHero(enHero);
+      setSobreHero(checkHero());
 
       if (currentScrollY <= 25) {
         // Estado inicial o tope de página: siempre visible
         setVisible(true);
       } else if (currentScrollY > lastScrollY + 5) {
-        // Al scrollear hacia abajo: ocultar inmediatamente
-        setVisible(false);
+        // Al bajar se oculta solo en la página de reserva
+        setVisible(!deporteAbierto);
       } else if (currentScrollY < lastScrollY - 5) {
         // Al scrollear hacia arriba: desplegar inmediatamente
         setVisible(true);
@@ -77,6 +88,7 @@ function Navbar() {
     // Sincronizar el estado al montar y al cambiar de página (inicio <-> reserva)
     setVisible(true);
     setSobreHero(checkHero());
+    setMenuAbierto(false);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
@@ -84,9 +96,54 @@ function Navbar() {
     };
   }, [deporteAbierto]);
 
+  const estaEnElMenu = (nodo) =>
+    panelRef.current.contains(nodo) || botonMenuRef.current.contains(nodo);
+
+  useEffect(() => {
+    if (!menuAbierto) return undefined;
+
+    panelRef.current.querySelector('a').focus();
+
+    const cerrar = () => setMenuAbierto(false);
+    const alPresionarTecla = (e) => {
+      if (e.key !== 'Escape') return;
+      cerrar();
+      botonMenuRef.current.focus();
+    };
+    const alTocar = (e) => {
+      if (!estaEnElMenu(e.target)) cerrar();
+    };
+    // Tocar un iframe (el mapa) no llega al documento: solo sale de la ventana.
+    const alSalirDeLaVentana = () => {
+      if (document.activeElement.tagName === 'IFRAME') cerrar();
+    };
+    const pantallaGrande = window.matchMedia(PANTALLA_GRANDE);
+    const alCambiarTamano = (e) => {
+      if (e.matches) cerrar();
+    };
+
+    document.addEventListener('keydown', alPresionarTecla);
+    document.addEventListener('pointerdown', alTocar, true);
+    window.addEventListener('blur', alSalirDeLaVentana);
+    pantallaGrande.addEventListener('change', alCambiarTamano);
+
+    return () => {
+      document.removeEventListener('keydown', alPresionarTecla);
+      document.removeEventListener('pointerdown', alTocar, true);
+      window.removeEventListener('blur', alSalirDeLaVentana);
+      pantallaGrande.removeEventListener('change', alCambiarTamano);
+    };
+  }, [menuAbierto]);
+
+  // Sin destino (`relatedTarget`) no se cierra: Safari no enfoca los botones al
+  // tocarlos y el mismo toque volvería a abrir el panel.
+  const alPerderFoco = (e) => {
+    if (e.relatedTarget && !estaEnElMenu(e.relatedTarget)) {
+      setMenuAbierto(false);
+    }
+  };
+
   const irAInicio = (e) => {
-    setVisible(true);
-    setSobreHero(true);
     if (esClicNormal(e)) {
       e.preventDefault();
       if (deporteAbierto) {
@@ -105,73 +162,96 @@ function Navbar() {
   };
 
   const manejarSeccion = (id) => (e) => {
+    setMenuAbierto(false);
     if (esClicNormal(e)) {
       e.preventDefault();
       irASeccion(id);
     }
   };
 
+  let fondo = 'solida';
+  if (deporteAbierto) fondo = 'reserva';
+  else if (sobreHero && !menuAbierto) fondo = 'sobre-video';
+
   return (
     <header
-      className={`site-header ${
-        visible ? 'site-header--visible' : 'site-header--hidden'
-      } ${sobreHero ? 'site-header--transparent' : 'site-header--scrolled'}${
-        deporteAbierto ? ' site-header--reserva' : ''
-      }`}
+      className={`site-header site-header--${
+        visible || menuAbierto ? 'visible' : 'hidden'
+      } site-header--${fondo}`}
     >
-      <div className="top-bar" id="main-navbar">
-        <div className="top-bar-left">
-          <a
-            href="#hero-placeholder"
-            className="site-header__brand"
-            onClick={irAInicio}
-          >
-            <LogoSportify className="site-header__logo" />
-            <span className="show-for-sr">Sportify</span>
-          </a>
-        </div>
-        <div className="top-bar-right">
-          <ul className="menu">
-            <li>
-              <a href="#hero-placeholder" onClick={irAInicio}>
-                Inicio
-              </a>
-            </li>
-            <li>
-              <a
-                href={rutaReserva(DEPORTES[0].slug)}
-                aria-current={deporteAbierto ? 'page' : undefined}
-                onClick={irACanchas}
-              >
-                Canchas
-              </a>
-            </li>
-            <li>
-              {/* En móvil se acorta a "Eventos" para que los enlaces
-                  quepan en una sola fila. */}
-              <a href="#eventos" onClick={manejarSeccion('eventos')}>
-                <span className="show-for-medium">Eventos especiales</span>
-                <span className="hide-for-medium">Eventos</span>
-              </a>
-            </li>
-            <li>
-              <a href="#ubicacion" onClick={manejarSeccion('ubicacion')}>
-                Ubicación
-              </a>
-            </li>
-            <li>
-              <button
-                type="button"
-                ref={botonMisReservasRef}
-                className="site-header__btn-mis-reservas"
-                onClick={() => setMisReservasAbierto(true)}
-                aria-label="Mis reservas"
-              >
-                <Ticket size={18} aria-hidden="true" />
-                <span className="show-for-medium">Mis reservas</span>
-              </button>
-            </li>
+      <div className="site-header__barra">
+        <nav
+          id={ID_PANEL}
+          ref={panelRef}
+          className={`site-header__nav${
+            menuAbierto ? ' site-header__nav--abierta' : ''
+          }`}
+          aria-label="Principal"
+          onBlur={alPerderFoco}
+        >
+          <ul className="site-header__enlaces">
+            {SECCIONES.map(({ id, texto }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className="site-header__enlace"
+                  onClick={manejarSeccion(id)}
+                >
+                  {texto}
+                </a>
+              </li>
+            ))}
           </ul>
+        </nav>
+
+        <a
+          href="#hero-placeholder"
+          className="site-header__marca"
+          onClick={irAInicio}
+        >
+          <LogoSportify className="site-header__logo" />
+          <span className="show-for-sr">Sportify</span>
+        </a>
+
+        <div className="site-header__acciones">
+          <button
+            type="button"
+            ref={botonMisReservasRef}
+            className="site-header__btn-mis-reservas"
+            onClick={() => setMisReservasAbierto(true)}
+            aria-label="Mis reservas"
+          >
+            <Ticket
+              size={20}
+              className="site-header__icono-reservas"
+              aria-hidden="true"
+            />
+            <span className="site-header__texto-reservas">Mis reservas</span>
+          </button>
+          <a
+            href={rutaReserva(DEPORTES[0].slug)}
+            className="site-header__reservar"
+            aria-current={deporteAbierto ? 'page' : undefined}
+            onClick={irACanchas}
+          >
+            Reservar
+          </a>
+          <button
+            type="button"
+            ref={botonMenuRef}
+            className="site-header__menu"
+            aria-expanded={menuAbierto}
+            aria-controls={ID_PANEL}
+            aria-label={menuAbierto ? 'Cerrar menú' : 'Abrir menú'}
+            onClick={() => setMenuAbierto((abierto) => !abierto)}
+            onBlur={alPerderFoco}
+          >
+            {menuAbierto ? (
+              <X size={24} aria-hidden="true" />
+            ) : (
+              <Menu size={24} aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
 
