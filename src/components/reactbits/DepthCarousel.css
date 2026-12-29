@@ -20,9 +20,8 @@
 }
 
 .depth-carousel:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 4px;
-  border-radius: 12px;
 }
 
 .depth-carousel__stage {
@@ -43,10 +42,9 @@
   height: var(--dc-card-h);
   transform-origin: center center;
   overflow: hidden;
-  background: #0b0d12;
-  box-shadow:
-    0 30px 60px -20px rgba(0, 0, 0, 0.65),
-    0 8px 20px -10px rgba(0, 0, 0, 0.5);
+  background: var(--portada-tinta);
+  /* Esquinas rectas: el radio llega como estilo en línea */
+  border-radius: 0 !important;
   will-change: transform, opacity;
   cursor: pointer;
   transform: translate(-50%, -50%);
@@ -95,8 +93,21 @@
 }
 
 .depth-carousel__trigger:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.85);
+  outline: 3px solid var(--portada-tinta);
   outline-offset: -3px;
+}
+
+/* Anillo doble, por encima del contenido de la tarjeta: tinta por fuera,
+   contra la página, y blanco por dentro, contra la foto */
+.depth-carousel__trigger:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  box-shadow:
+    inset 0 0 0 3px var(--portada-tinta),
+    inset 0 0 0 6px var(--portada-papel);
+  pointer-events: none;
 }
 
 .depth-carousel__tint {
@@ -124,36 +135,33 @@
   transform: translateY(-50%);
   /* Encima de las tarjetas 3D del stage (z-index hasta 2000), confinado al carrusel */
   z-index: 3000;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  width: 52px;
+  height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid #444444;
-  border-radius: 999px;
-  background: #1c1c1c;
-  color: #ffffff;
+  border: 0;
+  border-radius: var(--reserva-radio);
+  background: var(--reserva-texto);
+  color: var(--reserva-seccion);
   cursor: pointer;
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
+    background-color 0.2s ease,
     transform 0.2s ease;
 }
 
 .depth-carousel__arrow:hover {
-  background: #282828;
-  border-color: #666666;
+  background: var(--reserva-texto-2);
 }
 
 .depth-carousel__arrow:active {
   transform: translateY(-50%) scale(0.94);
 }
 
-.depth-carousel__arrow:focus-visible,
-.depth-carousel__dot:focus-visible {
-  outline: 2px solid var(--accent, #1779ba);
+/* El filo claro separa el anillo del botón también sobre una foto oscura */
+.depth-carousel__arrow:focus-visible {
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--reserva-seccion);
 }
 
 .depth-carousel__arrow--prev {
@@ -172,11 +180,6 @@
   /* Encima de las tarjetas 3D del stage (z-index hasta 2000), confinado al carrusel */
   z-index: 3000;
   display: flex;
-  gap: 2px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #1c1c1c;
-  border: 1px solid #444444;
 }
 
 .depth-carousel__dot {
@@ -187,26 +190,29 @@
   justify-content: center;
   padding: 0;
   border: none;
-  border-radius: 999px;
   background: transparent;
   cursor: pointer;
+}
+
+.depth-carousel__dot:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: -3px;
 }
 
 .depth-carousel__dot::after {
   content: '';
   display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
+  width: 22px;
+  height: 5px;
+  background: var(--reserva-linea);
   transition:
     width 0.25s ease,
-    background 0.25s ease;
+    background-color 0.25s ease;
 }
 
 .depth-carousel__dot.is-active::after {
-  width: 20px;
-  background: #fff;
+  width: 34px;
+  background: var(--reserva-texto);
 }
 
 @media (prefers-reduced-motion: reduce) {

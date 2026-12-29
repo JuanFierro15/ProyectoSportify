@@ -341,10 +341,12 @@
   }
 }
 
+/* Alto del carrusel. En celular la tarjeta ocupa casi todo el alto y deja ver
+   el borde de las vecinas. */
 .vista-canchas__cuerpo {
   position: relative;
-  height: clamp(380px, 112vw, 600px);
-  margin-bottom: 3.75rem; /* espacio para la pastilla de puntos (50 px, bottom: -40px) + 20 px de aire */
+  height: min(108vw, 600px);
+  margin-bottom: 3.75rem; /* puntos bajo la tarjeta (40 px) + 20 px de aire */
   container-type: size;
 }
 
@@ -372,13 +374,11 @@
    y como referencia del paso de arrastre/rueda. Por eso el carrusel se
    monta con `autoScale={false}`: su escala automática con transform no
    achica la caja de layout y en celular dejaba la tarjeta diminuta con
-   huecos arriba y abajo. En celular el límite por ancho (102cqw) deja la
-   tarjeta en un 82 % del ancho aprox. */
+   huecos arriba y abajo. */
 .vista-canchas__cuerpo .depth-carousel__card {
   width: auto;
-  height: min(92cqh, 102cqw, 760px);
+  height: min(98cqh, 112cqw, 760px);
   aspect-ratio: 720 / 893;
-  box-shadow: 0 28px 50px -28px rgba(15, 23, 42, 0.55), 0 10px 22px -14px rgba(15, 23, 42, 0.35);
 }
 
 @media screen and (min-width: 40em) {
@@ -390,27 +390,37 @@
 /* Puntos del carrusel debajo de la tarjeta (no encima de la foto) */
 .vista-canchas__cuerpo .depth-carousel__dots {
   bottom: -40px; /* sobresale 40 px bajo la tarjeta; ligado al margin-bottom de .vista-canchas__cuerpo */
-  background: #1c1c1c;
-  border: 1px solid #444444;
-  backdrop-filter: none;
 }
 
-.vista-canchas__cuerpo .depth-carousel__dot {
-  background: transparent;
-}
+/* Celular: flechas y puntos en una fila bajo la foto (de 10 a 62 px bajo el
+   carrusel), con las flechas en los extremos y 22 px libres antes de lo que
+   sigue */
+@media screen and (max-width: 63.99875em) {
+  .vista-canchas__cuerpo {
+    margin-bottom: 5.25rem;
+  }
 
-.vista-canchas__cuerpo .depth-carousel__dot.is-active::after {
-  background: #ffffff;
-}
+  .vista-canchas__cuerpo .depth-carousel__arrow {
+    top: calc(100% + 10px);
+    transform: none;
+  }
 
-/* Foco del carrusel a 3:1: tinta sobre la página y blanco en la pastilla */
-.vista-canchas__cuerpo .depth-carousel:focus-visible,
-.vista-canchas__cuerpo .depth-carousel__arrow:focus-visible {
-  outline-color: var(--reserva-texto);
-}
+  .vista-canchas__cuerpo .depth-carousel__arrow:active {
+    transform: scale(0.94);
+  }
 
-.vista-canchas__cuerpo .depth-carousel__dot:focus-visible {
-  outline-color: #ffffff;
+  .vista-canchas__cuerpo .depth-carousel__arrow--prev {
+    left: 0;
+  }
+
+  .vista-canchas__cuerpo .depth-carousel__arrow--next {
+    right: 0;
+  }
+
+  .vista-canchas__cuerpo .depth-carousel__dots {
+    top: calc(100% + 14px);
+    bottom: auto;
+  }
 }
 
 .vista-canchas__vacio {
@@ -419,90 +429,95 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  min-height: 380px;
+  height: 100%;
   padding: 2rem 1rem;
+  border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
   text-align: center;
+  font-size: 1.125rem;
   color: var(--reserva-texto-2);
 }
 
-/* Estilo base de "card cancha-card": único consumidor desde que el catálogo
-   en scroll (Bloque 3 original) se reemplazó por esta vista. Radio, franja
-   de acento superior y sombra teñida con el acento (con fallback a la
-   sombra gris original si el navegador no soporta color-mix). */
-.cancha-card {
-  position: relative;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  border: none;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.vista-canchas__vacio p {
+  margin: 0;
 }
 
-@supports (box-shadow: 0 0 0 color-mix(in srgb, red 50%, transparent)) {
-  .cancha-card {
-    box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--accent) 22%, transparent),
-      0 2px 4px -1px color-mix(in srgb, var(--accent) 14%, transparent);
-  }
+/* Gana a la letra de 12 px de `.button.small` de Foundation */
+.vista-canchas__vacio .button {
+  font-size: 1.0625rem;
 }
 
-.cancha-card::before {
-  content: '';
-  display: block;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--accent),
-    color-mix(in srgb, var(--accent) 45%, white)
-  );
+/* Cuadrícula (deportes con menos de 3 canchas): un botón por cancha */
+.vista-canchas__grid-estatico {
+  row-gap: 1rem;
 }
 
-.cancha-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 30px -4px rgba(0, 0, 0, 0.12);
-}
-
-@supports (box-shadow: 0 0 0 color-mix(in srgb, red 50%, transparent)) {
-  .cancha-card:hover {
-    box-shadow: 0 16px 30px -4px color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-}
-
-/* Layout estático (deportes con menos de 3 canchas): reutiliza el estilo de
-   arriba ("card cancha-card") sobre un <button> clicable. */
 .vista-canchas .cancha-card.vista-canchas__card-estatica {
+  position: relative;
   width: 100%;
+  height: 100%;
   min-height: 160px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0;
+  padding: 1rem 2.5rem;
   border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
   background: var(--reserva-seccion);
   color: var(--reserva-texto);
-  font: inherit;
+  box-shadow: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
-.vista-canchas .cancha-card.vista-canchas__card-estatica--activa {
+.vista-canchas .cancha-card.vista-canchas__card-estatica:hover:not(:disabled) {
+  background: var(--reserva-suave);
+}
+
+.vista-canchas .cancha-card.vista-canchas__card-estatica:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
+}
+
+/* La elegida se distingue además por el marco grueso y el visto */
+.vista-canchas .cancha-card.vista-canchas__card-estatica--activa,
+.vista-canchas .cancha-card.vista-canchas__card-estatica--activa:hover:not(:disabled) {
   background: var(--accent);
   color: var(--accent-contrast);
+  box-shadow: inset 0 0 0 4px var(--reserva-texto);
+}
+
+.vista-canchas__card-estatica--activa::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  width: 10px;
+  height: 20px;
+  border-right: 4px solid currentColor;
+  border-bottom: 4px solid currentColor;
+  transform: rotate(45deg);
 }
 
 .vista-canchas__card-nombre {
-  font-size: 1.15rem;
-  font-weight: 700;
+  font: 900 2.125rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
 }
 
-.vista-canchas__cuerpo .tarjeta-cancha__nombre {
-  font-size: clamp(1.25rem, 4.2cqh, 2rem);
+/* Motivo por el que una cancha no se puede agregar al torneo */
+.vista-canchas__card-motivo {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
-.vista-canchas__cuerpo .tarjeta-cancha__descripcion {
-  font-size: clamp(0.85rem, 2.4cqh, 1rem);
+.vista-canchas .cancha-card.vista-canchas__card-estatica:disabled {
+  border-color: var(--reserva-linea);
+  background: var(--reserva-suave);
+  color: var(--reserva-texto-tenue);
+  cursor: not-allowed;
 }
 
 .vista-canchas__reserva {
@@ -549,9 +564,9 @@
 }
 
 .vista-canchas__panel-unidad {
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.75);
+  color: color-mix(in srgb, var(--portada-papel) 78%, var(--portada-tinta));
 }
 
 .vista-canchas__badges {
@@ -564,13 +579,12 @@
 }
 
 .vista-canchas__badge {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 1rem;
+  line-height: 1.35;
   font-weight: 600;
-  color: var(--accent-text);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-  transition: color 0.35s ease, background-color 0.35s ease;
+  color: var(--portada-papel);
+  background: color-mix(in srgb, var(--portada-papel) 16%, var(--portada-tinta));
 }
 
 /* --- Visor a pantalla completa: foto en grande de la tarjeta activa,
@@ -605,8 +619,8 @@
   margin: 0;
   padding: 0;
   border: none;
-  background: #05060a;
-  color: #fff;
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
   opacity: 1;
   transition: opacity 0.22s ease;
 }
@@ -616,7 +630,7 @@
    el <dialog> no llegara a cubrirla entera, esto sigue tapando la vista de
    canchas por completo en vez de solo atenuarla. */
 .vista-canchas__visor::backdrop {
-  background: #05060a;
+  background: var(--portada-tinta);
 }
 
 .vista-canchas__visor[open] {
@@ -648,11 +662,10 @@
      de arriba): ahora el <dialog> es la ventana completa sin padding, así
      que ese espacio alrededor de la imagen/información lo pone este
      contenedor -- que sigue midiendo el área completa, no achicándose por
-     su propio padding -- para que quede tapado por su fondo opaco y no por
-     el `background` translúcido de antes. */
+     su propio padding -- para que quede tapado por su fondo opaco. */
   padding: clamp(1rem, 4vw, 2.5rem);
   overflow: hidden;
-  background: #0c0e13;
+  background: var(--portada-tinta);
   transform: scale(1);
   transition: transform 0.22s ease;
 }
@@ -660,10 +673,9 @@
 /* Fondo compartido -- una sola capa para todo el visor, no una por elemento
    -- con la misma foto de la cancha en su versión liviana de 720, muy
    difuminada y oscurecida: así las franjas que deja `object-fit: contain`
-   y, en horizontal, la columna de información, no se ven vacías.
-   `.vista-canchas__visor-imagen-wrap` y `.vista-canchas__visor-info` son
-   "positioned" (ver más abajo), así que se pintan por encima de esta capa
-   aunque vaya antes en el DOM. */
+   no se ven vacías. `.vista-canchas__visor-imagen-wrap` y
+   `.vista-canchas__visor-info` son "positioned" (ver más abajo), así que se
+   pintan por encima de esta capa aunque vaya antes en el DOM. */
 .vista-canchas__visor-fondo {
   position: absolute;
   inset: -40px;
@@ -686,25 +698,27 @@
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: none;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
+  border: 2px solid var(--portada-papel);
+  border-radius: var(--reserva-radio);
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 
 .vista-canchas__visor-cerrar:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: color-mix(in srgb, var(--portada-papel) 20%, var(--portada-tinta));
 }
 
 .vista-canchas__visor-cerrar:focus:not(:focus-visible) {
   outline: none;
 }
 
+/* El halo oscuro mantiene visible el anillo sobre una foto clara */
 .vista-canchas__visor-cerrar:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 3px solid var(--portada-papel);
   outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--portada-tinta);
 }
 
 /* La imagen nunca se escala por encima de su resolución real (1440px de
@@ -715,7 +729,7 @@
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 30%;
   max-width: 1440px;
 }
 
@@ -734,26 +748,30 @@
   object-fit: contain;
 }
 
+/* Panel opaco: el texto se lee con cualquier foto de fondo. Si no cabe, se
+   desplaza dentro de sí mismo. */
 .vista-canchas__visor-info {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   padding: 1.25rem 1.5rem 1.5rem;
-  /* Panel semitransparente para que el texto siga siendo legible sobre el
-     fondo difuminado incluso con canchas de foto clara (voley-3, padel-1,
-     futbol-3). */
-  background: rgba(6, 7, 11, 0.45);
+  background: var(--portada-tinta);
 }
 
 .vista-canchas__visor-nombre {
-  margin: 0 0 0.4rem;
-  font-size: 1.3rem;
-  font-weight: 700;
+  margin: 0 0 0.5rem;
+  font: 900 clamp(2.125rem, 9vw, 2.625rem) / 0.95 var(--fuente-cartel);
+  text-transform: uppercase;
 }
 
 .vista-canchas__visor-precio {
-  margin: 0 0 0.6rem;
-  font-weight: 700;
-  color: #fff;
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
@@ -761,36 +779,37 @@
   margin-bottom: 1rem;
 }
 
-.vista-canchas__visor-info .vista-canchas__badge {
-  color: var(--accent-soft);
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent-soft) 45%, transparent);
-}
-
 .vista-canchas__visor-descripcion {
   margin: 0 0 1rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.85);
+  color: color-mix(in srgb, var(--portada-papel) 86%, var(--portada-tinta));
 }
 
-.vista-canchas__visor-cta {
+/* Acción principal. `:focus` gana al azul de Foundation */
+.vista-canchas__visor-cta,
+.vista-canchas__visor-cta:focus {
+  flex-shrink: 0;
+  min-height: 52px;
   margin: 0;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  border: none;
-  transition: background-color 0.2s ease, color 0.35s ease, transform 0.15s ease,
-    box-shadow 0.2s ease;
+  border: 2px solid var(--portada-marca);
+  border-radius: var(--reserva-radio);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: background-color 0.2s ease;
 }
 
 .vista-canchas__visor-cta:hover {
-  background: color-mix(in srgb, var(--accent) 85%, black);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 18px -6px color-mix(in srgb, var(--accent) 45%, transparent);
+  border-color: var(--portada-marca-activa);
+  background: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
 }
 
 .vista-canchas__visor-cta:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 3px solid var(--portada-papel);
   outline-offset: 2px;
 }
 
@@ -807,10 +826,8 @@
   .vista-canchas__visor-info {
     flex: 0 0 340px;
     width: 340px;
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    overflow-y: auto;
+    justify-content: safe center;
     /* El botón de cerrar queda arriba a la derecha de todo el visor, es
        decir sobre esta columna en este layout: se le deja espacio para que
        no tape el nombre de la cancha. */
@@ -820,46 +837,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vista-canchas__visor,
-  .vista-canchas__visor-contenido {
-    transition: none;
-  }
-
-  .cancha-card {
-    transition: none;
-  }
-
-  .cancha-card:hover {
-    transform: none;
-  }
-
+  .vista-canchas__visor-contenido,
+  .vista-canchas__visor-cta,
   .vista-canchas .cancha-card.vista-canchas__card-estatica {
-    transition: border-color 0.2s ease;
-  }
-
-  .vista-canchas__visor-cta {
-    transition: background-color 0.2s ease, color 0.35s ease;
-  }
-
-  .vista-canchas__visor-cta:hover {
-    transform: none;
+    transition: none;
   }
 
   .vista-canchas__filtro .switch .switch-paddle::after {
     transition: background-color 0.18s ease;
   }
-}
-
-/* Motivo por el que una cancha no se puede agregar al torneo (grid estático). */
-.vista-canchas__card-motivo {
-  display: block;
-  margin-top: 0.25rem;
-  font-size: 0.8rem;
-  opacity: 0.8;
-}
-
-.vista-canchas__card-estatica:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
 }
 
 /* ==========================================================================
