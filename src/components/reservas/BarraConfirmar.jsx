@@ -111,7 +111,7 @@ function BarraConfirmar({ reserva, resumenRef }) {
   const { puedeConfirmar, motivoBloqueo } = reserva;
 
   return (
-    <section ref={barraRef} className="barra-confirmar" aria-label="Total y confirmación">
+    <section ref={barraRef} className="barra-confirmar tema-tiquete" aria-label="Total y confirmación">
       <div className="barra-confirmar__datos">
         <p className="barra-confirmar__linea">
           <strong className="barra-confirmar__total">
