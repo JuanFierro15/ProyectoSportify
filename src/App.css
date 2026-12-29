@@ -8,12 +8,12 @@
   --color-marca-soft: color-mix(in srgb, var(--color-marca) 25%, white);
   --color-marca-contraste: #141414;
   /* Aviso global de conflicto entre reservas */
-  --aviso-fondo: rgba(26, 26, 26, 0.96);
-  --aviso-texto: #fde68a;
-  --aviso-borde: color-mix(in srgb, var(--color-marca) 55%, transparent);
-  --aviso-cerrar: #f2f2f2;
-  --aviso-cerrar-hover: rgba(255, 255, 255, 0.12);
-  --aviso-sombra: rgba(0, 0, 0, 0.45);
+  --aviso-fondo: var(--portada-tinta);
+  --aviso-texto: var(--portada-papel);
+  --aviso-borde: var(--portada-papel);
+  --aviso-cerrar: var(--portada-papel);
+  --aviso-cerrar-hover: color-mix(in srgb, var(--portada-papel) 15%, transparent);
+  --aviso-sombra: color-mix(in srgb, var(--portada-tinta) 45%, transparent);
   /* Encima del chatbot (1100) y del navbar (1000) */
   --z-skip-link: 1200;
   /* Encima del navbar (1000) */
@@ -97,13 +97,13 @@
   align-items: center;
   min-height: 44px;
   padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  background: var(--color-marca);
-  color: var(--color-marca-contraste);
+  border: 2px solid var(--aviso-borde);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  font-family: var(--fuente-portada);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
   text-decoration: none;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   transition: top 0.15s ease;
 }
 
@@ -111,8 +111,8 @@
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 1rem;
-  color: var(--color-marca-contraste);
-  outline: 2px solid #ffffff;
+  color: var(--aviso-texto);
+  outline: 3px solid var(--portada-marca);
   outline-offset: 2px;
 }
 
@@ -145,20 +145,23 @@
   margin: 0;
   padding: 0.75rem 0.75rem 0.75rem 1rem;
   background: var(--aviso-fondo);
-  border: 1px solid var(--aviso-borde);
-  border-radius: 12px;
+  border: 2px solid var(--aviso-borde);
+  border-radius: 0;
   color: var(--aviso-texto);
+  font-family: var(--fuente-portada);
   box-shadow: 0 12px 28px var(--aviso-sombra);
 }
 
 .avisos-conflicto__icono {
   flex-shrink: 0;
-  color: var(--color-marca);
+  color: var(--portada-marca);
 }
 
 .avisos-conflicto__texto {
   flex: 1;
-  font-size: 0.9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
   line-height: 1.4;
 }
 
@@ -170,7 +173,7 @@
   min-width: 44px;
   min-height: 44px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--reserva-radio);
   background: transparent;
   color: var(--aviso-cerrar);
   cursor: pointer;
@@ -179,8 +182,8 @@
 .avisos-conflicto__cerrar:hover,
 .avisos-conflicto__cerrar:focus-visible {
   background: var(--aviso-cerrar-hover);
-  outline: 2px solid var(--color-marca);
-  outline-offset: 2px;
+  outline: 3px solid var(--aviso-texto);
+  outline-offset: -3px;
 }
 
 /* Cada bloque (hero, página de reserva, evento, footer, navbar) trae sus propios estilos. */
