@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { DEPORTES } from './deportes';
+import datos from './canchas.json';
 
 describe('DEPORTES en la portada', () => {
   it('tiene el nombrePortada, colorCampo y resumen exactos de cada deporte', () => {
@@ -28,6 +29,24 @@ describe('DEPORTES en la portada', () => {
         resumen:
           'Una cancha de fútbol 11 y dos de fútbol 7, con césped sintético e iluminación para jugar de noche.',
       },
+    });
+  });
+});
+
+describe('datos de deportes y canchas', () => {
+  it('ningún deporte tiene colorAcento: el único color es colorCampo', () => {
+    DEPORTES.forEach((d) => expect(d).not.toHaveProperty('colorAcento'));
+  });
+
+  it('ni las canchas ni los nombres mencionan el mar o «Voley» sin tilde', () => {
+    const textos = [
+      ...DEPORTES.map((d) => d.nombre),
+      ...datos.canchas.flatMap((c) => [c.nombre, c.descripcion, ...c.caracteristicas]),
+    ];
+
+    textos.forEach((texto) => {
+      expect(texto).not.toMatch(/\bmar\b/i);
+      expect(texto).not.toMatch(/voley/i);
     });
   });
 });

@@ -1,21 +1,14 @@
-/* Bloque 1: estilos mínimos de estructura.
-   El detalle visual se trabaja en bloques posteriores. */
+/* Tokens globales y estilos comunes: enlace de salto, avisos de conflicto y
+   superficie de tiquete. */
 
 :root {
-  /* Fondo oscuro de la página de reserva (lo toma `--reserva-fondo`) */
-  --eventos-fondo: #0d0d0d;
-  /* Color base de la marca (ámbar): asistente sin deporte activo, enlace de
-     salto y avisos */
-  --color-marca: #f6a94b;
-  --color-marca-soft: color-mix(in srgb, var(--color-marca) 25%, white);
-  --color-marca-contraste: #141414;
   /* Aviso global de conflicto entre reservas */
-  --aviso-fondo: rgba(26, 26, 26, 0.96);
-  --aviso-texto: #fde68a;
-  --aviso-borde: color-mix(in srgb, var(--color-marca) 55%, transparent);
-  --aviso-cerrar: #f2f2f2;
-  --aviso-cerrar-hover: rgba(255, 255, 255, 0.12);
-  --aviso-sombra: rgba(0, 0, 0, 0.45);
+  --aviso-fondo: var(--portada-tinta);
+  --aviso-texto: var(--portada-papel);
+  --aviso-borde: var(--portada-papel);
+  --aviso-cerrar: var(--portada-papel);
+  --aviso-cerrar-hover: color-mix(in srgb, var(--portada-papel) 15%, transparent);
+  --aviso-sombra: color-mix(in srgb, var(--portada-tinta) 45%, transparent);
   /* Encima del chatbot (1100) y del navbar (1000) */
   --z-skip-link: 1200;
   /* Encima del navbar (1000) */
@@ -25,22 +18,27 @@
   /* Barra inferior del asistente de torneo en móvil (debajo del navbar y del chat) */
   --z-barra-asistente: 900;
 
-  /* Tokens de la página de reserva y confirmación (etapa 9) */
-  --reserva-fondo: var(--eventos-fondo);
-  --reserva-seccion: #161616;
-  --reserva-seccion-borde: #2a2a2a;
-  --reserva-elevada: #1a1a1a;
-  --reserva-elevada-borde: #333333;
-  --reserva-control: #1f1f1f;
-  --reserva-control-borde: #4a4a4a;
-  --reserva-campo: #0f0f0f;
-  --reserva-campo-borde: #444444;
-  --reserva-texto: #f2f2f2;
-  --reserva-texto-2: #c4c4c4;
-  --reserva-texto-tenue: #a8a8a8;
-  --reserva-sobre-acento: #0d0d0d;
-  --reserva-linea: #3a3a3a;
-  --reserva-reservada: #808080;
+  /* Tokens de la página de reserva y confirmación: superficies claras con el
+     lenguaje de la portada. Lo que va sobre tinta usa `.tema-tiquete` */
+  --reserva-fondo: #ffffff;
+  --reserva-seccion: #ffffff;
+  --reserva-control: #ffffff;
+  --reserva-control-borde: var(--portada-tinta);
+  --reserva-campo: #ffffff;
+  --reserva-campo-borde: var(--portada-tinta);
+  --reserva-texto: var(--portada-tinta);
+  --reserva-texto-2: #3a434b;
+  --reserva-texto-tenue: #56606a;
+  --reserva-linea: #a9b1b8;
+  --reserva-reservada: #6b747c;
+  /* Fondos apagados */
+  --reserva-suave: #eef0f2;
+  --reserva-separador: 3px solid var(--portada-tinta);
+  --reserva-radio: 4px;
+  /* Para `font` en los títulos de sección, con mayúsculas por CSS */
+  --reserva-titulo: 900 clamp(2.125rem, 5vw, 2.625rem) / 1 var(--fuente-cartel);
+  --reserva-error: #b3261e;
+  --reserva-aviso: #7a4a00;
 
   /* Tokens de la portada */
   --portada-tinta: #0e1216;
@@ -50,6 +48,29 @@
   --portada-sobre-marca: #1b0c02;
   --fuente-cartel: 'Sofia Sans Extra Condensed', 'Arial Narrow', Arial, sans-serif;
   --fuente-portada: 'Sofia Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Superficie oscura de tiquete: los mismos tokens, para fondo tinta */
+.tema-tiquete {
+  --reserva-fondo: var(--portada-tinta);
+  --reserva-seccion: var(--portada-tinta);
+  --reserva-control: var(--portada-tinta);
+  --reserva-campo: var(--portada-tinta);
+  --reserva-texto: #ffffff;
+  --reserva-texto-2: #d5dade;
+  --reserva-texto-tenue: #b4bcc3;
+  --reserva-linea: #4d565e;
+  --reserva-control-borde: #ffffff;
+  --reserva-campo-borde: #ffffff;
+  --reserva-reservada: #8d969e;
+  --reserva-suave: #1c2329;
+  --reserva-separador: 3px solid #ffffff;
+  --reserva-error: #ff9d94;
+  --reserva-aviso: #ffd28a;
+  /* Agua y descuentos */
+  --tiquete-destacado: #ffb27d;
+  background: var(--portada-tinta);
+  color: var(--reserva-texto);
 }
 
 .App {
@@ -67,13 +88,13 @@
   align-items: center;
   min-height: 44px;
   padding: 0.6rem 1.1rem;
-  border-radius: 999px;
-  background: var(--color-marca);
-  color: var(--color-marca-contraste);
+  border: 2px solid var(--aviso-borde);
+  background: var(--aviso-fondo);
+  color: var(--aviso-texto);
+  font-family: var(--fuente-portada);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 1rem;
   text-decoration: none;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
   transition: top 0.15s ease;
 }
 
@@ -81,8 +102,8 @@
 .skip-link:focus,
 .skip-link:focus-visible {
   top: 1rem;
-  color: var(--color-marca-contraste);
-  outline: 2px solid #ffffff;
+  color: var(--aviso-texto);
+  outline: 3px solid var(--portada-marca);
   outline-offset: 2px;
 }
 
@@ -115,20 +136,23 @@
   margin: 0;
   padding: 0.75rem 0.75rem 0.75rem 1rem;
   background: var(--aviso-fondo);
-  border: 1px solid var(--aviso-borde);
-  border-radius: 12px;
+  border: 2px solid var(--aviso-borde);
+  border-radius: 0;
   color: var(--aviso-texto);
+  font-family: var(--fuente-portada);
   box-shadow: 0 12px 28px var(--aviso-sombra);
 }
 
 .avisos-conflicto__icono {
   flex-shrink: 0;
-  color: var(--color-marca);
+  color: var(--portada-marca);
 }
 
 .avisos-conflicto__texto {
   flex: 1;
-  font-size: 0.9rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
   line-height: 1.4;
 }
 
@@ -140,7 +164,7 @@
   min-width: 44px;
   min-height: 44px;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--reserva-radio);
   background: transparent;
   color: var(--aviso-cerrar);
   cursor: pointer;
@@ -149,8 +173,8 @@
 .avisos-conflicto__cerrar:hover,
 .avisos-conflicto__cerrar:focus-visible {
   background: var(--aviso-cerrar-hover);
-  outline: 2px solid var(--color-marca);
-  outline-offset: 2px;
+  outline: 3px solid var(--aviso-texto);
+  outline-offset: -3px;
 }
 
 /* Cada bloque (hero, página de reserva, evento, footer, navbar) trae sus propios estilos. */

@@ -7,7 +7,7 @@ instrucciones se editan aquí.
 ## Contexto del proyecto
 
 Proyecto final de Lenguajes para la Web. Página de un local deportivo donde
-se reservan canchas de voley playa, pádel y fútbol, con manejo de torneos,
+se reservan canchas de vóley playa, pádel y fútbol, con manejo de torneos,
 cumpleaños y eventos especiales.
 
 Restricciones fijas (no negociables):
@@ -59,7 +59,11 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
   (prop `seccion`), los del asistente en `src/components/reservas/torneo/`
   (`AsistenteTorneo.test.jsx` y `useAsistenteTorneo.test.jsx`), la limpieza
   de GSAP en `Bracket.test.jsx` y `CalendarioTorneo.test.jsx`, el diálogo de
-  horas sin partido en `DialogoHorasSinPartido.test.jsx`, la portada y su
+  horas sin partido en `DialogoHorasSinPartido.test.jsx`, las líneas de las
+  llaves en `Bracket.lineas.test.jsx`, la página de reserva en
+  `src/components/canchas/VistaCanchas.test.jsx`, la confirmación en
+  `src/components/reservas/ConfirmacionReserva.test.jsx`, los colores por
+  deporte en `src/data/deportes.test.js`, la portada y su
   video en `src/components/hero/HeroPortada.test.jsx`,
   `src/components/servicios/ResumenServicios.test.jsx`,
   `src/components/eventos/EventoCTA.test.jsx`, los `Ubicacion*.test.jsx` de
@@ -103,7 +107,7 @@ node scripts/probar-chat.mjs [url] [ids...]  # casos de prueba de /api/chat
 - `src/context/ReservasContext.jsx`: única fuente de verdad del estado en el navegador (`Context` + `useReducer`, espejado en `localStorage`); reconcilia con la semilla y valida cada reserva y cancelación antes y dentro del reducer.
 - `src/data/canchas.json`: única semilla de `horas` base, `ocupadosSemilla` y catálogo por cancha (`precioHora`, `imagen`, `descripcion`, `caracteristicas`).
 - `src/data/negocio.json`: única fuente de los datos del local (contacto, mapa, demanda, pagos y abono, cancelación, servicios y `eventos`).
-- `src/data/deportes.js`: única fuente de verdad visual por deporte (`DEPORTES`, `colorAcento`).
+- `src/data/deportes.js`: única fuente de verdad visual por deporte (`DEPORTES`, `colorCampo`).
 - `src/lib/precios.js`: única fuente de las reglas de precio (`MAX_HORAS_SEGUIDAS`, `MIN_HORAS_BENEFICIO`, `DESCUENTO_POR_HORA`, `DESCUENTO_HORA_TORNEO`, `calcularPrecio`, `calcularPrecioEvento`, `calcularPrecioJornadas`, `finDeFranja`, `formatoPrecio`).
 - `src/lib/torneo.js` y `src/lib/pasosTorneo.js`: única fuente de las reglas de torneos por fases (`OPCIONES_EQUIPOS`, `OPCIONES_DURACION`, `maxCanchasTorneo`, `DESEMPATES`, cruces y programación) y del estado de los pasos (`PASOS_TORNEO`, `estadoPasosTorneo`, `pasosAlcanzables`).
 - `src/lib/horarios.js`, `src/lib/codigoReserva.js` y `src/lib/fechas.js`: selección de horas (`alternarHoraIndividual`, `seleccionarRango`), códigos y texto QR (`generarCodigo`, `textoQr`), y fechas/horas pasadas (`fechaCompleta`, `esHoraPasada`, `horaAmPm`).

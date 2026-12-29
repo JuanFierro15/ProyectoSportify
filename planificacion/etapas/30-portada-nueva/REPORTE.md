@@ -1,6 +1,6 @@
 # Reporte — etapa 30: portada nueva
 
-Estado: **en revisión** (28-12-2026). Issue #106, rama `feat/portada-nueva`. Falta que Miguel la pruebe en computador y celular antes de fusionar.
+Estado: **publicada** el 28-12-2026 (PR #107, unión `1b1edd0`). Issue #106, rama `feat/portada-nueva`.
 
 ## Qué cambió
 

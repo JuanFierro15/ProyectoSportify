@@ -1,139 +1,17 @@
 /* ==========================================================================
    Modo Torneo - Estilos de Componentes Visuales
-   AlertaTiempo, AsignacionManual y Bracket
+   AsignacionManual y Bracket (AlertaTiempo va en FormularioReserva.css)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. AlertaTiempo (FR-006)
+   1. AsignacionManual (FR-004)
    -------------------------------------------------------------------------- */
-.alerta-tiempo {
-  margin-bottom: 1.25rem;
-  border-radius: 12px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  background-color: #fffbeb;
-  color: #78350f;
-  padding: 1rem 1.25rem;
-}
-
-.alerta-tiempo__header {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.4rem;
-}
-
-.alerta-tiempo__icono {
-  flex-shrink: 0;
-  color: #d97706;
-}
-
-.alerta-tiempo__titulo {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #92400e;
-  line-height: 1.35;
-}
-
-.alerta-tiempo__detalle {
-  margin: 0 0 0.5rem;
-  font-size: 0.875rem;
-  color: #78350f;
-  line-height: 1.45;
-}
-
-.alerta-tiempo__sugerencias {
-  margin: 0.5rem 0 0 1.25rem;
-  padding: 0;
-  font-size: 0.85rem;
-  color: #92400e;
-  list-style-type: disc;
-}
-
-.alerta-tiempo__sugerencias li {
-  margin-bottom: 0.25rem;
-}
-
-/* --------------------------------------------------------------------------
-   2. AsignacionManual (FR-004)
-   -------------------------------------------------------------------------- */
-.asignacion-manual {
-  margin-bottom: 1.25rem;
-}
-
-.asignacion-manual__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.85rem;
-}
-
-.asignacion-manual__tarjeta {
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
-  padding: 0.75rem 0.85rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
 .asignacion-manual__tarjeta-titulo {
-  font-weight: 700;
-  font-size: 0.75rem;
-  color: #64748b;
   letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.asignacion-manual__partido {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.asignacion-manual__select {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0.45rem 0.6rem;
-  font-size: 0.85rem;
-  height: auto;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  background-color: #f8fafc;
-  color: #1e293b;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.asignacion-manual__select:focus {
-  border-color: var(--accent, #1779ba);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #1779ba) 25%, transparent);
-}
-
-.asignacion-manual__select:focus:not(:focus-visible) {
-  outline: none;
-}
-
-.asignacion-manual__select:focus-visible {
-  outline: 2px solid var(--accent-text, var(--accent, #1779ba));
-  outline-offset: 2px;
-}
-
-.asignacion-manual__vs {
-  font-weight: 800;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-.asignacion-manual__error {
-  margin-top: 0.6rem;
-  font-size: 0.85rem;
 }
 
 /* --------------------------------------------------------------------------
-   3. Bracket y Cronograma (C11, FR-005, FR-007)
+   2. Bracket y Cronograma (C11, FR-005, FR-007)
    -------------------------------------------------------------------------- */
 .bracket-torneo {
   background: transparent;
@@ -143,13 +21,16 @@
   margin: 0;
   width: 100%;
   box-sizing: border-box;
+  /* Color del deporte mezclado con el del texto: se lee sobre blanco y sobre
+     `.tema-tiquete` */
+  --bracket-acento: color-mix(in srgb, var(--accent) 55%, var(--reserva-texto));
 }
 
 .bracket-torneo__vacio {
   margin: 0;
   text-align: center;
-  color: var(--reserva-texto-tenue, #a8a8a8);
-  font-size: 0.9rem;
+  color: var(--reserva-texto-tenue);
+  font-size: 1rem;
   padding: 2rem 1rem;
 }
 
@@ -163,7 +44,7 @@
 
 .bracket-torneo__canvas-scroll:focus-visible,
 .bracket-torneo__movil:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -204,14 +85,13 @@
 
 .bracket-torneo__ronda-heading {
   margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--reserva-texto, #f2f2f2);
-  line-height: 1.25;
+  font: 900 1.6rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
+  color: var(--reserva-texto);
 }
 
 .bracket-torneo__ronda-heading--final {
-  color: var(--accent, #5bd67d);
+  color: var(--bracket-acento);
 }
 
 .bracket-torneo__ronda-heading--espejo {
@@ -220,8 +100,8 @@
 
 .bracket-torneo__ronda-fecha {
   margin: 2px 0 0;
-  font-size: 13px;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  font-size: 1rem;
+  color: var(--reserva-texto-tenue);
   line-height: 1.3;
 }
 
@@ -236,6 +116,14 @@
   pointer-events: none;
 }
 
+.bracket-torneo__linea {
+  stroke: var(--reserva-texto-tenue);
+}
+
+.bracket-torneo__linea--final {
+  stroke: var(--bracket-acento);
+}
+
 /* Tarjeta de partido */
 .bracket-torneo__partido {
   box-sizing: border-box;
@@ -247,9 +135,10 @@
 
 .bracket-torneo__partido-meta {
   display: block;
-  font-size: 12px;
-  color: var(--reserva-texto-tenue, #a8a8a8);
-  line-height: 1.3;
+  font-size: 13px;
+  color: var(--reserva-texto-tenue);
+  /* Con el margen suma los 20 px que el lienzo reserva sobre cada caja */
+  line-height: 16px;
   margin-bottom: 4px;
   white-space: nowrap;
   overflow: hidden;
@@ -273,9 +162,8 @@
   width: 190px;
   height: 76px;
   box-sizing: border-box;
-  border-radius: 10px;
-  border: 1px solid #333333;
-  background: var(--reserva-control, #1f1f1f);
+  border: 2px solid var(--reserva-control-borde);
+  background: var(--reserva-seccion);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -287,12 +175,12 @@
   height: 38px;
   display: flex;
   align-items: center;
-  padding: 0 12px;
-  font-size: 14px;
+  padding: 0 8px;
+  font-size: 1rem;
 }
 
 .bracket-torneo__equipo-fila:first-child {
-  border-bottom: 1px solid #2c2c2c;
+  border-bottom: 1px solid var(--reserva-linea);
 }
 
 .bracket-torneo__equipo-fila--izq {
@@ -312,7 +200,7 @@
 
 .bracket-torneo__equipo-nombre {
   font-weight: 600;
-  color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -320,10 +208,10 @@
 
 .bracket-torneo__equipo-nombre--ganador {
   font-weight: 400;
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  color: var(--reserva-texto-tenue);
 }
 
-/* Tarjeta especial de la Final (96 px de alto, 2 px borde acento, trofeo) */
+/* Tarjeta especial de la Final (96 px de alto, rellena del acento, trofeo) */
 .bracket-torneo__final-header {
   display: flex;
   flex-direction: column;
@@ -333,29 +221,29 @@
 }
 
 .bracket-torneo__trophy {
-  color: var(--accent, #5bd67d);
+  color: var(--bracket-acento);
   flex-shrink: 0;
 }
 
 .bracket-torneo__caja--final {
   height: 96px;
-  border-radius: 12px;
-  border: 2px solid var(--accent, #5bd67d);
-  background: color-mix(in srgb, var(--accent, #5bd67d) 12%, #0d0d0d);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .bracket-torneo__caja--final .bracket-torneo__equipo-fila:first-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--accent, #5bd67d) 30%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-contrast) 40%, transparent);
 }
 
 .bracket-torneo__caja--final .bracket-torneo__equipo-nombre {
-  color: color-mix(in srgb, var(--accent, #5bd67d) 70%, #ffffff);
+  color: var(--accent-contrast);
+  font-weight: 700;
 }
 
 .bracket-torneo__final-premio {
   margin: 8px 0 0;
   font-size: 13px;
-  color: var(--reserva-texto-2, #b3b3b3);
+  color: var(--reserva-texto-2);
   text-align: center;
   line-height: 1.35;
 }
@@ -397,18 +285,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. Variante Compacta (Confirmación y Torneos reservados)
+   3. Variante Compacta (Confirmación y Torneos reservados)
    -------------------------------------------------------------------------- */
 .bracket-torneo--compacto {
   padding: 0.5rem 0;
 }
 
 .bracket-torneo--compacto .bracket-torneo__ronda-heading {
-  font-size: 13px;
-}
-
-.bracket-torneo--compacto .bracket-torneo__ronda-fecha {
-  font-size: 11px;
+  font-size: 1.375rem;
 }
 
 .bracket-torneo--compacto .bracket-torneo__caja {
@@ -420,7 +304,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   5. Accesibilidad y Preferencias de Movimiento
+   4. Accesibilidad y Preferencias de Movimiento
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .bracket-torneo__partido,
@@ -428,9 +312,4 @@
     transition: none !important;
     transform: none !important;
   }
-}
-
-/* Acción rápida de la alerta de tiempo (bajar la duración por partido). */
-.alerta-tiempo__accion {
-  margin: 0.5rem 0 0;
 }

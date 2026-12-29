@@ -287,7 +287,7 @@ function VistaCanchas() {
   }, [deporteAbierto]);
 
   const infoDeporte = deporteAbierto ? deportePorSlug(deporteAbierto) : null;
-  const acento = infoDeporte ? infoDeporte.colorAcento : '#1779ba';
+  const acento = infoDeporte ? infoDeporte.colorCampo : '#1779ba';
 
   const totalDelDeporte = deporteAbierto
     ? canchasDelDeporte(canchas, deporteAbierto).length
@@ -567,12 +567,7 @@ function VistaCanchas() {
       data-sport={deporteAbierto || undefined}
       style={estiloAcento(acento)}
     >
-      <section
-        className={
-          'vista-canchas__encabezado' +
-          (reserva.modo === 'torneo' ? ' vista-canchas__encabezado--torneo' : '')
-        }
-      >
+      <section className="vista-canchas__encabezado">
         {fotoEncabezado && (
           <picture>
             <source media="(min-width: 40em)" srcSet={imagenGrandeCancha(fotoEncabezado)} />
@@ -584,7 +579,6 @@ function VistaCanchas() {
             />
           </picture>
         )}
-        <div className="vista-canchas__encabezado-velo" aria-hidden="true" />
         <div className="vista-canchas__encabezado-contenido grid-container">
           <a
             href="/"
@@ -625,7 +619,7 @@ function VistaCanchas() {
       <div className="vista-canchas__marco grid-container">
         {reserva.confirmado ? (
           reserva.confirmado.descartada ? (
-            <div className="vista-canchas__confirmacion vista-canchas__descartada">
+            <div className="vista-canchas__confirmacion vista-canchas__descartada tema-tiquete">
               <AlertTriangle
                 size={48}
                 color="currentColor"
@@ -675,7 +669,7 @@ function VistaCanchas() {
                         key={d.slug}
                         role="presentation"
                         className={'tabs-title' + (esActiva ? ' is-active' : '')}
-                        style={{ '--acento': d.colorAcento }}
+                        style={{ '--acento': d.colorCampo }}
                       >
                         <a
                           ref={(el) => {

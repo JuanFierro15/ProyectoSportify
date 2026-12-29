@@ -64,7 +64,7 @@ describe('contextoChat', () => {
     const canchas = [
       {
         id: 'voley-1',
-        nombre: 'Cancha Voley Playa 1',
+        nombre: 'Cancha Vóley playa 1',
         deporte: 'voley-playa',
         precioHora: 45000,
         horas: ['08:00', '09:00'],
@@ -237,7 +237,7 @@ describe('mensajes y textos de reserva y cancelación en chat', () => {
 
   test('mensajeReservaHecha con total 45000 contiene abono del 50%, medios, teléfono y código', () => {
     const texto = mensajeReservaHecha({
-      canchaNombre: 'Cancha Voley Playa 1',
+      canchaNombre: 'Cancha Vóley playa 1',
       fecha: '2026-10-12',
       horas: ['09:00'],
       codigo: 'SPF-TEST01',
@@ -284,7 +284,7 @@ describe('mensajes y textos de reserva y cancelación en chat', () => {
 
   test('los textos fijos no dejan doble punto después de "a. m." / "p. m."', () => {
     const hecha = mensajeReservaHecha({
-      canchaNombre: 'Cancha Voley Playa 1',
+      canchaNombre: 'Cancha Vóley playa 1',
       fecha: '2026-10-13',
       horas: ['15:00'],
       codigo: 'SPF-TEST01',
@@ -293,7 +293,7 @@ describe('mensajes y textos de reserva y cancelación en chat', () => {
     expect(hecha).toContain('de 3:00 p. m. a 4:00 p. m. Código: SPF-TEST01.');
     expect(hecha).not.toMatch(/\.\./);
     expect(mensajeChoque({ canchaNombre: 'Pista Pádel 1', fecha: '2026-10-13', libres: ['13:00'] })).not.toMatch(/\.\./);
-    expect(mensajeCancelacionHecha({ canchaNombre: 'Cancha Voley Playa 1', fecha: '2026-10-13', horas: ['15:00'] })).toContain(
+    expect(mensajeCancelacionHecha({ canchaNombre: 'Cancha Vóley playa 1', fecha: '2026-10-13', horas: ['15:00'] })).toContain(
       'a 4:00 p. m. La franja quedó libre.'
     );
   });

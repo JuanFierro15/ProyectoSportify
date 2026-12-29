@@ -30,7 +30,7 @@ function TarjetaCanchaCarrusel({
   return (
     <div
       className={`tarjeta-cancha${activa ? ' tarjeta-cancha--activa' : ''}${marcada ? ' tarjeta-cancha--marcada' : ''}`}
-      style={estiloAcento(deporte ? deporte.colorAcento : undefined)}
+      style={estiloAcento(deporte ? deporte.colorCampo : undefined)}
     >
       <div className="tarjeta-cancha__cabecera">
         {deporte?.nombre && (

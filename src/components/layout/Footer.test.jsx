@@ -56,7 +56,7 @@ describe('Footer', () => {
 
     expect(pie).toHaveTextContent('Reservas deportivas');
     expect(pie).toHaveTextContent(
-      'Reserva canchas de voley playa, pádel y fútbol. Organizamos torneos, cumpleaños y eventos especiales.'
+      'Reserva canchas de vóley playa, pádel y fútbol. Organizamos torneos, cumpleaños y eventos especiales.'
     );
     expect(pie).toHaveTextContent(negocio.dias);
     expect(pie).toHaveTextContent('8:00 - 21:00');

@@ -40,8 +40,8 @@ function contenerFoco(e, contenedor) {
 // Asistente Sportify: botón flotante + panel, en un portal a document.body.
 // Se monta una sola vez en App.jsx, así que la conversación (useChatbot) se
 // conserva al cambiar entre la página de inicio y la de reserva. El acento
-// sigue al deporte activo (useDeporteActivo); sin deporte, los tokens de marca
-// de App.css. El panel sigue montado mientras anima su salida.
+// sigue al deporte activo (useDeporteActivo); sin deporte, la marca de la
+// portada (Chatbot.css). El panel sigue montado mientras anima su salida.
 function Chatbot() {
   const {
     mensajes,
@@ -73,7 +73,7 @@ function Chatbot() {
   abiertoRef.current = abierto;
 
   const deporte = slug ? deportePorSlug(slug) : null;
-  const acento = deporte?.colorAcento;
+  const acento = deporte?.colorCampo;
 
   const abrir = useCallback(() => {
     setMontado(true);

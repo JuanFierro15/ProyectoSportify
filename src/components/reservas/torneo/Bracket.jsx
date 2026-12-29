@@ -66,6 +66,13 @@ function obtenerFechaYHorarioRonda(listaPartidos) {
   return fechaTxt ? `${fechaTxt}, ${horarioTxt}` : horarioTxt;
 }
 
+// El color de cada línea lo pone Bracket.css según su clase
+function claseLinea(linea) {
+  return linea.final
+    ? 'bracket-torneo__linea bracket-torneo__linea--final'
+    : 'bracket-torneo__linea';
+}
+
 function useEsMovil(breakpoint = 900) {
   const [esMovil, setEsMovil] = useState(() => {
     if (typeof window !== 'undefined' && typeof window.innerWidth === 'number') {
@@ -745,11 +752,12 @@ export function Bracket({
                   {layoutMovil.lineas.map((linea, idx) => (
                     <line
                       key={idx}
+                      className={claseLinea(linea)}
                       x1={linea.x1}
                       y1={linea.y1}
                       x2={linea.x2}
                       y2={linea.y2}
-                      stroke={linea.final ? 'var(--accent, #5bd67d)' : 'var(--reserva-linea, #3a3a3a)'}
+                      stroke="var(--reserva-texto-tenue)"
                       strokeWidth="2"
                     />
                   ))}
@@ -829,11 +837,12 @@ export function Bracket({
                   {layoutSimetrico.lineas.map((linea, idx) => (
                     <line
                       key={idx}
+                      className={claseLinea(linea)}
                       x1={linea.x1}
                       y1={linea.y1}
                       x2={linea.x2}
                       y2={linea.y2}
-                      stroke={linea.final ? 'var(--accent, #5bd67d)' : 'var(--reserva-linea, #3a3a3a)'}
+                      stroke="var(--reserva-texto-tenue)"
                       strokeWidth="2"
                     />
                   ))}

@@ -7,7 +7,7 @@
 
 # Sportify · Reservas Deportivas
 
-Sitio web de un local deportivo en Neiva para reservar canchas de **voley
+Sitio web de un local deportivo en Neiva para reservar canchas de **vóley
 playa, pádel y fútbol**, organizar **torneos por fases y cumpleaños**,
 consultar o cancelar reservas con código QR y resolver dudas con un **asistente
 conversacional** que también reserva y cancela.
@@ -84,29 +84,31 @@ desplegable.
 ### Página de reserva
 
 Todo se reserva desde una página propia del sitio (`/reservar/<deporte>`),
-diseñada en **tema oscuro**. Se abre desde "Reservar cancha" en la portada,
+con el mismo estilo de la portada. Se abre desde "Reservar cancha" en la portada,
 "Reservar" en el menú, "Ver canchas de…" en el resumen de servicios o "Canchas"
 en el pie de página. Cuenta con:
 
-- **Encabezado con foto:** franja superior con la foto de la cancha activa
-  difuminada hacia el fondo oscuro y botón para volver al inicio.
+- **Encabezado:** campo del color del deporte con el título, el botón para
+  volver al inicio y la foto de la cancha activa al lado (arriba en el
+  celular).
 - **Selector de modo con íconos:** control segmentado para alternar entre
   **Cancha**, **Torneo** y **Cumpleaños** con íconos representativos.
-- **Pestañas por deporte:** con el color de acento de cada deporte en la pestaña
-  activa, navegación por teclado mediante flechas y el filtro *Solo con horarios
+- **Colores por deporte:** vóley playa en amarillo arena, pádel en azul y
+  fútbol en verde, los mismos en la portada, la reserva y el asistente.
+- **Pestañas por deporte:** la activa va en tinta, con navegación por teclado mediante flechas y el filtro *Solo con horarios
   libres ese día*.
 - **Carrusel 3D:** con las fotos de las canchas en grande, el precio, cuántos
   horarios libres tiene cada una el día elegido, las características y la
   descripción sobre la tarjeta en los tres deportes.
 - **Visor en grande:** de la foto, con las características, la descripción y
   su propio botón para elegir horario (o agregar la cancha al evento).
-- **Comprobante con forma de tiquete:** panel lateral que calcula el
-  desglose en vivo, con perforación punteada y semicírculos decorativos.
+- **Comprobante con forma de tiquete:** panel oscuro que calcula el desglose
+  en vivo, con perforación punteada y muescas a los lados.
 - **URL compartible:** la página tiene su dirección (`/reservar/padel`, y
   `/reservar/padel?modo=torneo` en modo torneo), se puede abrir en otra pestaña
   y el botón "atrás" vuelve al inicio donde estabas.
 
-![Página de reserva en tema oscuro con encabezado de pádel, selector de modo, carrusel 3D y comprobante con forma de tiquete](docs/capturas/vista-canchas.webp)
+![Página de reserva con encabezado del color del deporte, selector de modo, pestañas, carrusel 3D y comprobante con forma de tiquete](docs/capturas/vista-canchas.webp)
 
 ### Reserva de una cancha
 
@@ -121,15 +123,15 @@ falte algo, el motivo por el que todavía no se puede confirmar.
 
 ![Formulario de reserva con horario agrupado en Mañana, Tarde y Noche, leyenda de estados y comprobante con forma de tiquete](docs/capturas/reserva-voucher.webp)
 
-Al confirmar se muestra la pantalla de confirmación en **tema oscuro**, donde
-se genera un **código de reserva** (`SPF-XXXXXX`, con botón para copiarlo en
+Al confirmar se muestra la pantalla de confirmación, en forma de tiquete, con
+un **código de reserva** (`SPF-XXXXXX`, con botón para copiarlo en
 un clic) y un **código QR sobre fondo blanco** para garantizar su lectura
 óptica. El QR contiene los datos de la reserva (tipo, fecha, horario, cancha,
 nombre y total) y se puede descargar para mostrarlo al llegar, junto al resumen
 de las condiciones de abono y cancelación (que recuerda que se puede consultar o
 cancelar en **Mis reservas** con el código).
 
-![Pantalla de confirmación en tema oscuro con código de reserva SPF y código QR sobre fondo blanco](docs/capturas/confirmacion-qr.webp)
+![Pantalla de confirmación con el código de reserva SPF sobre el color del deporte y el código QR sobre fondo blanco](docs/capturas/confirmacion-qr.webp)
 
 Si dos pestañas reservan la misma hora, la segunda reserva se descarta para
 evitar duplicados y aparece un aviso global de conflicto. Si ya se estaba
@@ -172,7 +174,7 @@ cada tipo de reserva:
     cuartos, semifinal y final), la duración de cada partido (**15, 20 o 30
     min**) y el emparejamiento (**sorteo aleatorio** o **cruces manuales**
     editables en la primera ronda). El desempate depende del deporte: **penales**
-    en fútbol, **tie-break** en voley playa y **super tie-break** en pádel;
+    en fútbol, **tie-break** en vóley playa y **super tie-break** en pádel;
   - cada fase se programa desde su propia **pestaña** (mostrando una fase a la
     vez con el resumen del horario elegido o aviso si hay alertas) en su propio
     día y con las horas que elijas en cada cancha (pueden ir salteadas) dentro de la ventana de 7 días (en fechas crecientes o
@@ -196,7 +198,7 @@ cada tipo de reserva:
 
 | Programación por fases del torneo | Bracket interactivo del torneo |
 |:---:|:---:|
-| <img src="docs/capturas/modo-torneo.webp" alt="Programación por fases del torneo en pestañas con tema oscuro, selector de día, horario por franjas y comprobante con forma de tiquete" width="440"> | <img src="docs/capturas/torneo-bracket.webp" alt="Llaves simétricas del torneo a ancho completo con la final al centro, trofeo y partidos numerados en orden de juego" width="440"> |
+| <img src="docs/capturas/modo-torneo.webp" alt="Programación por fases del torneo en pestañas, selector de día, horario por franjas y comprobante con forma de tiquete" width="440"> | <img src="docs/capturas/torneo-bracket.webp" alt="Llaves simétricas del torneo a ancho completo con la final al centro, trofeo y partidos numerados en orden de juego" width="440"> |
 
 La sección **¿Torneo o cumpleaños?** de la página de inicio explica cada tipo
 de evento y lleva al modo torneo con **Reserva un evento**.
@@ -285,7 +287,7 @@ mano.
 
 | Canchas | Precio por hora |
 |---|---|
-| Voley playa 1, 2 y 3 | $45.000 |
+| Vóley playa 1, 2 y 3 | $45.000 |
 | Pádel 1, 2 y 3 | $65.000 |
 | Fútbol 1 | $120.000 |
 | Fútbol 2 y 3 | $100.000 |
@@ -581,11 +583,9 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 
 ## Accesibilidad y rendimiento
 
-- **Contraste verificado:** contraste mínimo de 4,5:1 (WCAG AA) medido en todo
-  texto de la página de reserva contra sus superficies oscuras con los tres
-  colores de acento (`futbol` `#5bd67d`, `padel` `#3fa9f5` y `voley-playa`
-  `#f6a94b`), incluyendo las horas reservadas deshabilitadas (4,58:1), textos
-  secundarios y comprobante.
+- **Contraste:** el texto que va sobre el color de un deporte (vóley playa
+  `#f2b84b`, pádel `#1557c7` y fútbol `#1f7a45`) se elige, claro u oscuro,
+  según cuál contraste más (`estiloAcento`), siempre por encima de 4,5:1.
 - **Navegación por teclado y foco visible:** contorno `:focus-visible` de alto
   contraste en todos los controles interactivos (blanco en la barra de
   navegación), supresión del
@@ -642,9 +642,14 @@ El sitio está en Vercel y **cada push a `main` despliega a producción**.
 
 ## Créditos
 
-- **Material visual:** las fotos de las canchas se crearon con Gemini
-  (**Nano Banana**) y los clips del video de la portada con **Omni**, salvo el
-  de fútbol, que es de [Mixkit](https://mixkit.co) y se usa con su
+- **Material visual:** las fotos de las canchas de pádel y fútbol se crearon con
+  Gemini (**Nano Banana**). Las de vóley son de
+  [Jonathan Borba](https://unsplash.com/photos/78xD673CVtQ),
+  [Alex Batonisashvili](https://unsplash.com/photos/aQ4c7queYJA) y
+  [William Dmytrow](https://unsplash.com/photos/QAYcaI6rIZw), en Unsplash, con su
+  [licencia gratuita](https://unsplash.com/license). Los clips del video de la
+  portada se crearon con **Omni**, salvo el de fútbol, que es de
+  [Mixkit](https://mixkit.co) y se usa con su
   [licencia gratuita](https://mixkit.co/license/).
 - **Componentes:** `DepthCarousel` viene de [React Bits](https://reactbits.dev)
   (David Haz, licencia MIT + Commons Clause) y se adaptó para el proyecto.

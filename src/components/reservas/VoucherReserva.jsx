@@ -9,11 +9,11 @@ import {
 import './VoucherReserva.css';
 
 /**
- * VoucherReserva — comprobante con forma de tiquete (en VistaCanchas):
- * arriba título, pastilla con tipo de reserva y metadatos (cancha, fecha, horario,
- * invitados o fases del torneo). Perforación en el medio con semicírculos de corte.
- * Abajo desglose de horas, descuento y packs de agua en color de acento,
- * total en 32px y negrilla, botón Confirmar con fondo del acento y Limpiar con borde.
+ * VoucherReserva — comprobante con forma de tiquete oscuro (en VistaCanchas):
+ * arriba tipo de reserva, título y metadatos (cancha, fecha, horario, invitados
+ * o fases del torneo). Perforación en el medio con semicírculos de corte.
+ * Abajo desglose de horas, descuento y packs de agua destacados, total en
+ * letra de cartel, botón Confirmar naranja y Limpiar con borde.
  *
  * Props: tipoEtiqueta, fechaTexto, horas (bloque elegido), precio (resultado
  * de calcularPrecioEvento o calcularPrecioJornadas), puedeConfirmar, motivoBloqueo (por qué aún no se
@@ -119,7 +119,7 @@ function VoucherReserva({
   }, [torneo, canchas, canchasContexto, precio]);
 
   return (
-    <aside ref={resumenRef} className="voucher-reserva" aria-label="Resumen de tu reserva">
+    <aside ref={resumenRef} className="voucher-reserva tema-tiquete" aria-label="Resumen de tu reserva">
       <div className="voucher-reserva__superior">
         <div className="voucher-reserva__cabecera">
           <h2 className="voucher-reserva__titulo">Tu reserva</h2>

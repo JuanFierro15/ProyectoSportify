@@ -1,4 +1,4 @@
-/* Selector de día compartido: fila de 7 casillas iguales con el tema oscuro */
+/* Selector de día compartido: fila de 7 casillas iguales con los tokens de la reserva */
 
 .selector-dia {
   display: grid;
@@ -23,22 +23,15 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 0.45rem 1px;
-  border-radius: 12px;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px solid var(--reserva-control-borde, #4a4a4a);
-  color: var(--reserva-texto, #f2f2f2);
+  padding: 0.45rem 0;
+  border-radius: var(--reserva-radio);
+  background: var(--reserva-control);
+  border: 2px solid var(--reserva-control-borde);
+  color: var(--reserva-texto);
   cursor: pointer;
   line-height: 1.1;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease;
   box-sizing: border-box;
-}
-
-@media screen and (min-width: 40em) {
-  .selector-dia__opcion {
-    min-height: 84px;
-    padding: 0.5rem 0.25rem;
-  }
 }
 
 .selector-dia__opcion:focus:not(:focus-visible) {
@@ -46,85 +39,85 @@
 }
 
 .selector-dia__opcion:focus-visible {
-  outline: 2px solid var(--accent, #5bd67d);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
-.selector-dia__opcion:hover:not(:disabled):not(.selector-dia__opcion--sel) {
-  border-color: var(--reserva-texto-tenue, #a8a8a8);
-}
-
-/* La elegida: borde de 2 px del acento (var(--accent)) y el nombre del día en color de acento */
-.selector-dia__opcion--sel,
-.selector-dia__opcion--sel:hover {
-  border: 2px solid var(--accent, #5bd67d);
-  background: var(--reserva-control, #1f1f1f);
-  color: var(--reserva-texto, #f2f2f2);
-}
-
-.selector-dia__opcion--sel .selector-dia__sem {
-  color: var(--accent, #5bd67d);
-  font-weight: 700;
-}
-
-.selector-dia__sem {
-  font-size: clamp(10px, 2.6vw, 13px);
-  font-weight: 600;
-  color: var(--reserva-texto-2, #b3b3b3);
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: clip;
-  white-space: nowrap;
-  letter-spacing: -0.2px;
-}
-
-@media screen and (max-width: 390px) {
-  .selector-dia__sem {
-    font-size: 10px;
-    letter-spacing: -0.4px;
+/* Solo con ratón: en pantallas táctiles quedaría pegado */
+@media (hover: hover) {
+  .selector-dia__opcion:hover:not(:disabled):not(.selector-dia__opcion--sel) {
+    background: color-mix(in srgb, var(--accent) 15%, var(--reserva-control));
   }
 }
 
+/* La elegida: rellena del color del deporte, con su texto de contraste y el
+   número subrayado, para que no dependa solo del color */
+.selector-dia__opcion--sel {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+/* Sin horarios o bloqueada. El texto se oscurece un poco para leerse sobre el
+   fondo apagado */
+.selector-dia__opcion--bloqueado,
+.selector-dia__opcion:disabled {
+  cursor: not-allowed;
+  background: var(--reserva-suave);
+  border-color: var(--reserva-suave);
+  color: color-mix(in srgb, var(--reserva-reservada) 90%, var(--reserva-texto));
+}
+
+/* Celular: la letra escala con el ancho útil real de cada casilla (cqi). Con
+   overflow visible la tinta nunca se recorta. */
+.selector-dia__sem {
+  white-space: nowrap;
+  font-size: clamp(10px, 31cqi, 13px);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.selector-dia__opcion--sel .selector-dia__sem {
+  font-weight: 800;
+}
+
 .selector-dia__num {
-  font-size: clamp(18px, 4.5vw, 24px);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--reserva-texto, #f2f2f2);
+  font: 900 1.75rem / 0.95 var(--fuente-cartel);
+}
+
+.selector-dia__opcion--sel .selector-dia__num {
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
 }
 
 .selector-dia__mes {
   display: none;
 }
 
-/* La letra del estado escala con el ancho útil real de cada pastilla (cqi),
-   sin bajar de 10 px. Con overflow visible la tinta nunca se recorta. */
 .selector-dia__libres {
-  font-size: clamp(10px, 20cqi, 12px);
-  color: var(--reserva-texto-tenue, #a8a8a8);
+  font-size: clamp(10px, 25cqi, 11px);
   white-space: nowrap;
 }
 
 /* "N libres" no baja de 11 px y pasa a dos líneas si no cabe en una. */
 .selector-dia__libres--cuenta {
-  font-size: clamp(11px, 20cqi, 12px);
+  font-size: 11px;
   max-width: 100%;
   white-space: normal;
   text-align: center;
   line-height: 1.15;
 }
 
-/* En ventanas angostas, para que "bloqueado" quepa a 10 px desde 360 px de
-   ancho: la tira usa casi todo el margen interior de su tarjeta, las casillas
-   no dejan relleno lateral y las palabras fijas se juntan un poco. */
+/* En ventanas angostas, las palabras fijas se juntan un poco para que
+   "completo" y "bloqueado" quepan en su casilla. */
 @media screen and (max-width: 479px) {
   .selector-dia {
     gap: 2px;
-    max-width: none;
-    margin-inline: -0.75rem;
   }
 
-  .selector-dia .selector-dia__opcion {
-    padding-inline: 0;
+  .selector-dia__sem {
+    letter-spacing: -0.4px;
   }
 
   .selector-dia__libres {
@@ -136,47 +129,62 @@
   }
 }
 
-/* Respaldo para navegadores sin unidades de contenedor: descartarían la
-   declaración con cqi y el estado heredaría la letra del botón. */
+/* Por debajo de 360 px los textos no caben en siete columnas: la tira pasa a
+   cuatro */
+@media screen and (max-width: 22.49875em) {
+  .selector-dia {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Respaldo para navegadores sin unidades de contenedor: descartarían las
+   declaraciones con cqi y la letra quedaría como la del botón. */
 @supports not (font-size: 1cqi) {
+  .selector-dia__sem {
+    font-size: clamp(10px, 2.8vw, 13px);
+  }
+
   .selector-dia__libres {
-    font-size: clamp(10px, 2.2vw, 12px);
+    font-size: clamp(10px, 2.6vw, 11px);
   }
 
   .selector-dia__libres--cuenta {
-    font-size: clamp(11px, 2.2vw, 12px);
+    font-size: 11px;
   }
 }
 
-.selector-dia__opcion--sel .selector-dia__libres {
-  color: var(--reserva-texto-2, #b3b3b3);
+/* Tableta: las casillas ya son anchas */
+@media screen and (min-width: 40em) {
+  .selector-dia__sem,
+  .selector-dia__libres,
+  .selector-dia__libres--cuenta {
+    font-size: 0.875rem;
+  }
 }
 
-.selector-dia__opcion--lleno:not(.selector-dia__opcion--sel):not(:disabled) {
-  border-color: var(--reserva-control-borde, #4a4a4a);
-}
+@media screen and (min-width: 64em) {
+  .selector-dia__opcion {
+    min-height: 84px;
+    padding: 0.5rem 0.25rem;
+  }
 
-.selector-dia__opcion--bloqueado,
-.selector-dia__opcion:disabled {
-  cursor: not-allowed;
-  background: var(--reserva-control, #1f1f1f);
-  border: 1px dashed var(--reserva-linea, #3a3a3a);
-  color: #8c8c8c;
-}
+  .selector-dia__sem {
+    font-size: 1rem;
+    letter-spacing: normal;
+  }
 
-.selector-dia__opcion--bloqueado .selector-dia__sem,
-.selector-dia__opcion:disabled .selector-dia__sem,
-.selector-dia__opcion--bloqueado .selector-dia__num,
-.selector-dia__opcion:disabled .selector-dia__num,
-.selector-dia__opcion--bloqueado .selector-dia__libres,
-.selector-dia__opcion:disabled .selector-dia__libres {
-  color: #8c8c8c;
+  .selector-dia__num {
+    font-size: 2.5rem;
+  }
+
+  .selector-dia__libres,
+  .selector-dia__libres--cuenta {
+    font-size: 0.9rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .selector-dia__opcion,
-  .selector-dia__opcion:hover,
-  .selector-dia__opcion--sel {
+  .selector-dia__opcion {
     transition: none;
   }
 }

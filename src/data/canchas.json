@@ -18,10 +18,10 @@
     {
       "id": "voley-1",
       "deporte": "voley-playa",
-      "nombre": "Cancha Voley Playa 1",
+      "nombre": "Cancha Vóley playa 1",
       "precioHora": 45000,
-      "caracteristicas": ["Vista al mar", "Arena blanca", "Al aire libre"],
-      "descripcion": "Cancha abierta sobre arena blanca, con vista despejada al mar y postes acolchados. Ideal para torneos y partidos al aire libre.",
+      "caracteristicas": ["Rodeada de palmeras", "Arena suelta", "Al aire libre"],
+      "descripcion": "Cancha de arena rodeada de palmeras, con líneas bien marcadas. Ideal para torneos y partidos al aire libre.",
       "imagen": "/img/canchas/voley-1.webp",
       "ocupadosSemilla": [
         ["12:00", "13:00", "18:00"],
@@ -36,10 +36,10 @@
     {
       "id": "voley-2",
       "deporte": "voley-playa",
-      "nombre": "Cancha Voley Playa 2",
+      "nombre": "Cancha Vóley playa 2",
       "precioHora": 45000,
-      "caracteristicas": ["Líneas de tensión", "Arena compacta", "Atardecer"],
-      "descripcion": "Arena compacta con cintas de demarcación bien visibles. Perfecta para partidos competitivos con la luz del atardecer.",
+      "caracteristicas": ["Rodeada de árboles", "Arena compacta", "Al aire libre"],
+      "descripcion": "Cancha de arena rodeada de árboles, con espacio de sobra alrededor. Perfecta para partidos competitivos.",
       "imagen": "/img/canchas/voley-2.webp",
       "ocupadosSemilla": [
         ["08:00", "09:00", "17:00", "18:00", "19:00", "20:00"],
@@ -54,10 +54,10 @@
     {
       "id": "voley-3",
       "deporte": "voley-playa",
-      "nombre": "Cancha Voley Playa 3",
+      "nombre": "Cancha Vóley playa 3",
       "precioHora": 45000,
-      "caracteristicas": ["Red reglamentaria", "Protección en postes", "Arena nivelada"],
-      "descripcion": "Red reglamentaria, postes con protección y arena rastrillada y nivelada. Lista para jugar en serio.",
+      "caracteristicas": ["Junto a los pinos", "Sombra natural", "Arena nivelada"],
+      "descripcion": "Cancha de arena nivelada junto a los pinos, con sombra natural. Lista para jugar en serio.",
       "imagen": "/img/canchas/voley-3.webp",
       "ocupadosSemilla": [
         ["09:00", "14:00", "15:00"],

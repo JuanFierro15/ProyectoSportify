@@ -39,7 +39,7 @@ function Footer() {
               <span className="footer__marca-sub">Reservas deportivas</span>
             </p>
             <p className="footer__bajada">
-              Reserva canchas de voley playa, pádel y fútbol. Organizamos
+              Reserva canchas de vóley playa, pádel y fútbol. Organizamos
               torneos, cumpleaños y eventos especiales.
             </p>
           </div>

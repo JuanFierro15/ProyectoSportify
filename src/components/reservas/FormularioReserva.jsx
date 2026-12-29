@@ -118,7 +118,7 @@ function FormularioReserva({ reserva, dias, seccion }) {
                   <span>Horario</span>
                   {reserva.horasSel.length > 0 ? (
                     <span className="formulario-reserva__rango" aria-live="polite">
-                      {` · ${reserva.horasSel[0]} a ${finDeFranja(reserva.horasSel[reserva.horasSel.length - 1])} (${reserva.horasSel.length} h)`}
+                      {` ${reserva.horasSel[0]} a ${finDeFranja(reserva.horasSel[reserva.horasSel.length - 1])} (${reserva.horasSel.length} h)`}
                     </span>
                   ) : (
                     <span className="formulario-reserva__subtexto-horario">

@@ -61,7 +61,7 @@ function CanchasElegidas({
               <span
                 key={c.id}
                 className="canchas-elegidas__chip"
-                style={estiloAcento(d ? d.colorAcento : undefined)}
+                style={estiloAcento(d ? d.colorCampo : undefined)}
               >
                 {c.nombre}
                 <button
