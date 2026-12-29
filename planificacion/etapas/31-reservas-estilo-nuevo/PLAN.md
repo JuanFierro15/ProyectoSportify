@@ -1,6 +1,6 @@
 # Etapa 31: reservas con el estilo de la portada
 
-Estado: **en curso** (diseño y plan aprobados por Miguel el 28-12-2026). Responsable: Miguel Medina. Issue: #108. Rama: `feat/reservas-estilo-nuevo`, un solo PR.
+Estado: **en revisión** (diseño y plan aprobados por Miguel el 28-12-2026). Responsable: Miguel Medina. Issue: #108. Rama: `feat/reservas-estilo-nuevo`, un solo PR.
 
 ## Qué se pidió
 
