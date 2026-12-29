@@ -97,7 +97,7 @@ function Footer() {
         <div className="footer__inferior">
           <div className="footer__inferior-fila">
             <p className="footer__copy">
-              &copy; {year} Sportify &middot; Proyecto universitario
+              &copy; {year} Sportify
             </p>
           </div>
         </div>

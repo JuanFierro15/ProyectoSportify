@@ -62,7 +62,8 @@ describe('Footer', () => {
     expect(pie).toHaveTextContent('8:00 - 21:00');
     expect(pie).toHaveTextContent(negocio.direccion);
     expect(pie).toHaveTextContent(`${negocio.zona}, ${negocio.ciudad}`);
-    expect(pie).toHaveTextContent(`© ${new Date().getFullYear()} Sportify · Proyecto universitario`);
+    expect(pie).toHaveTextContent(`© ${new Date().getFullYear()} Sportify`);
+    expect(pie).not.toHaveTextContent(/universitario/i);
   });
 
   it('en la página de reserva marca "Canchas" como la página actual', () => {
