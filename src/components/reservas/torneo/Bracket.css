@@ -10,30 +10,6 @@
   letter-spacing: 0.05em;
 }
 
-.asignacion-manual__select {
-  font-size: 0.85rem;
-  height: auto;
-  border-radius: var(--reserva-radio);
-  border: 1px solid var(--reserva-campo-borde);
-  background-color: var(--reserva-campo);
-  color: var(--reserva-texto);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.asignacion-manual__select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
-}
-
-.asignacion-manual__select:focus:not(:focus-visible) {
-  outline: none;
-}
-
-.asignacion-manual__select:focus-visible {
-  outline: 3px solid var(--reserva-texto);
-  outline-offset: 2px;
-}
-
 /* --------------------------------------------------------------------------
    2. Bracket y Cronograma (C11, FR-005, FR-007)
    -------------------------------------------------------------------------- */

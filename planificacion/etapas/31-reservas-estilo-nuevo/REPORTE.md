@@ -59,3 +59,10 @@ Son de medidas que solo se ven en el navegador, a anchos intermedios: conviene c
 | v1-tiquete | Aprobado | 0 | 252 k | 1,4 M | 26 k | 2,17 | 9 min |
 
 Total: 29,06 USD y 109 minutos de trabajo. No incluye el primer intento de los cinco bloques interrumpidos, que no alcanzó a guardar su consumo.
+
+## Revisión del PR #109
+
+- **Ronda 1:** aprobado, sin bloqueantes. Se corrigieron dos detalles: reglas repetidas de la asignación manual en `Bracket.css` y dos medidas viejas en `docs/agentes/pagina-reserva.md`.
+- **Se deja:** si ninguna cancha de un deporte tuviera foto, el texto del encabezado seguiría ocupando solo la mitad izquierda. Hoy todas tienen.
+
+Rigor: nivel normal; ataque no; rondas del ciclo 2 como máximo; rondas de revisión 1; bloqueantes 0.
