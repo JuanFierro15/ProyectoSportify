@@ -15,7 +15,7 @@ import './ConfirmacionReserva.css';
 /**
  * ConfirmacionReserva — pantalla final de la reserva (en VistaCanchas): código de reserva grande, QR
  * (con los datos en texto, ver lib/codigoReserva) sobre fondo blanco con margen blanco alrededor
- * para mostrar al llegar, resumen en oscuro, copia rápida del código, condiciones del negocio
+ * para mostrar al llegar, resumen, copia rápida del código, condiciones del negocio
  * y opciones de descargar el QR como imagen y finalizar con Listo.
  *
  * Props: codigo, textoQr, resumen ({ tipoEtiqueta, fechaTexto, horario,
@@ -106,179 +106,183 @@ function ConfirmacionReserva({ codigo, textoQr, resumen = {}, onListo, tituloRef
   );
 
   return (
-    <div className="confirmacion-reserva">
-      <CheckCircle2
-        size={48}
-        color="currentColor"
-        className="confirmacion-reserva__icono"
-        aria-hidden="true"
-      />
-
-      <h2
-        ref={tituloRef}
-        tabIndex={tituloRef ? -1 : undefined}
-        className="confirmacion-reserva__titulo"
-      >
-        Reserva confirmada
-      </h2>
-
-      <div className="confirmacion-reserva__codigo-caja">
-        <span className="confirmacion-reserva__codigo-etiqueta">
-          Código de reserva
-        </span>
-        <div className="confirmacion-reserva__codigo-fila">
-          <p className="confirmacion-reserva__codigo">{codigo}</p>
-          <button
-            type="button"
-            className={`button hollow small confirmacion-reserva__boton-copiar${copiadoEstado === 'copiado' ? ' confirmacion-reserva__boton-copiar--copiado' : ''}`}
-            onClick={copiarCodigo}
-            aria-label="Copiar código"
-          >
-            {copiadoEstado === 'copiado' ? (
-              <>
-                <Check size={16} aria-hidden="true" />
-                <span aria-live="polite">¡Copiado!</span>
-              </>
-            ) : copiadoEstado === 'error' ? (
-              <span aria-live="polite">No se pudo copiar</span>
-            ) : (
-              <>
-                <Copy size={16} aria-hidden="true" />
-                <span>Copiar código</span>
-              </>
-            )}
-          </button>
-        </div>
-      </div>
-
-      <div ref={qrRef} className="confirmacion-reserva__qr">
-        <QRCodeCanvas
-          value={textoQr}
-          size={208}
-          level="M"
-          marginSize={2}
-          bgColor="#ffffff"
-          fgColor="#141414"
-          title={`Código QR de la reserva ${codigo}`}
+    <div className="confirmacion-reserva tema-tiquete">
+      <div className="confirmacion-reserva__principal">
+        <CheckCircle2
+          size={48}
+          color="currentColor"
+          className="confirmacion-reserva__icono"
+          aria-hidden="true"
         />
+
+        <h2
+          ref={tituloRef}
+          tabIndex={tituloRef ? -1 : undefined}
+          className="confirmacion-reserva__titulo"
+        >
+          Reserva confirmada
+        </h2>
+
+        <div className="confirmacion-reserva__codigo-caja">
+          <span className="confirmacion-reserva__codigo-etiqueta">
+            Código de reserva
+          </span>
+          <div className="confirmacion-reserva__codigo-fila">
+            <p className="confirmacion-reserva__codigo">{codigo}</p>
+            <button
+              type="button"
+              className={`button confirmacion-reserva__boton-copiar${copiadoEstado === 'copiado' ? ' confirmacion-reserva__boton-copiar--copiado' : ''}`}
+              onClick={copiarCodigo}
+              aria-label="Copiar código"
+            >
+              {copiadoEstado === 'copiado' ? (
+                <>
+                  <Check size={16} aria-hidden="true" />
+                  <span aria-live="polite">¡Copiado!</span>
+                </>
+              ) : copiadoEstado === 'error' ? (
+                <span aria-live="polite">No se pudo copiar</span>
+              ) : (
+                <>
+                  <Copy size={16} aria-hidden="true" />
+                  <span>Copiar código</span>
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div ref={qrRef} className="confirmacion-reserva__qr">
+          <QRCodeCanvas
+            value={textoQr}
+            size={208}
+            level="M"
+            marginSize={2}
+            bgColor="#ffffff"
+            fgColor="#141414"
+            title={`Código QR de la reserva ${codigo}`}
+          />
+        </div>
+
+        <p className="confirmacion-reserva__aviso">
+          Muestra este código al llegar: tiene los datos de tu reserva.
+        </p>
       </div>
 
-      <p className="confirmacion-reserva__aviso">
-        Muestra este código al llegar: tiene los datos de tu reserva.
-      </p>
+      <div className="confirmacion-reserva__detalle">
+        <div className="confirmacion-reserva__resumen">
+          {lineaMeta && (
+            <p className="confirmacion-reserva__meta">{lineaMeta}</p>
+          )}
 
-      <div className="confirmacion-reserva__resumen">
-        {lineaMeta && (
-          <p className="confirmacion-reserva__meta">{lineaMeta}</p>
-        )}
+          {nombresCanchas.length > 0 && (
+            <p className="confirmacion-reserva__canchas">{nombresCanchas.join(' · ')}</p>
+          )}
 
-        {nombresCanchas.length > 0 && (
-          <p className="confirmacion-reserva__canchas">{nombresCanchas.join(' · ')}</p>
-        )}
+          {invitados > 0 && (
+            <p className="confirmacion-reserva__invitados">
+              Invitados: <strong>{invitados}</strong>
+            </p>
+          )}
 
-        {invitados > 0 && (
-          <p className="confirmacion-reserva__invitados">
-            Invitados: <strong>{invitados}</strong>
+          {torneo && (
+            <div className="confirmacion-reserva__torneo">
+              <p className="confirmacion-reserva__torneo-equipos">
+                {`${torneo.equipos} equipos · Eliminación directa (${torneo.partidos?.length || torneo.equipos - 1} partidos)`}
+              </p>
+              <p className="confirmacion-reserva__torneo-tiempo">
+                {`Tiempo estimado (peor caso): ${torneo.minutosRequeridos} min (${torneo.duracionPartido} min/partido)`}
+              </p>
+              {torneo.desempate && (
+                <p className="confirmacion-reserva__torneo-desempate">
+                  {`Desempate: ${torneo.desempate.descripcion}`}
+                </p>
+              )}
+
+              {listaJornadas.length > 0 && (
+                <div className="confirmacion-reserva__torneo-jornadas">
+                  <span className="confirmacion-reserva__torneo-jornadas-titulo">
+                    Programación por fases:
+                  </span>
+                  <ul className="confirmacion-reserva__torneo-jornadas-lista">
+                    {listaJornadas.map((j, idx) => {
+                      const detalleTxt = formatearHorasDeJornada(
+                        j,
+                        canchas,
+                        'cancha efectiva',
+                        'canchas efectivas'
+                      );
+                      const nom = j.nombreRonda || `Fase ${j.ronda || idx + 1}`;
+                      return (
+                        <li key={j.ronda || idx} className="confirmacion-reserva__torneo-jornada-item">
+                          <strong>{nom}:</strong> {fechaCorta(j.fecha)} · {detalleTxt}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          <p className="confirmacion-reserva__total">
+            <span>Total</span>
+            <strong>{formatoPrecio.format(total)}</strong>
           </p>
-        )}
+
+          {packsAgua > 0 && (
+            <p className="confirmacion-reserva__agua">
+              <Gift size={16} aria-hidden="true" />
+              <span>
+                {`Incluye ${packsAgua} ${packsAgua === 1 ? 'pack' : 'packs'} de agua gratis`}
+              </span>
+            </p>
+          )}
+        </div>
 
         {torneo && (
-          <div className="confirmacion-reserva__torneo">
-            <p className="confirmacion-reserva__torneo-equipos">
-              {`${torneo.equipos} equipos · Eliminación directa (${torneo.partidos?.length || torneo.equipos - 1} partidos)`}
-            </p>
-            <p className="confirmacion-reserva__torneo-tiempo">
-              {`Tiempo estimado (peor caso): ${torneo.minutosRequeridos} min (${torneo.duracionPartido} min/partido)`}
-            </p>
-            {torneo.desempate && (
-              <p className="confirmacion-reserva__torneo-desempate">
-                {`Desempate: ${torneo.desempate.descripcion}`}
-              </p>
-            )}
-
-            {listaJornadas.length > 0 && (
-              <div className="confirmacion-reserva__torneo-jornadas">
-                <span className="confirmacion-reserva__torneo-jornadas-titulo">
-                  Programación por fases:
-                </span>
-                <ul className="confirmacion-reserva__torneo-jornadas-lista">
-                  {listaJornadas.map((j, idx) => {
-                    const detalleTxt = formatearHorasDeJornada(
-                      j,
-                      canchas,
-                      'cancha efectiva',
-                      'canchas efectivas'
-                    );
-                    const nom = j.nombreRonda || `Fase ${j.ronda || idx + 1}`;
-                    return (
-                      <li key={j.ronda || idx} className="confirmacion-reserva__torneo-jornada-item">
-                        <strong>{nom}:</strong> {fechaCorta(j.fecha)} · {detalleTxt}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            )}
+          <div className="confirmacion-reserva__bracket">
+            {/* Nivel intermedio antes de los títulos de ronda de las llaves */}
+            <h3 className="show-for-sr">Llaves del torneo</h3>
+            <Bracket partidos={torneo.partidos || []} canchas={canchas} compacto />
           </div>
         )}
 
-        <p className="confirmacion-reserva__total">
-          <span>Total</span>
-          <strong>{formatoPrecio.format(total)}</strong>
-        </p>
-
-        {packsAgua > 0 && (
-          <p className="confirmacion-reserva__agua">
-            <Gift size={16} aria-hidden="true" />
-            <span>
-              {`Incluye ${packsAgua} ${packsAgua === 1 ? 'pack' : 'packs'} de agua gratis`}
-            </span>
-          </p>
-        )}
-      </div>
-
-      {torneo && (
-        <div className="confirmacion-reserva__bracket">
-          {/* Nivel intermedio antes de los títulos de ronda de las llaves */}
-          <h3 className="show-for-sr">Llaves del torneo</h3>
-          <Bracket partidos={torneo.partidos || []} canchas={canchas} compacto />
+        <div className="confirmacion-reserva__condiciones">
+          <h3 className="confirmacion-reserva__condiciones-titulo">Condiciones</h3>
+          <ul className="confirmacion-reserva__condiciones-lista">
+            <li>
+              Abono del {negocio.pagos.abonoPorcentaje} % dentro de las {negocio.pagos.abonoPlazoHoras} horas siguientes por {mediosAbono}.
+            </li>
+            <li>
+              Cancelación sin costo hasta {negocio.cancelacion.horasMinimas} horas antes. {negocio.cancelacion.condicion}
+            </li>
+            <li>
+              {esEvento
+                ? `Puedes consultar tu reserva en Mis reservas, con tu código. Para cancelarla, comunícate con el local al ${formatoTelefono(negocio.telefono)}.`
+                : 'Puedes consultar o cancelar tu reserva en Mis reservas, con tu código.'}
+            </li>
+          </ul>
         </div>
-      )}
 
-      <div className="confirmacion-reserva__condiciones">
-        <h3 className="confirmacion-reserva__condiciones-titulo">Condiciones</h3>
-        <ul className="confirmacion-reserva__condiciones-lista">
-          <li>
-            Abono del {negocio.pagos.abonoPorcentaje} % dentro de las {negocio.pagos.abonoPlazoHoras} horas siguientes por {mediosAbono}.
-          </li>
-          <li>
-            Cancelación sin costo hasta {negocio.cancelacion.horasMinimas} horas antes. {negocio.cancelacion.condicion}
-          </li>
-          <li>
-            {esEvento
-              ? `Puedes consultar tu reserva en Mis reservas, con tu código. Para cancelarla, comunícate con el local al ${formatoTelefono(negocio.telefono)}.`
-              : 'Puedes consultar o cancelar tu reserva en Mis reservas, con tu código.'}
-          </li>
-        </ul>
-      </div>
+        <div className="confirmacion-reserva__acciones">
+          <button
+            type="button"
+            className="button confirmacion-reserva__boton-descargar"
+            onClick={descargarQr}
+          >
+            <Download size={16} aria-hidden="true" />
+            Descargar QR
+          </button>
 
-      <div className="confirmacion-reserva__acciones">
-        <button
-          type="button"
-          className="button hollow confirmacion-reserva__boton-descargar"
-          onClick={descargarQr}
-        >
-          <Download size={16} aria-hidden="true" />
-          Descargar QR
-        </button>
-
-        <button
-          type="button"
-          className="button success confirmacion-reserva__boton-listo"
-          onClick={onListo}
-        >
-          Listo
-        </button>
+          <button
+            type="button"
+            className="button success confirmacion-reserva__boton-listo"
+            onClick={onListo}
+          >
+            Listo
+          </button>
+        </div>
       </div>
     </div>
   );

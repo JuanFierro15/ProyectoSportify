@@ -1,23 +1,23 @@
 /* ==========================================================================
-   ConfirmacionReserva — Pantalla final de confirmación (etapa 9, bloque r3)
+   ConfirmacionReserva — Pantalla final de confirmación (`.tema-tiquete`)
+   Sirve en la página de reserva y dentro del chat
    ========================================================================== */
 
-/* Integración con el contenedor en la página de reserva */
+/* Contenedor en la página de reserva: el fondo lo pone lo que va dentro */
 .vista-canchas__confirmacion {
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
   max-width: 560px;
   margin: 0 auto;
-  padding: 1.5rem;
-  background: var(--reserva-seccion);
-  border: 1px solid var(--reserva-elevada-borde);
-  border-radius: var(--reserva-radio);
-  color: var(--reserva-texto);
 }
 
 .vista-canchas__confirmacion--torneo {
   max-width: 880px;
+}
+
+.vista-canchas__confirmacion > .confirmacion-reserva {
+  padding: 20px;
 }
 
 /* La reserva no pudo completarse */
@@ -26,20 +26,19 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.75rem;
-  padding: 2rem 1.5rem;
+  gap: 1rem;
+  padding: 20px;
 }
 
 .vista-canchas__descartada-icono {
-  color: var(--color-marca);
+  color: var(--portada-marca);
   flex-shrink: 0;
 }
 
 .vista-canchas__descartada-titulo {
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font: 900 clamp(2.5rem, 7vw, 4rem) / 0.9 var(--fuente-cartel);
+  text-transform: uppercase;
   color: var(--reserva-texto);
 }
 
@@ -48,15 +47,14 @@
 }
 
 .vista-canchas__descartada-titulo:focus-visible {
-  outline: 2px solid var(--reserva-texto);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 4px;
-  border-radius: 6px;
 }
 
 .vista-canchas__descartada-texto {
   margin: 0;
   max-width: 28rem;
-  font-size: 0.95rem;
+  font-size: 1.125rem;
   line-height: 1.55;
   color: var(--reserva-texto-2);
 }
@@ -73,22 +71,21 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  min-height: 44px;
-  padding: 0 1.5rem;
+  min-height: 56px;
+  padding: 0 1.75rem;
   border: 0;
   border-radius: var(--reserva-radio);
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 1rem;
-  font-weight: 700;
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-size: 1.125rem;
+  font-weight: 800;
   cursor: pointer;
 }
 
 .vista-canchas__descartada .vista-canchas__descartada-boton:hover,
 .vista-canchas__descartada .vista-canchas__descartada-boton:focus {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  text-decoration: underline;
+  background: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
 }
 
 .vista-canchas__descartada .vista-canchas__descartada-boton:focus-visible {
@@ -96,30 +93,50 @@
   outline-offset: 2px;
 }
 
+/* Los tamaños en `cqi` miden este bloque: el chat es mucho más angosto que la
+   ventana */
 .confirmacion-reserva {
+  container-type: inline-size;
   width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 24px;
+  padding: 20px 16px;
+  font-family: var(--fuente-portada);
   text-align: center;
-  padding: 0.5rem 0.25rem;
-  color: var(--reserva-texto);
   box-sizing: border-box;
+}
+
+.confirmacion-reserva__principal,
+.confirmacion-reserva__detalle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+}
+
+.confirmacion-reserva__principal {
+  gap: 16px;
+}
+
+.confirmacion-reserva__detalle {
+  gap: 24px;
 }
 
 .confirmacion-reserva__icono {
   color: var(--reserva-texto);
-  margin-bottom: 0.5rem;
   flex-shrink: 0;
 }
 
 .confirmacion-reserva__titulo {
-  margin: 0 0 0.75rem;
-  font-size: 1.65rem;
-  font-weight: 800;
+  margin: 0;
+  max-width: 100%;
+  font: 900 min(clamp(3.4rem, 7vw, 5rem), 22cqi) / 0.88 var(--fuente-cartel);
+  text-transform: uppercase;
+  overflow-wrap: break-word;
   color: var(--reserva-texto);
-  letter-spacing: -0.02em;
 }
 
 .confirmacion-reserva__titulo:focus:not(:focus-visible) {
@@ -127,25 +144,24 @@
 }
 
 .confirmacion-reserva__titulo:focus-visible {
-  outline: 2px solid var(--reserva-texto);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 4px;
-  border-radius: 6px;
 }
 
 .confirmacion-reserva__codigo-caja {
-  margin: 0.25rem 0 0.85rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 4px;
+  width: 100%;
+  padding: 18px clamp(12px, 5cqi, 22px);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  box-sizing: border-box;
 }
 
 .confirmacion-reserva__codigo-etiqueta {
-  display: block;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--reserva-texto-tenue);
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -154,16 +170,16 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 12px;
+  max-width: 100%;
 }
 
 .confirmacion-reserva__codigo {
   margin: 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  font-size: 1.85rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--reserva-texto);
+  min-width: 0;
+  font: 900 min(3.4rem, 16cqi) / 1 var(--fuente-cartel);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
 }
 
 /* Dos clases y `.button` para ganar a Foundation también dentro del chat */
@@ -176,28 +192,29 @@
   min-height: 44px;
   padding: 0 1rem;
   border-radius: var(--reserva-radio);
-  border: 2px solid var(--reserva-control-borde);
-  background: var(--reserva-control);
-  color: var(--reserva-texto);
+  border: 2px solid var(--accent-contrast);
+  background: transparent;
+  color: var(--accent-contrast);
+  font-family: var(--fuente-portada);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s ease;
 }
 
 .confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar:hover,
 .confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar:focus {
-  background: var(--reserva-suave);
-  color: var(--reserva-texto);
+  background: transparent;
+  color: var(--accent-contrast);
+  text-decoration: underline;
 }
 
-.confirmacion-reserva__boton-copiar:focus-visible {
-  outline: 2px solid var(--reserva-texto);
+.confirmacion-reserva__codigo-fila .button.confirmacion-reserva__boton-copiar:focus-visible {
+  outline: 3px solid var(--accent-contrast);
   outline-offset: 2px;
 }
 
 .confirmacion-reserva__boton-copiar--copiado {
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent-contrast);
 }
 
 /* El QR se queda sobre fondo blanco con margen blanco alrededor */
@@ -205,11 +222,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  margin: 0.75rem 0 0.5rem;
+  background: var(--portada-papel);
+  padding: clamp(4px, 3.5cqi, 16px);
 }
 
 .confirmacion-reserva__qr canvas {
@@ -217,29 +231,25 @@
 }
 
 .confirmacion-reserva__aviso {
-  margin: 0.25rem 0 1.25rem;
-  font-size: 0.88rem;
-  color: var(--reserva-texto-tenue);
+  margin: 0;
   max-width: 22rem;
+  font-size: 1.125rem;
   line-height: 1.45;
+  color: var(--reserva-texto-tenue);
 }
 
 /* Resumen de reserva */
 .confirmacion-reserva__resumen {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.25rem;
-  padding: 1rem 1.25rem;
-  background: var(--reserva-seccion);
-  border: 1px solid var(--reserva-seccion-borde);
-  border-radius: 14px;
+  gap: 0.6rem;
   width: 100%;
-  max-width: 26rem;
-  font-size: 0.9rem;
+  padding-top: 20px;
+  border-top: var(--reserva-separador);
+  font-size: 1.125rem;
   color: var(--reserva-texto-2);
-  box-sizing: border-box;
   text-align: left;
+  overflow-wrap: break-word;
 }
 
 .confirmacion-reserva__resumen p {
@@ -248,17 +258,11 @@
 
 .confirmacion-reserva__meta {
   color: var(--reserva-texto-tenue);
-  font-size: 0.85rem;
 }
 
 .confirmacion-reserva__canchas {
   font-weight: 700;
-  font-size: 1.05rem;
   color: var(--reserva-texto);
-}
-
-.confirmacion-reserva__invitados {
-  color: var(--reserva-texto-2);
 }
 
 .confirmacion-reserva__invitados strong {
@@ -271,10 +275,8 @@
   flex-direction: column;
   gap: 0.35rem;
   padding: 0.6rem 0;
-  margin: 0.3rem 0;
   border-top: 1px dashed var(--reserva-linea);
-  border-bottom: 1px dashed var(--reserva-linea);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 .confirmacion-reserva__torneo-equipos {
@@ -282,13 +284,8 @@
   color: var(--reserva-texto);
 }
 
-.confirmacion-reserva__torneo-tiempo {
-  color: var(--reserva-texto-2);
-}
-
 .confirmacion-reserva__torneo-desempate {
   color: var(--reserva-texto-tenue);
-  font-size: 0.82rem;
 }
 
 .confirmacion-reserva__torneo-jornadas {
@@ -296,12 +293,10 @@
   flex-direction: column;
   gap: 0.4rem;
   margin-top: 0.4rem;
-  text-align: left;
 }
 
 .confirmacion-reserva__torneo-jornadas-titulo {
   font-weight: 700;
-  font-size: 0.85rem;
   color: var(--reserva-texto);
 }
 
@@ -315,83 +310,73 @@
 }
 
 .confirmacion-reserva__torneo-jornada-item {
-  font-size: 0.82rem;
+  font-size: 1rem;
   color: var(--reserva-texto-2);
-  background: var(--reserva-campo);
+  background: var(--reserva-suave);
   padding: 0.45rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid var(--reserva-control-borde);
 }
 
 .confirmacion-reserva__torneo-jornada-item strong {
   color: var(--reserva-texto);
 }
 
-.confirmacion-reserva__bracket {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-bottom: 1.5rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  border-radius: 14px;
-  border: 1px solid var(--reserva-seccion-borde);
-  background: var(--reserva-seccion);
-  padding: 0.85rem;
-  box-sizing: border-box;
-}
-
-.confirmacion-reserva__total {
-  margin-top: 0.25rem !important;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--reserva-linea);
+.confirmacion-reserva__resumen .confirmacion-reserva__total {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  font-size: 0.95rem;
+  gap: 4px 12px;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--reserva-linea);
   color: var(--reserva-texto);
+}
+
+.confirmacion-reserva__total span {
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .confirmacion-reserva__total strong {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--reserva-texto);
+  margin-left: auto;
+  font: 900 3rem / 1 var(--fuente-cartel);
+  white-space: nowrap;
 }
 
 .confirmacion-reserva__agua {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 0.4rem;
-  color: var(--reserva-texto);
+  font-size: 1.0625rem;
   font-weight: 600;
-  font-size: 0.85rem;
+  color: var(--tiquete-destacado);
+}
+
+.confirmacion-reserva__bracket {
+  width: 100%;
+  min-width: 0;
+  padding-top: 20px;
+  border-top: var(--reserva-separador);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .confirmacion-reserva__condiciones {
   width: 100%;
-  max-width: 26rem;
-  background: var(--reserva-seccion);
-  border: 1px solid var(--reserva-seccion-borde);
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
+  padding-top: 20px;
+  border-top: var(--reserva-separador);
   text-align: left;
-  box-sizing: border-box;
 }
 
 .confirmacion-reserva__condiciones-titulo {
-  margin: 0 0 0.5rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--reserva-texto-tenue);
+  margin: 0 0 0.6rem;
+  font: 900 2rem / 1 var(--fuente-cartel);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: var(--reserva-texto);
 }
 
 .confirmacion-reserva__condiciones-lista {
-  margin: 0;
-  padding-left: 1.2rem;
-  font-size: 0.85rem;
+  margin: 0 0 0 1.2rem;
+  font-size: 1.125rem;
   color: var(--reserva-texto-2);
   line-height: 1.5;
 }
@@ -410,26 +395,26 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.85rem;
+  gap: 12px;
   width: 100%;
 }
 
 .confirmacion-reserva__acciones .button {
-  margin: 0 !important;
+  margin: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  min-height: 44px;
+  min-height: 56px;
   border-radius: var(--reserva-radio);
-  font-size: 1rem;
-  font-weight: 700;
+  font-family: var(--fuente-portada);
+  font-size: 1.125rem;
+  font-weight: 800;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .confirmacion-reserva__acciones .button:focus-visible {
-  outline: 2px solid var(--reserva-texto);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
@@ -446,18 +431,46 @@
   color: var(--reserva-texto);
 }
 
-/* En la página de reserva manda la acción principal común (`.button.success`);
-   esto la viste dentro del chat */
 .confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo {
   padding: 0 1.75rem;
   border: 0;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
 }
 
 .confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo:hover,
 .confirmacion-reserva__acciones .button.confirmacion-reserva__boton-listo:focus {
-  background: var(--accent);
-  color: var(--accent-contrast);
-  text-decoration: underline;
+  background: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
+}
+
+/* Computador, solo en la página de reserva (el chat va siempre en una columna):
+   dos columnas salvo en torneo, para que las llaves usen todo el ancho */
+@media screen and (min-width: 64em) {
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo):not(.vista-canchas__descartada) {
+    max-width: none;
+  }
+
+  .vista-canchas__confirmacion > .confirmacion-reserva,
+  .vista-canchas__confirmacion.vista-canchas__descartada {
+    padding: 48px;
+  }
+
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) > .confirmacion-reserva {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: 64px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva__principal,
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva__codigo-caja {
+    align-items: flex-start;
+  }
+
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva__codigo-fila,
+  .vista-canchas__confirmacion:not(.vista-canchas__confirmacion--torneo) .confirmacion-reserva__acciones {
+    justify-content: flex-start;
+  }
 }

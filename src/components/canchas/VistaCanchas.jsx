@@ -619,7 +619,7 @@ function VistaCanchas() {
       <div className="vista-canchas__marco grid-container">
         {reserva.confirmado ? (
           reserva.confirmado.descartada ? (
-            <div className="vista-canchas__confirmacion vista-canchas__descartada">
+            <div className="vista-canchas__confirmacion vista-canchas__descartada tema-tiquete">
               <AlertTriangle
                 size={48}
                 color="currentColor"
