@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   QrCode,
   Search,
-  Ticket,
   X,
 } from 'lucide-react';
 import { QRCodeCanvas } from 'qrcode.react';
@@ -347,7 +346,6 @@ function MisReservas({ abierto, onCerrar, botonDisparadorRef }) {
         </button>
 
         <div className="mis-reservas__cabecera">
-          <Ticket size={24} className="mis-reservas__icono-titulo" aria-hidden="true" />
           <h2 id="mis-reservas-titulo" className="mis-reservas__titulo">
             Mis reservas
           </h2>

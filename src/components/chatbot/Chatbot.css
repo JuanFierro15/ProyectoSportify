@@ -1,11 +1,18 @@
-/* Asistente Sportify. Paleta del voucher y del formulario; el acento sale de
-   --accent / --accent-soft / --accent-contrast (estiloAcento en línea cuando
-   hay deporte activo; si no, los tokens de marca de App.css). Capa:
-   --z-chatbot, por encima del navbar y de la vista de canchas. */
+/* Asistente Sportify, con el estilo de la portada: tinta, naranja y los tokens
+   `--reserva-*` claros de App.css (vive en un portal en body). --accent /
+   --accent-soft / --accent-contrast los usan el comprobante y sus llaves:
+   estiloAcento en línea cuando hay deporte activo; si no, la marca de la
+   portada. Capa: --z-chatbot, por encima del navbar y de la vista de canchas. */
 .chatbot {
-  --accent: var(--color-marca);
-  --accent-soft: var(--color-marca-soft);
-  --accent-contrast: var(--color-marca-contraste);
+  --accent: var(--portada-marca);
+  --accent-soft: color-mix(in srgb, var(--portada-marca) 25%, var(--portada-papel));
+  --accent-contrast: var(--portada-sobre-marca);
+  font-family: var(--fuente-portada);
+}
+
+/* Foundation fija la letra de los títulos */
+:where(.chatbot) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: inherit;
 }
 
 .chatbot__boton {
@@ -17,27 +24,28 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 0;
+  border: 2px solid var(--portada-papel);
   margin: 0;
   padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: 0 10px 25px color-mix(in srgb, var(--accent) 40%, transparent);
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
   cursor: pointer;
   transform: translateY(0);
-  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .chatbot__boton:hover {
   transform: translateY(-2px);
 }
 
+/* Aro naranja sobre un borde de tinta: se ve sobre fondos claros y oscuros */
 .chatbot__boton:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--accent) 60%, #1a1a1a);
+  outline: 3px solid var(--portada-marca);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--portada-tinta);
 }
 
 .chatbot__panel {
@@ -49,29 +57,30 @@
   height: min(560px, calc(100dvh - 120px - var(--alto-barra-inferior, 0px)));
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  background: var(--reserva-fondo);
+  color: var(--reserva-texto);
   /* clip (y no solo hidden): el panel nunca debe desplazarse, ni siquiera
      cuando el navegador hace scroll para mostrar el input enfocado. */
   overflow: hidden;
   overflow: clip;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+  box-shadow: 0 20px 50px color-mix(in srgb, var(--portada-tinta) 30%, transparent);
 }
 
 .chatbot__cabecera {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.5rem 0.75rem 0.5rem 1rem;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+  background: var(--portada-tinta);
+  color: var(--portada-papel);
 }
 
 .chatbot__titulo {
+  min-width: 0;
   margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
+  font: 900 clamp(1.75rem, 9vw, 2rem) / 1 var(--fuente-cartel);
+  text-transform: uppercase;
   color: inherit;
 }
 
@@ -85,10 +94,10 @@
 .chatbot__cabecera-boton {
   background: transparent;
   border: 0;
+  border-radius: var(--reserva-radio);
   color: inherit;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -99,11 +108,12 @@
 }
 
 .chatbot__cabecera-boton:hover {
-  background: color-mix(in srgb, var(--accent-contrast) 15%, transparent);
+  background: color-mix(in srgb, var(--portada-papel) 15%, transparent);
 }
 
 .chatbot__cabecera-boton:focus-visible {
-  outline: 2px solid currentColor;
+  outline: 3px solid var(--portada-papel);
+  outline-offset: -3px;
 }
 
 /* position: relative contiene los .show-for-sr (absolutos en Foundation) de
@@ -111,7 +121,9 @@
    panel y lo hacen más alto que su caja. */
 .chatbot__mensajes {
   position: relative;
-  flex: 1;
+  /* La base le guarda parte del alto cuando el panel es bajo y las sugerencias
+     no caben enteras */
+  flex: 1 1 4rem;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -121,38 +133,37 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
-  background: #f7f9fb;
 }
 
 .chatbot__mensaje {
   max-width: 85%;
-  border-radius: 14px;
-  padding: 0.6rem 0.8rem;
-  font-size: 0.92rem;
+  border-radius: var(--reserva-radio);
+  padding: 0.65rem 0.85rem;
+  font-size: 1.0625rem;
   line-height: 1.45;
 }
 
 .chatbot__mensaje--bot {
   align-self: flex-start;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #1e293b;
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
 }
 
 .chatbot__mensaje--usuario {
   align-self: flex-end;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--reserva-texto);
+  color: var(--reserva-fondo);
 }
 
 .chatbot__mensaje--error {
-  background: #fdf3f1;
-  border: 1px solid #f0c7bf;
-  color: #8a3424;
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-fondo));
+  border: 2px solid var(--reserva-error);
+  color: var(--reserva-error);
 }
 
 .chatbot__texto {
   margin: 0;
+  line-height: inherit;
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -161,42 +172,56 @@
   margin-top: 0.5rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
 }
 
 .chatbot__acciones-titulo {
   width: 100%;
-  font-size: 0.8rem;
-  color: #64748b;
+  font-size: 1rem;
+  color: var(--reserva-texto-2);
 }
 
-.chatbot__accion {
-  border: 0;
-  border-radius: 999px;
+/* Sugerencias y acciones: botones con borde */
+.chatbot__accion,
+.chatbot__chip {
+  max-width: 100%;
   min-height: 44px;
-  padding: 0.45rem 0.95rem;
+  margin: 0;
+  padding: 0.4rem 0.75rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
-  font-weight: 600;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
+  background: var(--reserva-control);
+  color: var(--reserva-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
-  margin: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.chatbot__accion:hover {
-  background: color-mix(in srgb, var(--accent) 85%, #000);
+.chatbot__accion:hover,
+.chatbot__chip:hover {
+  background: var(--reserva-texto);
+  color: var(--reserva-fondo);
+}
+
+.chatbot__accion:focus-visible,
+.chatbot__chip:focus-visible,
+.chatbot__opcion:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
 }
 
 .chatbot__escribiendo {
   align-self: flex-start;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 0.7rem 0.9rem;
+  background: var(--reserva-suave);
+  border-radius: var(--reserva-radio);
+  padding: 0.85rem 0.9rem;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -206,7 +231,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #94a3b8;
+  background: var(--reserva-texto-tenue);
   display: inline-block;
   animation: chatbot-rebote 1.2s infinite ease-in-out;
 }
@@ -234,79 +259,81 @@
   }
 }
 
+/* En pantallas bajas se encogen y se desplazan para que el formulario quede
+   dentro del panel. El relleno de abajo deja ver el aro de foco */
 .chatbot__sugerencias {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem 0;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
-}
-
-.chatbot__chip {
-  border: 1px solid var(--accent);
-  color: color-mix(in srgb, var(--accent) 55%, #1a1a1a);
-  background: #ffffff;
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 0.35rem 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  cursor: pointer;
-  margin: 0;
-  transition: background-color 0.15s ease;
-}
-
-.chatbot__chip:hover,
-.chatbot__chip:focus-visible {
-  background: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 0.375rem;
+  border-top: 1px solid var(--reserva-suave);
 }
 
 .chatbot__formulario {
   display: flex;
   gap: 0.5rem;
   padding: 0.75rem 1rem;
-  background: #ffffff;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--reserva-suave);
 }
 
 .chatbot__sugerencias + .chatbot__formulario {
+  padding-top: 0.375rem;
   border-top: 0;
+}
+
+/* Celular acostado */
+@media screen and (max-height: 30em) {
+  .chatbot__mensajes {
+    padding-block: 0.5rem;
+  }
+
+  .chatbot__sugerencias {
+    padding-top: 0.375rem;
+  }
 }
 
 .chatbot__input {
   flex: 1;
+  min-width: 0;
   margin: 0;
-  height: 2.6rem;
-  border: 1px solid #d5d5d5;
-  border-radius: 999px;
-  padding: 0 1rem;
+  height: 48px;
+  background: var(--reserva-campo);
+  border: 2px solid var(--reserva-campo-borde);
+  border-radius: var(--reserva-radio);
+  padding: 0 0.875rem;
   box-shadow: none;
-  font-size: 0.9rem;
+  color: var(--reserva-texto);
+  font-size: 1.0625rem;
 }
 
-.chatbot__input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
-  outline: none;
+/* Foundation devuelve el borde a 1 px al enfocar */
+.chatbot .chatbot__input:focus {
+  background: var(--reserva-campo);
+  border: 2px solid var(--reserva-campo-borde);
+  box-shadow: none;
 }
 
-/* #64748b sobre el fondo del campo (#fefefe): 4,7:1. opacity: 1 evita que el
-   navegador lo atenúe. */
+.chatbot .chatbot__input:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
+}
+
+/* opacity: 1 evita que el navegador atenúe el texto de ejemplo */
 .chatbot__input::placeholder {
-  color: #64748b;
+  color: var(--reserva-texto-tenue);
   opacity: 1;
 }
 
 .chatbot__enviar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--reserva-radio);
   border: 0;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -316,8 +343,18 @@
   flex-shrink: 0;
 }
 
+.chatbot__enviar:hover {
+  background: var(--portada-marca-activa);
+}
+
+.chatbot__enviar:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
+}
+
 .chatbot__enviar:disabled {
-  opacity: 0.45;
+  background: var(--reserva-suave);
+  color: var(--reserva-texto-tenue);
   cursor: not-allowed;
 }
 
@@ -328,8 +365,6 @@
     bottom: 0;
     width: 100%;
     height: 100dvh;
-    border: 0;
-    border-radius: 0;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
 
@@ -340,6 +375,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .chatbot__boton,
+  .chatbot__accion,
   .chatbot__chip {
     transition: none;
   }
@@ -356,29 +392,29 @@
 
 .chatbot__tarjeta {
   margin-top: 0.6rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border-radius: var(--reserva-radio);
   padding: 0.75rem;
-  background: #f7f9fb;
+  background: var(--reserva-fondo);
+  color: var(--reserva-texto);
 }
 
 .chatbot__tarjeta-datos {
   margin: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 0.3rem 0.75rem;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .chatbot__tarjeta-datos dt {
-  color: #64748b;
+  color: var(--reserva-texto-tenue);
   font-weight: 500;
   margin: 0;
 }
 
 .chatbot__tarjeta-datos dd {
-  color: #1e293b;
-  font-weight: 600;
+  color: var(--reserva-texto);
+  font-weight: 700;
   margin: 0;
   text-align: right;
   overflow-wrap: anywhere;
@@ -386,103 +422,90 @@
 
 .chatbot__tarjeta-nota {
   margin: 0.5rem 0 0;
-  font-size: 0.78rem;
-  color: #64748b;
+  font-size: 1rem;
+  color: var(--reserva-texto-2);
 }
 
 .chatbot__tarjeta-acciones {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
 
-.chatbot__tarjeta-acciones > button,
-.chatbot__tarjeta-acciones .chatbot__boton-primario,
-.chatbot__tarjeta-acciones .chatbot__boton-secundario,
-.chatbot__tarjeta-acciones .chatbot__boton-peligro {
-  flex: 1;
+.chatbot__tarjeta-acciones > button {
+  flex: 1 1 8rem;
+}
+
+.chatbot__boton-primario,
+.chatbot__boton-secundario,
+.chatbot__boton-peligro {
+  min-height: 48px;
+  margin: 0;
+  padding: 0.4rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
 }
 
 .chatbot__boton-primario {
-  border: 0;
-  border-radius: 999px;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  cursor: pointer;
-  margin: 0;
+  border-color: var(--portada-marca);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-weight: 800;
 }
 
 .chatbot__boton-primario:hover {
-  background: color-mix(in srgb, var(--accent) 85%, #000);
+  border-color: var(--portada-marca-activa);
+  background: var(--portada-marca-activa);
 }
 
 .chatbot__boton-secundario {
-  border: 1px solid #cbd5e1;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #334155;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  margin: 0;
+  background: var(--reserva-control);
+  color: var(--reserva-texto);
 }
 
 .chatbot__boton-secundario:hover {
-  border-color: #94a3b8;
-  background: #f1f5f9;
+  background: var(--reserva-suave);
 }
 
 .chatbot__boton-peligro {
-  border: 1px solid #f0c7bf;
-  border-radius: 999px;
-  background: #fdf3f1;
-  color: #8a3424;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  margin: 0;
+  border-color: var(--reserva-error);
+  background: var(--reserva-control);
+  color: var(--reserva-error);
 }
 
 .chatbot__boton-peligro:hover {
-  background: #f9e2dd;
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-control));
 }
 
 .chatbot__boton-primario:disabled,
 .chatbot__boton-secundario:disabled,
 .chatbot__boton-peligro:disabled {
-  opacity: 0.45;
+  border-color: var(--reserva-suave);
+  background: var(--reserva-suave);
+  color: var(--reserva-texto-tenue);
   cursor: not-allowed;
 }
 
 .chatbot__boton-primario:focus-visible,
 .chatbot__boton-secundario:focus-visible,
 .chatbot__boton-peligro:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, #1a1a1a);
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
 }
 
 .chatbot__tarjeta-estado {
   margin: 0.5rem 0 0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #64748b;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--reserva-texto);
 }
 
 .chatbot__opciones {
@@ -491,7 +514,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .chatbot__opciones li {
@@ -502,42 +525,58 @@
 
 .chatbot__opcion {
   width: 100%;
+  min-height: 44px;
   text-align: left;
-  border: 1px solid var(--accent);
-  border-radius: 10px;
+  border: 2px solid var(--reserva-control-borde);
+  border-radius: var(--reserva-radio);
   padding: 0.5rem 0.7rem;
-  background: #ffffff;
-  color: #1e293b;
-  font-size: 0.85rem;
+  background: var(--reserva-control);
+  color: var(--reserva-texto);
+  font-size: 1rem;
+  line-height: 1.35;
   cursor: pointer;
   margin: 0;
 }
 
 .chatbot__opcion:hover {
-  background: color-mix(in srgb, var(--accent) 12%, #ffffff);
+  background: var(--reserva-suave);
 }
 
 .chatbot__opcion:disabled {
-  opacity: 0.5;
+  border-color: var(--reserva-linea);
+  background: var(--reserva-control);
+  color: var(--reserva-texto-tenue);
   cursor: not-allowed;
 }
 
-.chatbot__opcion--elegida {
-  background: color-mix(in srgb, var(--accent) 18%, #ffffff);
-  font-weight: 600;
+/* La elegida va rellena, también cuando la lista ya está resuelta */
+.chatbot__opcion--elegida,
+.chatbot__opcion--elegida:hover,
+.chatbot__opcion--elegida:disabled {
+  border-color: var(--reserva-texto);
+  background: var(--reserva-texto);
+  color: var(--reserva-fondo);
+  font-weight: 700;
 }
 
+/* Sin fondo, color ni márgenes: el comprobante trae los suyos y llena el alto */
 .chatbot__comprobante {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.75rem 1rem 1rem;
-  background: var(--reserva-seccion, #161616);
-  color: var(--reserva-texto, #f2f2f2);
   position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
+.chatbot__comprobante > * {
+  flex: 1 0 auto;
+}
+
+.chatbot__comprobante > .confirmacion-reserva {
+  padding: 0.75rem 1rem 1rem;
+}
 
 .chatbot__descartada {
   display: flex;
@@ -545,29 +584,24 @@
   align-items: center;
   text-align: center;
   gap: 0.75rem;
-  padding: 2rem 0.5rem;
+  padding: 2rem 1rem;
 }
 
 .chatbot__descartada-icono {
-  color: var(--accent);
+  color: var(--reserva-aviso);
   flex-shrink: 0;
 }
 
 .chatbot__descartada-titulo {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--reserva-texto, #f2f2f2);
+  font: 900 2rem / 1 var(--fuente-cartel);
+  text-transform: uppercase;
+  color: var(--reserva-texto);
 }
 
 .chatbot__descartada-texto {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   line-height: 1.55;
-  color: var(--reserva-texto-2, #c4c4c4);
-}
-
-/* Sobre el fondo oscuro, el aro de foco del botón va en claro. */
-.chatbot__descartada .chatbot__boton-primario:focus-visible {
-  outline-color: var(--reserva-texto, #f2f2f2);
+  color: var(--reserva-texto-2);
 }

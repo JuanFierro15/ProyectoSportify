@@ -1,5 +1,6 @@
 /* ==========================================================================
-   MisReservas Modal Dialog
+   MisReservas: ventana de consulta y cancelación. Vive en un portal en body y
+   usa los tokens `--reserva-*` claros de App.css
    ========================================================================== */
 
 .mis-reservas {
@@ -12,8 +13,9 @@
   margin: 0;
   padding: 1rem;
   border: none;
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, var(--portada-tinta) 82%, transparent);
+  color: var(--reserva-texto);
+  font-family: var(--fuente-portada);
   z-index: 1050;
   display: flex;
   align-items: center;
@@ -25,22 +27,26 @@
   display: none;
 }
 
+/* El velo ya lo pone el diálogo, que cubre toda la ventana */
 .mis-reservas::backdrop {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(4px);
+  background: transparent;
 }
 
 .mis-reservas__contenido {
   position: relative;
-  background: #ffffff;
-  border-radius: 16px;
+  background: var(--reserva-fondo);
   width: 100%;
   max-width: 34rem;
   max-height: 90vh;
   overflow-y: auto;
-  padding: 2rem 1.75rem 1.75rem;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  padding: 1.75rem;
   box-sizing: border-box;
+}
+
+.mis-reservas button:focus-visible,
+.mis-reservas input:focus-visible {
+  outline: 3px solid var(--reserva-texto);
+  outline-offset: 2px;
 }
 
 .mis-reservas__cerrar {
@@ -54,77 +60,62 @@
   justify-content: center;
   background: transparent;
   border: none;
-  border-radius: 8px;
-  color: #64748b;
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto-2);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.mis-reservas__cerrar:hover,
-.mis-reservas__cerrar:focus-visible {
-  background-color: #f1f5f9;
-  color: #0f172a;
-  outline: 2px solid var(--color-marca, #f6a94b);
-  outline-offset: 2px;
+.mis-reservas__cerrar:hover {
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
 }
 
+/* El margen derecho deja libre el botón de cerrar */
 .mis-reservas__cabecera {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
   margin-bottom: 1.25rem;
-}
-
-.mis-reservas__icono-titulo {
-  color: var(--color-marca, #f6a94b);
-  flex-shrink: 0;
+  padding-right: 2.25rem;
 }
 
 .mis-reservas__titulo {
   margin: 0;
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.015em;
+  font: 900 3.4rem / 0.9 var(--fuente-cartel);
+  text-transform: uppercase;
+  color: var(--reserva-texto);
 }
 
 /* Pestañas de método de búsqueda */
 .mis-reservas__pestanas {
   display: flex;
-  background: #f1f5f9;
-  border-radius: 10px;
-  padding: 0.25rem;
+  border-bottom: var(--reserva-separador);
   margin-bottom: 1.5rem;
-  gap: 0.25rem;
 }
 
 .mis-reservas__pestana {
   flex: 1;
+  min-height: 52px;
+  margin: 0;
   padding: 0.55rem 0.75rem;
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.25;
   background: transparent;
   border: none;
-  border-radius: 8px;
-  color: #64748b;
+  color: var(--reserva-texto-tenue);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
   text-align: center;
 }
 
 .mis-reservas__pestana:hover {
-  color: #0f172a;
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
 }
 
-.mis-reservas__pestana:focus-visible {
-  outline: 2px solid var(--color-marca, #f6a94b);
-  outline-offset: 2px;
-}
-
-.mis-reservas__pestana--activa {
-  background: #ffffff;
-  color: #0f172a;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+.mis-reservas__pestana--activa,
+.mis-reservas__pestana--activa:hover {
+  background: var(--reserva-texto);
+  color: var(--reserva-fondo);
 }
 
 .mis-reservas__form {
@@ -137,9 +128,9 @@
 
 .mis-reservas__etiqueta {
   display: block;
-  font-size: 0.85rem;
+  font-size: 1.0625rem;
   font-weight: 600;
-  color: #334155;
+  color: var(--reserva-texto);
   margin-bottom: 0.35rem;
 }
 
@@ -148,87 +139,104 @@
   gap: 0.5rem;
 }
 
-.mis-reservas__input {
-  margin: 0 !important;
-  border-radius: 8px !important;
-  border: 1px solid #cbd5e1 !important;
-  font-size: 0.95rem !important;
-  padding: 0.55rem 0.75rem !important;
-  height: auto !important;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+.mis-reservas .mis-reservas__input {
+  height: 54px;
+  margin: 0;
+  padding: 0 0.875rem;
+  background: var(--reserva-campo);
+  border: 2px solid var(--reserva-campo-borde);
+  border-radius: var(--reserva-radio);
+  color: var(--reserva-texto);
+  font-family: var(--fuente-portada);
+  font-size: 1.125rem;
+  box-shadow: none;
 }
 
-.mis-reservas__input:focus {
-  border-color: var(--color-marca, #f6a94b) !important;
-  box-shadow: 0 0 0 2px var(--color-marca-soft, rgba(246, 169, 75, 0.25)) !important;
-  outline: none;
+.mis-reservas .mis-reservas__input-con-boton .mis-reservas__input {
+  flex: 1;
+  min-width: 0;
 }
 
-.mis-reservas__input.is-invalid-input {
-  border-color: #cc4b37 !important;
+.mis-reservas .mis-reservas__input.is-invalid-input {
+  border-color: var(--reserva-error);
+  background: var(--reserva-campo);
 }
 
-/* Texto de ejemplo legible (al menos 4,5:1), también sobre el fondo rosado
-   que Foundation pone al campo con error. */
-.mis-reservas__input::placeholder,
-.mis-reservas__input.is-invalid-input:not(:focus)::placeholder {
-  color: #5f6c80;
+/* Texto de ejemplo legible (al menos 4,5:1), también en el campo con error */
+.mis-reservas .mis-reservas__input::placeholder,
+.mis-reservas .mis-reservas__input.is-invalid-input::placeholder {
+  color: var(--reserva-texto-tenue);
   opacity: 1;
 }
 
-/* Foundation sube el error 0.5rem y quedaría sobre el borde del campo. */
-.mis-reservas__campo .form-error {
+/* Foundation sube la ayuda y el error 0.5rem y quedarían sobre el campo */
+.mis-reservas .help-text {
+  display: block;
   margin: 0.375rem 0 0;
+  font-size: 1rem;
+  color: var(--reserva-texto-2);
 }
 
-.mis-reservas__btn-buscar {
-  margin: 0 !important;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-radius: 8px;
-  background: var(--color-marca, #f6a94b) !important;
-  color: var(--color-marca-contraste, #1a1a1a) !important;
-  font-weight: 700;
-  padding: 0.55rem 1rem !important;
-  border: none;
-  cursor: pointer;
-  white-space: nowrap;
+.mis-reservas .help-text:empty {
+  margin: 0;
 }
 
-.mis-reservas__btn-buscar:hover,
-.mis-reservas__btn-buscar:focus-visible {
-  filter: brightness(0.95);
+.mis-reservas .mis-reservas__campo .form-error {
+  margin: 0.375rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--reserva-error);
 }
 
-.mis-reservas__btn-buscar-datos {
-  margin-top: 0.5rem;
+/* Acción principal */
+.mis-reservas .button.mis-reservas__btn-buscar,
+.mis-reservas .button.mis-reservas__btn-buscar-datos {
+  min-height: 54px;
+  margin: 0;
+  padding: 0 1rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 8px;
-  background: var(--color-marca, #f6a94b) !important;
-  color: var(--color-marca-contraste, #1a1a1a) !important;
-  font-weight: 700;
-  padding: 0.65rem 1rem !important;
-  border: none;
-  cursor: pointer;
+  border: 0;
+  border-radius: var(--reserva-radio);
+  background: var(--portada-marca);
+  color: var(--portada-sobre-marca);
+  font-size: 1.125rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
-.mis-reservas__btn-buscar-datos:hover,
-.mis-reservas__btn-buscar-datos:focus-visible {
-  filter: brightness(0.95);
+.mis-reservas .button.mis-reservas__btn-buscar:hover,
+.mis-reservas .button.mis-reservas__btn-buscar:focus,
+.mis-reservas .button.mis-reservas__btn-buscar-datos:hover,
+.mis-reservas .button.mis-reservas__btn-buscar-datos:focus {
+  background: var(--portada-marca-activa);
+  color: var(--portada-sobre-marca);
 }
 
-.mis-reservas__alerta {
+.mis-reservas .callout.mis-reservas__alerta {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border-radius: 8px;
-  padding: 0.65rem 0.85rem;
-  font-size: 0.88rem;
-  margin-bottom: 1rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 2px solid var(--reserva-texto);
+  border-radius: var(--reserva-radio);
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+
+.mis-reservas .callout.alert.mis-reservas__alerta {
+  border-color: var(--reserva-error);
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-fondo));
+  color: var(--reserva-error);
+}
+
+.mis-reservas__alerta svg {
+  flex-shrink: 0;
 }
 
 .mis-reservas__resultados {
@@ -248,171 +256,197 @@
 
 .mis-reservas__alerta:focus-visible,
 .mis-reservas__confirmar-texto:focus-visible {
-  outline: 2px solid #0f172a;
+  outline: 3px solid var(--reserva-texto);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 .mis-reservas__vacio {
-  margin: 1.5rem 0 0.5rem;
+  margin: 0;
+  padding: 1.25rem 0;
+  border-top: var(--reserva-separador);
   text-align: center;
-  font-size: 0.95rem;
-  color: #64748b;
-  padding: 1.5rem 1rem;
-  background: #f8fafc;
-  border-radius: 10px;
-  border: 1px dashed #cbd5e1;
+  font-size: 1.0625rem;
+  color: var(--reserva-texto-2);
 }
 
-.mis-reservas__lista {
+.mis-reservas .mis-reservas__lista {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
 .mis-reservas__tarjeta {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1rem 1.15rem;
+  border-top: var(--reserva-separador);
+  padding: 1.125rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: border-color 0.15s ease;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+
+.mis-reservas__tarjeta:last-child {
+  padding-bottom: 0;
 }
 
 .mis-reservas__tarjeta-cabecera {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.5rem;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
 }
 
 .mis-reservas__tarjeta-tipo {
   display: inline-block;
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--reserva-texto-tenue);
   margin-right: 0.5rem;
 }
 
-.mis-reservas__tarjeta-codigo {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #0f172a;
-  letter-spacing: 0.06em;
-}
-
+.mis-reservas__tarjeta-codigo,
 .mis-reservas__tarjeta-precio {
-  font-weight: 800;
-  font-size: 1.05rem;
-  color: #0f172a;
+  font: 900 2rem / 1 var(--fuente-cartel);
+  letter-spacing: 0.01em;
+  color: var(--reserva-texto);
 }
 
 .mis-reservas__tarjeta-detalles {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-size: 0.88rem;
 }
 
 .mis-reservas__tarjeta-canchas {
   margin: 0;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--reserva-texto);
 }
 
 .mis-reservas__tarjeta-fecha {
   margin: 0;
-  color: #64748b;
+  color: var(--reserva-texto-tenue);
 }
 
-.mis-reservas__torneo-fases {
+.mis-reservas .mis-reservas__torneo-fases {
   list-style: none;
   margin: 0.15rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  color: #475569;
-  font-size: 0.84rem;
+  color: var(--reserva-texto-2);
   line-height: 1.4;
 }
 
 .mis-reservas__torneo-fase strong {
-  color: #1e293b;
+  color: var(--reserva-texto);
 }
 
+/* El QR necesita fondo blanco */
 .mis-reservas__qr-caja {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  background: var(--portada-papel);
+  border: 2px solid var(--reserva-texto);
   padding: 1rem;
-  margin-top: 0.25rem;
 }
 
 .mis-reservas__qr-aviso {
   margin: 0.5rem 0 0;
-  font-size: 0.78rem;
-  color: #64748b;
+  font-size: 1rem;
+  color: var(--reserva-texto-tenue);
   text-align: center;
 }
 
-.mis-reservas__confirmar {
-  margin: 0.25rem 0 0 !important;
-  border-radius: 8px !important;
-  padding: 0.75rem 0.85rem !important;
+.mis-reservas .callout.mis-reservas__confirmar {
+  margin: 0;
+  padding: 0.875rem;
+  border: 2px solid var(--reserva-error);
+  border-radius: var(--reserva-radio);
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-fondo));
+  color: var(--reserva-texto);
 }
 
 .mis-reservas__confirmar-texto {
-  margin: 0 0 0.5rem;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #78350f;
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
 }
 
-.mis-reservas__confirmar-acciones {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.mis-reservas__confirmar-acciones .button {
-  margin: 0 !important;
-  border-radius: 6px;
-  font-weight: 600;
-}
-
+.mis-reservas__confirmar-acciones,
 .mis-reservas__acciones {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.25rem;
 }
 
-.mis-reservas__btn-qr,
-.mis-reservas__btn-cancelar {
-  margin: 0 !important;
+/* Botones de cada reserva */
+.mis-reservas__acciones .button,
+.mis-reservas__confirmar-acciones .button {
+  min-height: 48px;
+  margin: 0;
+  padding: 0 1rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  border-radius: 6px;
-  font-weight: 600;
+  border: 2px solid var(--reserva-texto);
+  border-radius: var(--reserva-radio);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.mis-reservas .button.mis-reservas__btn-qr,
+.mis-reservas__confirmar-acciones .button.secondary.hollow {
+  border: 2px solid var(--reserva-texto);
+  background: transparent;
+  color: var(--reserva-texto);
+}
+
+.mis-reservas .button.mis-reservas__btn-qr:hover,
+.mis-reservas .button.mis-reservas__btn-qr:focus,
+.mis-reservas__confirmar-acciones .button.secondary.hollow:hover,
+.mis-reservas__confirmar-acciones .button.secondary.hollow:focus {
+  border-color: var(--reserva-texto);
+  background: var(--reserva-suave);
+  color: var(--reserva-texto);
+}
+
+/* Cancelar es la acción de peligro: con borde al pedirla y rellena al confirmar */
+.mis-reservas .button.mis-reservas__btn-cancelar {
+  border: 2px solid var(--reserva-error);
+  background: transparent;
+  color: var(--reserva-error);
+}
+
+.mis-reservas .button.mis-reservas__btn-cancelar:hover,
+.mis-reservas .button.mis-reservas__btn-cancelar:focus {
+  border-color: var(--reserva-error);
+  background: color-mix(in srgb, var(--reserva-error) 8%, var(--reserva-fondo));
+  color: var(--reserva-error);
+}
+
+.mis-reservas__confirmar-acciones .button.alert {
+  border-color: var(--reserva-error);
+  background: var(--reserva-error);
+  color: var(--reserva-fondo);
+}
+
+.mis-reservas__confirmar-acciones .button.alert:hover,
+.mis-reservas__confirmar-acciones .button.alert:focus {
+  background: color-mix(in srgb, var(--reserva-error) 85%, var(--reserva-texto));
+  color: var(--reserva-fondo);
 }
 
 .mis-reservas__no-cancelable {
   margin: 0;
-  font-size: 0.82rem;
-  color: #64748b;
+  font-size: 1rem;
+  color: var(--reserva-texto-2);
   line-height: 1.35;
 }
 
@@ -427,12 +461,18 @@
     max-width: 100vw;
     height: 100dvh;
     max-height: 100dvh;
-    border-radius: 0;
     padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
   }
 
   .mis-reservas__cerrar {
     top: 0.5rem;
     right: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mis-reservas__cerrar,
+  .mis-reservas__pestana {
+    transition: none;
   }
 }
